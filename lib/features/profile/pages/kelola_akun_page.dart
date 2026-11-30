@@ -6,7 +6,6 @@ import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
 import '../../../app/app_theme.dart';
 import '../../../core/api/api_exception.dart';
-// import '../models/kelola_akun.dart';
 import '../services/profile_service.dart';
 import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/list_parts.dart';
@@ -34,6 +33,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
   List<KelolaAkunModel> _data = [];
   bool _isLoading = true;
   String? _errorMessage;
+  bool _tanpaAkses = false;
 
   String _filter = 'Semua';
   String _query = '';
@@ -62,20 +62,25 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
+      _tanpaAkses = false;
     });
 
     try {
       final users = await _profileService.getKelolaAkunList();
+      if (!mounted) return;
       setState(() {
         _data = users;
         _isLoading = false;
       });
     } on ApiException catch (e) {
+      if (!mounted) return;
       setState(() {
+        _tanpaAkses = e.statusCode == 403;
         _errorMessage = e.message;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = 'Gagal memuat data akun: $e';
         _isLoading = false;
@@ -363,7 +368,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
           const SizedBox(width: 6),
           Text(
             'Masukkan kembali password yang sama.',
-            style: TextStyle(color: AppTheme.textMuted, fontSize: AppTheme.fontKeterangan),
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: AppTheme.fontKeterangan,
+            ),
           ),
         ],
       );
@@ -708,6 +716,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
       ),
       body: _isLoading
           ? const KelolaAkunSkeleton()
+          : _tanpaAkses
+          ? _buildTanpaAkses()
           : _errorMessage != null
           ? Center(
               child: Column(
@@ -760,14 +770,44 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                 ],
               ),
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showFormModal(),
-        backgroundColor: AppTheme.primaryColor,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text(
-          'Tambah Akun',
-          style: TextStyle(fontWeight: FontWeight.w700),
+      floatingActionButton: (_isLoading || _tanpaAkses)
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => _showFormModal(),
+              backgroundColor: AppTheme.primaryColor,
+              foregroundColor: Colors.white,
+              icon: const Icon(Icons.add),
+              label: const Text(
+                'Tambah Akun',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+    );
+  }
+
+  Widget _buildTanpaAkses() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.lock_outline_rounded,
+              size: 48,
+              color: AppTheme.textSecondary(context),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Anda tidak memiliki akses untuk melakukan proses ini',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTheme.fontIsi,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.textSecondary(context),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -784,7 +824,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
               _query = v;
               _page = 1;
             }),
-            style: TextStyle(fontSize: AppTheme.fontIsi, color: AppTheme.textColor(context)),
+            style: TextStyle(
+              fontSize: AppTheme.fontIsi,
+              color: AppTheme.textColor(context),
+            ),
             decoration: InputDecoration(
               hintText: 'Cari nama, kode user, atau role...',
               hintStyle: TextStyle(color: AppTheme.textSecondary(context)),
@@ -1095,7 +1138,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                 ),
                 onPressed: () => _showFormModal(user: p),
                 icon: const Icon(Icons.edit_outlined, size: 18),
-                label: const Text('Edit', style: TextStyle(fontSize: AppTheme.fontKeterangan)),
+                label: const Text(
+                  'Edit',
+                  style: TextStyle(fontSize: AppTheme.fontKeterangan),
+                ),
               ),
               const SizedBox(width: 4),
               IconButton(
