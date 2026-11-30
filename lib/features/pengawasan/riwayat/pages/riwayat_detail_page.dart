@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ipardasbor/core/storage/secure_storage.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/non_oss_form_page.dart';
 import 'package:ipardasbor/features/pengawasan/oss/pages/oss_form_page.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
@@ -64,6 +65,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
   /// OSS menyusul di batch 3; sementara hanya Non-OSS.
   bool _bisaEdit(RiwayatDetail d) => d.bisaDiedit;
 
+  String? _tokenFoto;
   String? _pesanError;
   RiwayatDetail? _detail;
 
@@ -81,6 +83,21 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
     _judulNama.dispose();
     _disorot.dispose();
     super.dispose();
+  }
+
+  /// Pakai endpoint aman (dengan token) kalau tersedia; kalau tidak, URL lama.
+  FotoItem _fotoItem(RiwayatDetailFoto f) {
+    final String? aman = f.urlAman;
+    final String? token = _tokenFoto?.trim();
+
+    if ((aman ?? '').isNotEmpty && (token ?? '').isNotEmpty) {
+      return FotoItem.url(
+        aman!,
+        keterangan: f.keterangan,
+        headers: <String, String>{'Authorization': 'Bearer $token'},
+      );
+    }
+    return FotoItem.url(f.url, keterangan: f.keterangan);
   }
 
   void _onScroll() {
@@ -102,6 +119,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
 
     try {
       final RiwayatDetail hasil = await _service.fetchDetail(widget.id);
+      final String? token = await SecureStorage.getAccessToken();
 
       if (!mounted) {
         return;
@@ -109,6 +127,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
 
       setState(() {
         _detail = hasil;
+        _tokenFoto = token;
         _loading = false;
         _pesanError = null;
       });
@@ -488,10 +507,10 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
                     ],
                   ),
                   const SizedBox(height: _jarak),
+                  // foto akomodasi
                   FotoGallerySection(
                     foto: <FotoItem>[
-                      for (final RiwayatDetailFoto f in a.foto)
-                        FotoItem.url(f.url, keterangan: f.keterangan),
+                      for (final RiwayatDetailFoto f in a.foto) _fotoItem(f),
                     ],
                   ),
                   const SizedBox(height: _jarak),
@@ -501,10 +520,10 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
               _KilatSection(
                 key: _kFoto,
                 pemicu: _disorot,
-                child: FotoGallerySection(
+                child: // foto utama
+                FotoGallerySection(
                   foto: <FotoItem>[
-                    for (final RiwayatDetailFoto f in detail.foto)
-                      FotoItem.url(f.url, keterangan: f.keterangan),
+                    for (final RiwayatDetailFoto f in detail.foto) _fotoItem(f),
                   ],
                 ),
               ),

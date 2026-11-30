@@ -1172,7 +1172,10 @@ class LinkButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: onTap,
       icon: Icon(icon, size: 15),
-      label: Text(label, style: const TextStyle(fontSize: AppTheme.fontIsiKecil)),
+      label: Text(
+        label,
+        style: const TextStyle(fontSize: AppTheme.fontIsiKecil),
+      ),
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         minimumSize: Size.zero,
@@ -1197,7 +1200,10 @@ class MetaFooter extends StatelessWidget {
       child: Text(
         teks,
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: AppTheme.fontKeterangan, color: AppTheme.textMuted),
+        style: TextStyle(
+          fontSize: AppTheme.fontKeterangan,
+          color: AppTheme.textMuted,
+        ),
       ),
     );
   }
@@ -1212,8 +1218,12 @@ class MetaFooter extends StatelessWidget {
 class FotoItem {
   const FotoItem({required this.id, required this.image, this.keterangan});
 
-  FotoItem.url(String url, {String? keterangan})
-    : this(id: url, image: NetworkImage(url), keterangan: keterangan);
+  FotoItem.url(String url, {String? keterangan, Map<String, String>? headers})
+    : this(
+        id: url,
+        image: NetworkImage(url, headers: headers),
+        keterangan: keterangan,
+      );
 
   FotoItem.file(String path, {String? keterangan})
     : this(id: path, image: FileImage(File(path)), keterangan: keterangan);
@@ -1376,7 +1386,10 @@ class _FotoViewerPageState extends State<_FotoViewerPage> {
               child: Text(
                 item.keterangan!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white70, fontSize: AppTheme.fontIsi),
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: AppTheme.fontIsi,
+                ),
               ),
             ),
         ],

@@ -181,7 +181,7 @@ class OssFormData {
     tanggalPengawasan = d.tanggalPengawasan ?? DateTime.now();
 
     for (final RiwayatDetailFoto f in d.foto) {
-      if (f.url.isNotEmpty) fotoLama.add((id: f.id, url: f.url));
+      if (f.urlTampil.isNotEmpty) fotoLama.add((id: f.id, url: f.urlTampil));
     }
   }
 

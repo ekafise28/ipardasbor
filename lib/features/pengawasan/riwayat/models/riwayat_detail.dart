@@ -285,21 +285,27 @@ class RiwayatDetailFoto {
     required this.url,
     required this.mimeType,
     required this.keterangan,
+    this.urlAman,
   });
 
   final int id;
   final String namaFile;
   final String url;
+
+  /// Endpoint API yang butuh token (Authorization: Bearer).
+  final String? urlAman;
   final String? mimeType;
   final String? keterangan;
 
-  factory RiwayatDetailFoto.fromJson(Map<String, dynamic> json) {
-    debugPrint('FOTO URL: ${json['url']}');
+  /// URL untuk ditampilkan: endpoint aman kalau ada, kalau tidak URL lama.
+  String get urlTampil => (urlAman ?? '').isNotEmpty ? urlAman! : url;
 
+  factory RiwayatDetailFoto.fromJson(Map<String, dynamic> json) {
     return RiwayatDetailFoto(
       id: (json['id'] as num).toInt(),
       namaFile: (json['nama_file'] as String?) ?? '-',
       url: (json['url'] as String?) ?? '',
+      urlAman: json['url_aman'] as String?,
       mimeType: json['mime_type'] as String?,
       keterangan: json['keterangan'] as String?,
     );

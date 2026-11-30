@@ -75,7 +75,7 @@ class AkomodasiItemData {
     item.keteranganKetidaksesuaian = d.keteranganKetidaksesuaian ?? '';
 
     for (final RiwayatDetailFoto f in d.foto) {
-      if (f.url.isNotEmpty) item.fotoLama.add((id: f.id, url: f.url));
+      if (f.urlTampil.isNotEmpty) item.fotoLama.add((id: f.id, url: f.urlTampil));
     }
 
     return item;

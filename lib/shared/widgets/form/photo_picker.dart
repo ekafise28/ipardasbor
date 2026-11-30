@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/utils/foto_auth.dart';
 
 const Color _tealAksi = Color(0xFF087F8C);
 
@@ -29,8 +30,45 @@ class PhotoPicker extends StatefulWidget {
 }
 
 class _PhotoPickerState extends State<PhotoPicker> {
+  String? _token;
+  bool _tokenSiap = false;
   final ImagePicker _picker = ImagePicker();
   int get _total => widget.existingUrls.length + widget.photos.length;
+
+  @override
+  void initState() {
+    super.initState();
+    _muatToken();
+  }
+
+  Future<void> _muatToken() async {
+    final String? t = await FotoAuth.token();
+    if (!mounted) return;
+    setState(() {
+      _token = t;
+      _tokenSiap = true;
+    });
+  }
+
+  Widget _fotoLama(String url) {
+    // Tunggu token siap: NetworkImage dianggap sama walau header berbeda,
+    // jadi kalau dimuat dulu tanpa header lalu gagal (401), rebuild tidak
+    // mengulang permintaannya.
+    if (!_tokenSiap) {
+      return const ColoredBox(color: Color(0x11000000));
+    }
+
+    return Image.network(
+      url,
+      headers: FotoAuth.header(url, _token),
+      fit: BoxFit.cover,
+      errorBuilder: (BuildContext c, Object e, StackTrace? s) =>
+          const ColoredBox(
+            color: Color(0x11000000),
+            child: Icon(Icons.broken_image_outlined),
+          ),
+    );
+  }
 
   Future<void> _pick(ImageSource source) async {
     if (_total >= 5) {
@@ -112,15 +150,7 @@ class _PhotoPickerState extends State<PhotoPicker> {
               final bool lama = index < jumlahLama;
 
               final Widget gambar = lama
-                  ? Image.network(
-                      widget.existingUrls[index],
-                      fit: BoxFit.cover,
-                      errorBuilder: (BuildContext c, Object e, StackTrace? s) =>
-                          const ColoredBox(
-                            color: Color(0x11000000),
-                            child: Icon(Icons.broken_image_outlined),
-                          ),
-                    )
+                  ? _fotoLama(widget.existingUrls[index])
                   : Image.file(
                       File(widget.photos[index - jumlahLama].path),
                       fit: BoxFit.cover,

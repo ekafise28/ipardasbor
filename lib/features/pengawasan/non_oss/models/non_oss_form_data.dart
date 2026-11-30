@@ -193,7 +193,9 @@ class NonOssFormData {
     form.tanggalPengawasan = d.tanggalPengawasan ?? DateTime.now();
 
     for (final RiwayatDetailFoto f in d.foto) {
-      if (f.url.isNotEmpty) form.fotoLama.add((id: f.id, url: f.url));
+      if (f.urlTampil.isNotEmpty) {
+        form.fotoLama.add((id: f.id, url: f.urlTampil));
+      }
     }
 
     return form;

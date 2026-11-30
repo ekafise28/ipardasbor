@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:ipardasbor/core/constants/ota_platform_constants.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
+import 'package:ipardasbor/shared/utils/foto_auth.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart'
     show BarisTile, Baris, KotakBaris;
@@ -56,6 +57,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
   bool _loadingWilayah = true;
   bool _saving = false;
 
+  String? _tokenFoto;
   String _wilayahTahap1 = '-';
   final List<String> _wilayahAkomodasi = [];
 
@@ -110,6 +112,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
   }
 
   Future<void> _muatSemuaWilayah() async {
+    final String? token = await FotoAuth.token();
     final String tahap1 = await _resolveWilayah(
       provinsiId: widget.tahap1.provinsiId,
       kabupatenId: widget.tahap1.kabupatenId,
@@ -131,6 +134,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
 
     if (!mounted) return;
     setState(() {
+      _tokenFoto = token;
       _wilayahTahap1 = tahap1;
       _wilayahAkomodasi
         ..clear()
@@ -518,6 +522,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                 child: i < jumlahLama
                     ? Image.network(
                         a.fotoLama[i].url,
+                        headers: FotoAuth.header(a.fotoLama[i].url, _tokenFoto),
                         width: 72,
                         height: 72,
                         fit: BoxFit.cover,
