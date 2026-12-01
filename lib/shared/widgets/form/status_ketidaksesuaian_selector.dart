@@ -119,8 +119,6 @@ class StatusKetidaksesuaianSelector extends StatelessWidget {
             decoration: InputDecoration(
               labelText: keteranganLabel,
               hintText: 'Jelaskan ketidaksesuaian lainnya',
-              filled: true,
-              fillColor: AppTheme.scaffoldColorDynamic(context),
               prefixIcon: const Icon(Icons.edit_note_rounded, size: 20),
             ),
             maxLines: 3,

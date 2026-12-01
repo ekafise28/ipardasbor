@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +20,7 @@ import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/features/pengawasan/oss/models/oss_jenis_produk_akomodasi.dart';
 import 'package:ipardasbor/shared/utils/ota_utils.dart';
 import 'package:ipardasbor/shared/widgets/form/ota_platform_selector.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 import '../../../core/api/api_client.dart';
 
@@ -717,8 +719,6 @@ class _NonOssFormPageState extends State<NonOssFormPage>
       decoration: InputDecoration(
         labelText: '$label${required ? ' *' : ''}',
         hintText: hintText,
-        filled: true,
-        fillColor: AppTheme.scaffoldColorDynamic(context),
         prefixIcon: Icon(_fieldIcon(label), size: 20),
       ),
       keyboardType: type,
@@ -813,540 +813,426 @@ class _NonOssFormPageState extends State<NonOssFormPage>
     );
   }
 
-  Widget _choice<T>({
-    required String label,
-    required T value,
-    required Map<T, String> choices,
-    required ValueChanged<T> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: AppTheme.textColor(context),
-            fontSize: AppTheme.fontIsiKecil,
-            fontWeight: FontWeight.w700,
-          ),
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (bool didPop, Object? result) {
+      if (didPop) return;
+      _handleBackAttempt();
+    },
+    child: Scaffold(
+      backgroundColor: AppTheme.scaffoldColorDynamic(context),
+      appBar: AppBar(
+        title: TwoLineTitle(
+          title: _modeEdit ? 'Edit Pengawasan Non-OSS' : 'Pengawasan Non-OSS',
+          subtitle: _modeEdit
+              ? 'Perbarui data yang tersimpan'
+              : (BidangUsahaOpsi.namaDari(_data.bidang) ??
+                    'Pendataan usaha pariwisata'),
         ),
-        const SizedBox(height: 9),
-        Row(
-          children: choices.entries.map((entry) {
-            final selected = entry.key == value;
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  right: entry.key == choices.keys.last ? 0 : 8,
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: () => onChanged(entry.key),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 13,
-                    ),
+      ),
+      body: _loadingRegions
+          ? const Center(child: CircularProgressIndicator.adaptive())
+          : Form(
+              key: _key,
+              child: ListView(
+                scrollCacheExtent: const ScrollCacheExtent.pixels(10000),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: selected
-                          ? AppTheme.textOnBrandBadge
-                          : AppTheme.scaffoldColorDynamic(context),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: selected
-                            ? AppTheme.primaryColor
-                            : AppTheme.border(context),
-                        width: selected ? 1.5 : 1,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: AppTheme.formHeaderGradient,
                       ),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: const Row(
                       children: [
                         Icon(
-                          selected
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_off,
-                          size: 18,
-                          color: selected
-                              ? AppTheme.primaryColor
-                              : AppTheme.textMuted,
+                          Icons.assignment_rounded,
+                          color: Colors.white,
+                          size: 34,
                         ),
-                        const SizedBox(width: 7),
-                        Flexible(
-                          child: Text(
-                            entry.value,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: selected
-                                  ? AppTheme.primaryColor
-                                  : AppTheme.textSecondary(context),
-                              fontSize: AppTheme.fontIsiKecil,
-                              fontWeight: FontWeight.w700,
-                            ),
+                        SizedBox(width: 13),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Formulir Pendataan Lapangan',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: AppTheme.fontJudulKartu,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                'Lengkapi data bertanda * dan pastikan lokasi serta foto sudah sesuai.',
+                                style: TextStyle(
+                                  color: AppTheme.formHeaderText,
+                                  height: 1.35,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) => Theme(
-    data: AppTheme.formTheme(context),
-    child: PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (didPop) return;
-        _handleBackAttempt();
-      },
-      child: Scaffold(
-        backgroundColor: AppTheme.scaffoldColorDynamic(context),
-        appBar: AppBar(
-          elevation: 0,
-          backgroundColor: AppTheme.primaryDark,
-          foregroundColor: Colors.white,
-          titleSpacing: 4,
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _modeEdit ? 'Edit Pengawasan Non-OSS' : 'Pengawasan Non-OSS',
-                style: const TextStyle(
-                  fontSize: AppTheme.fontJudulHalaman,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                _modeEdit
-                    ? 'Perbarui data yang tersimpan'
-                    : (BidangUsahaOpsi.namaDari(_data.bidang) ??
-                          'Pendataan usaha pariwisata'),
-                style: const TextStyle(
-                  fontSize: AppTheme.fontKeterangan,
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-            ],
-          ),
-        ),
-        body: _loadingRegions
-            ? const Center(child: CircularProgressIndicator())
-            : Form(
-                key: _key,
-                child: ListView(
-                  scrollCacheExtent: const ScrollCacheExtent.pixels(10000),
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      margin: const EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: AppTheme.formHeaderGradient,
-                        ),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Row(
-                        children: [
-                          Icon(
-                            Icons.assignment_rounded,
-                            color: Colors.white,
-                            size: 34,
+                  FormSection(
+                    number: 1,
+                    title: 'Identitas Usaha',
+                    subtitle: 'Informasi dasar pemilik dan jenis usaha.',
+                    icon: Icons.store,
+                    hasError: _sectionErrors.contains(_Section.identitas),
+                    child: Column(
+                      children: [
+                        // NIB
+                        if (_nibTerkunci)
+                          _lockedNibBanner()
+                        else
+                          ChoiceField<String>(
+                            label: 'Apakah usaha memiliki NIB? *',
+                            value: _data.memilikiNib,
+                            choices: const {
+                              'TIDAK': 'Tidak',
+                              'TIDAK TAHU': 'Tidak Tahu',
+                            },
+                            onChanged: (v) => setState(() {
+                              _data.memilikiNib = v;
+                              // Opsi status berbeda per kondisi, jadi pilihan
+                              // lama tidak relevan lagi saat kondisi diganti.
+                              _data.statusKetidaksesuaian = <String>[];
+                              _data.keterangan = '';
+                              _keteranganCtrl.clear();
+                            }),
                           ),
-                          SizedBox(width: 13),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+
+                        const SizedBox(height: 12),
+
+                        // Nama Pemilik
+                        _text(
+                          'Nama Pemilik',
+                          _namaPemilikCtrl,
+                          (v) => _data.namaPemilik = v,
+                        ),
+
+                        // Nama Brand
+                        _text(
+                          'Nama Brand',
+                          _namaBrandCtrl,
+                          (v) => _data.namaBrand = v,
+                        ),
+                        JenisProdukDropdown(
+                          options: _jenisProdukOptions,
+                          value: _data.jenisProduk,
+                          onChanged: (v) =>
+                              setState(() => _data.jenisProduk = v),
+                        ),
+                      ],
+                    ),
+                  ),
+                  FormSection(
+                    number: 2,
+                    title: 'Wilayah dan Alamat',
+                    subtitle:
+                        'Pilih wilayah secara berurutan hingga kelurahan.',
+                    icon: Icons.location_city,
+                    hasError: _sectionErrors.contains(_Section.wilayah),
+                    child: Column(
+                      children: [
+                        _region(
+                          'Provinsi',
+                          _data.provinsiId,
+                          _provinces,
+                          _chooseProvince,
+                        ),
+                        _region(
+                          'Kabupaten/Kota',
+                          _data.kabupatenId,
+                          _regencies,
+                          _chooseRegency,
+                        ),
+                        _region(
+                          'Kecamatan',
+                          _data.kecamatanId,
+                          _districts,
+                          _chooseDistrict,
+                        ),
+                        _region(
+                          'Kelurahan/Desa',
+                          _data.kelurahanId,
+                          _villages,
+                          (v) => setState(() => _data.kelurahanId = v),
+                        ),
+                        _text(
+                          'Alamat Lengkap',
+                          _alamatCtrl,
+                          (v) => _data.alamat = v,
+                          lines: 3,
+                        ),
+                      ],
+                    ),
+                  ),
+                  FormSection(
+                    number: 3,
+                    title: 'Lokasi dan Peta',
+                    subtitle:
+                        'Ambil koordinat langsung dari perangkat petugas.',
+                    icon: Icons.gps_fixed,
+                    hasError: _sectionErrors.contains(_Section.lokasi),
+                    child: LocationPicker(
+                      latitude: _data.latitude,
+                      longitude: _data.longitude,
+                      loading: gpsLoading,
+                      status: gpsStatus,
+                      sisaDetik: gpsCountdown,
+                      source: gpsSource,
+                      savedAt: gpsSavedAt,
+                      onGetLocation: () => ambilLokasiGps(
+                        onBerhasil: (hasil) => setState(() {
+                          _data.latitude = hasil.position.latitude
+                              .toStringAsFixed(8);
+                          _data.longitude = hasil.position.longitude
+                              .toStringAsFixed(8);
+                        }),
+                      ),
+                    ),
+                  ),
+                  FormSection(
+                    number: 4,
+                    title: 'Kontak dan Legalitas',
+                    subtitle: 'Data kontak aktif memudahkan proses verifikasi.',
+                    icon: Icons.contact_phone,
+                    hasError: _sectionErrors.contains(_Section.kontak),
+                    child: Column(
+                      children: [
+                        _text(
+                          'NPWPD',
+                          _npwpdCtrl,
+                          (v) => _data.npwpd = v,
+                          required: false,
+                        ),
+                        _text(
+                          'Website',
+                          _websiteCtrl,
+                          (v) => _data.website = v,
+                          required: false,
+                          type: TextInputType.url,
+                          hintText: 'https://www.example.com',
+                          // Format URL diperiksa hanya jika field diisi.
+                          validator: _urlValidator,
+                        ),
+                        _text(
+                          'Telepon/WhatsApp',
+                          _noHpCtrl,
+                          (v) => _data.noHp = v,
+                          type: TextInputType.phone,
+                          hintText: '081234567890',
+                          inputFormatters: [
+                            // Hanya menerima karakter angka.
+                            FilteringTextInputFormatter.digitsOnly,
+                            // Batasi maksimal 15 digit.
+                            LengthLimitingTextInputFormatter(15),
+                          ],
+                          validator: _phoneValidator,
+                        ),
+                        _text(
+                          'Email',
+                          _emailCtrl,
+                          (v) => _data.email = v,
+                          type: TextInputType.emailAddress,
+                          hintText: 'example@example.com',
+                          validator: _emailValidator,
+                        ),
+                      ],
+                    ),
+                  ),
+                  FormSection(
+                    number: 5,
+                    title: 'Platform OTA',
+                    subtitle: 'Catat platform dan URL listing usaha.',
+                    icon: Icons.travel_explore,
+                    hasError: _sectionErrors.contains(_Section.ota),
+                    child: Column(
+                      children: [
+                        ChoiceField<String>(
+                          label: 'Apakah terdaftar di OTA? *',
+                          value: _data.terdaftarOta,
+                          choices: const {'YA': 'Ya', 'TIDAK': 'Tidak'},
+                          onChanged: (v) =>
+                              setState(() => _data.terdaftarOta = v),
+                        ),
+                        if (_data.terdaftarOta == 'YA') ...[
+                          const SizedBox(height: 12),
+                          OtaPlatformSelector(
+                            urls: _data.otaUrls,
+                            onChanged: (v) => setState(() {
+                              _data.otaUrls
+                                ..clear()
+                                ..addAll(v);
+                            }),
+                            lainnyaNama: _data.otaLainnyaNama,
+                            onLainnyaChanged: (v) => _data.otaLainnyaNama = v,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  FormSection(
+                    number: 6,
+                    title: 'Hasil Pengawasan',
+                    icon: Icons.fact_check,
+                    hasError: _sectionErrors.contains(_Section.hasil),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Status Hasil Pengawasan *',
+                          style: TextStyle(
+                            color: AppTheme.textColor(context),
+                            fontSize: AppTheme.fontIsiKecil,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 9),
+                        if (_data.memilikiNib == 'TIDAK')
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 13,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.scaffoldColorDynamic(context),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppTheme.border(context),
+                              ),
+                            ),
+                            child: Row(
                               children: [
-                                Text(
-                                  'Formulir Pendataan Lapangan',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: AppTheme.fontJudulKartu,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                Icon(
+                                  Icons.info_outline_rounded,
+                                  size: 18,
+                                  color: AppTheme.textSecondary(context),
                                 ),
-                                SizedBox(height: 4),
+                                const SizedBox(width: 8),
                                 Text(
-                                  'Lengkapi data bertanda * dan pastikan lokasi serta foto sudah sesuai.',
+                                  'Tidak Punya NIB',
                                   style: TextStyle(
-                                    color: AppTheme.formHeaderText,
-                                    height: 1.35,
+                                    fontSize: AppTheme.fontIsiKecil,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppTheme.textColor(context),
                                   ),
                                 ),
                               ],
                             ),
+                          )
+                        else
+                          StatusKetidaksesuaianSelector(
+                            options: StatusKetidaksesuaianSelector
+                                .nonOssTidakTahuOptions,
+                            selected: _data.statusKetidaksesuaian,
+                            onChanged: (v) => setState(() {
+                              _data.statusKetidaksesuaian = v;
+                            }),
+                            keteranganLainnya: _data.keterangan,
+                            keteranganLabel: 'Keterangan Status Lainnya *',
+                            onKeteranganChanged: (v) => _data.keterangan = v,
                           ),
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 1,
-                      title: 'Identitas Usaha',
-                      subtitle: 'Informasi dasar pemilik dan jenis usaha.',
-                      icon: Icons.store,
-                      hasError: _sectionErrors.contains(_Section.identitas),
-                      child: Column(
-                        children: [
-                          // NIB
-                          if (_nibTerkunci)
-                            _lockedNibBanner()
-                          else
-                            _choice<String>(
-                              label: 'Apakah usaha memiliki NIB? *',
-                              value: _data.memilikiNib,
-                              choices: const {
-                                'TIDAK': 'Tidak',
-                                'TIDAK TAHU': 'Tidak Tahu',
-                              },
-                              onChanged: (v) => setState(() {
-                                _data.memilikiNib = v;
-                                // Opsi status berbeda per kondisi, jadi pilihan
-                                // lama tidak relevan lagi saat kondisi diganti.
-                                _data.statusKetidaksesuaian = <String>[];
-                                _data.keterangan = '';
-                                _keteranganCtrl.clear();
-                              }),
-                            ),
-
-                          const SizedBox(height: 12),
-
-                          // Nama Pemilik
-                          _text(
-                            'Nama Pemilik',
-                            _namaPemilikCtrl,
-                            (v) => _data.namaPemilik = v,
-                          ),
-
-                          // Nama Brand
-                          _text(
-                            'Nama Brand',
-                            _namaBrandCtrl,
-                            (v) => _data.namaBrand = v,
-                          ),
-                          JenisProdukDropdown(
-                            options: _jenisProdukOptions,
-                            value: _data.jenisProduk,
-                            onChanged: (v) =>
-                                setState(() => _data.jenisProduk = v),
-                          ),
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 2,
-                      title: 'Wilayah dan Alamat',
-                      subtitle:
-                          'Pilih wilayah secara berurutan hingga kelurahan.',
-                      icon: Icons.location_city,
-                      hasError: _sectionErrors.contains(_Section.wilayah),
-                      child: Column(
-                        children: [
-                          _region(
-                            'Provinsi',
-                            _data.provinsiId,
-                            _provinces,
-                            _chooseProvince,
-                          ),
-                          _region(
-                            'Kabupaten/Kota',
-                            _data.kabupatenId,
-                            _regencies,
-                            _chooseRegency,
-                          ),
-                          _region(
-                            'Kecamatan',
-                            _data.kecamatanId,
-                            _districts,
-                            _chooseDistrict,
-                          ),
-                          _region(
-                            'Kelurahan/Desa',
-                            _data.kelurahanId,
-                            _villages,
-                            (v) => setState(() => _data.kelurahanId = v),
-                          ),
-                          _text(
-                            'Alamat Lengkap',
-                            _alamatCtrl,
-                            (v) => _data.alamat = v,
-                            lines: 3,
-                          ),
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 3,
-                      title: 'Lokasi dan Peta',
-                      subtitle:
-                          'Ambil koordinat langsung dari perangkat petugas.',
-                      icon: Icons.gps_fixed,
-                      hasError: _sectionErrors.contains(_Section.lokasi),
-                      child: LocationPicker(
-                        latitude: _data.latitude,
-                        longitude: _data.longitude,
-                        loading: gpsLoading,
-                        status: gpsStatus,
-                        sisaDetik: gpsCountdown,
-                        source: gpsSource,
-                        savedAt: gpsSavedAt,
-                        onGetLocation: () => ambilLokasiGps(
-                          onBerhasil: (hasil) => setState(() {
-                            _data.latitude = hasil.position.latitude
-                                .toStringAsFixed(8);
-                            _data.longitude = hasil.position.longitude
-                                .toStringAsFixed(8);
-                          }),
+                        const SizedBox(height: 12),
+                        _text(
+                          'Catatan Petugas',
+                          _catatanPetugasCtrl,
+                          (v) => _data.catatanPetugas = v,
+                          required: false,
+                          lines: 3,
                         ),
-                      ),
-                    ),
-                    FormSection(
-                      number: 4,
-                      title: 'Kontak dan Legalitas',
-                      subtitle:
-                          'Data kontak aktif memudahkan proses verifikasi.',
-                      icon: Icons.contact_phone,
-                      hasError: _sectionErrors.contains(_Section.kontak),
-                      child: Column(
-                        children: [
-                          _text(
-                            'NPWPD',
-                            _npwpdCtrl,
-                            (v) => _data.npwpd = v,
-                            required: false,
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text('Tanggal Pengawasan *'),
+                          subtitle: Text(
+                            DateFormat(
+                              'dd-MM-yyyy',
+                            ).format(_data.tanggalPengawasan),
                           ),
-                          _text(
-                            'Website',
-                            _websiteCtrl,
-                            (v) => _data.website = v,
-                            required: false,
-                            type: TextInputType.url,
-                            hintText: 'https://www.example.com',
-                            // Format URL diperiksa hanya jika field diisi.
-                            validator: _urlValidator,
+                          trailing: Icon(
+                            _isEditingRiwayat
+                                ? Icons.lock_outline_rounded
+                                : Icons.calendar_month,
                           ),
-                          _text(
-                            'Telepon/WhatsApp',
-                            _noHpCtrl,
-                            (v) => _data.noHp = v,
-                            type: TextInputType.phone,
-                            hintText: '081234567890',
-                            inputFormatters: [
-                              // Hanya menerima karakter angka.
-                              FilteringTextInputFormatter.digitsOnly,
-                              // Batasi maksimal 15 digit.
-                              LengthLimitingTextInputFormatter(15),
-                            ],
-                            validator: _phoneValidator,
-                          ),
-                          _text(
-                            'Email',
-                            _emailCtrl,
-                            (v) => _data.email = v,
-                            type: TextInputType.emailAddress,
-                            hintText: 'example@example.com',
-                            validator: _emailValidator,
-                          ),
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 5,
-                      title: 'Platform OTA',
-                      subtitle: 'Catat platform dan URL listing usaha.',
-                      icon: Icons.travel_explore,
-                      hasError: _sectionErrors.contains(_Section.ota),
-                      child: Column(
-                        children: [
-                          _choice<String>(
-                            label: 'Apakah terdaftar di OTA? *',
-                            value: _data.terdaftarOta,
-                            choices: const {'YA': 'Ya', 'TIDAK': 'Tidak'},
-                            onChanged: (v) =>
-                                setState(() => _data.terdaftarOta = v),
-                          ),
-                          if (_data.terdaftarOta == 'YA') ...[
-                            const SizedBox(height: 12),
-                            OtaPlatformSelector(
-                              urls: _data.otaUrls,
-                              onChanged: (v) => setState(() {
-                                _data.otaUrls
-                                  ..clear()
-                                  ..addAll(v);
-                              }),
-                              lainnyaNama: _data.otaLainnyaNama,
-                              onLainnyaChanged: (v) => _data.otaLainnyaNama = v,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 6,
-                      title: 'Hasil Pengawasan',
-                      icon: Icons.fact_check,
-                      hasError: _sectionErrors.contains(_Section.hasil),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Status Hasil Pengawasan *',
-                            style: TextStyle(
-                              color: AppTheme.textColor(context),
-                              fontSize: AppTheme.fontIsiKecil,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 9),
-                          if (_data.memilikiNib == 'TIDAK')
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 13,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppTheme.scaffoldColorDynamic(context),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: AppTheme.border(context),
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.info_outline_rounded,
-                                    size: 18,
-                                    color: AppTheme.textSecondary(context),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Tidak Punya NIB',
-                                    style: TextStyle(
-                                      fontSize: AppTheme.fontIsiKecil,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppTheme.textColor(context),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          else
-                            StatusKetidaksesuaianSelector(
-                              options: StatusKetidaksesuaianSelector
-                                  .nonOssTidakTahuOptions,
-                              selected: _data.statusKetidaksesuaian,
-                              onChanged: (v) => setState(() {
-                                _data.statusKetidaksesuaian = v;
-                              }),
-                              keteranganLainnya: _data.keterangan,
-                              keteranganLabel: 'Keterangan Status Lainnya *',
-                              onKeteranganChanged: (v) => _data.keterangan = v,
-                            ),
-                          const SizedBox(height: 12),
-                          _text(
-                            'Catatan Petugas',
-                            _catatanPetugasCtrl,
-                            (v) => _data.catatanPetugas = v,
-                            required: false,
-                            lines: 3,
-                          ),
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: const Text('Tanggal Pengawasan *'),
-                            subtitle: Text(
-                              DateFormat(
-                                'dd-MM-yyyy',
-                              ).format(_data.tanggalPengawasan),
-                            ),
-                            trailing: Icon(
-                              _isEditingRiwayat
-                                  ? Icons.lock_outline_rounded
-                                  : Icons.calendar_month,
-                            ),
-                            onTap: _isEditingRiwayat ? null : _date,
-                          ),
-                        ],
-                      ),
-                    ),
-                    FormSection(
-                      number: 7,
-                      title: 'Foto Dokumentasi',
-                      subtitle: 'Tambahkan 1–5 foto kondisi usaha di lapangan.',
-                      icon: Icons.photo_camera,
-                      hasError: _sectionErrors.contains(_Section.foto),
-                      child: PhotoPicker(
-                        photos: _data.photos,
-                        existingUrls: <String>[
-                          for (final f in _data.fotoLama) f.url,
-                        ],
-                        onRemoveExisting: (int i) => setState(() {
-                          final f = _data.fotoLama.removeAt(i);
-                          _data.fotoHapusIds.add(f.id);
-                        }),
-                        onChanged: (v) => setState(() {
-                          _data.photos
-                            ..clear()
-                            ..addAll(v);
-                        }),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 54,
-                      child: FilledButton.icon(
-                        onPressed: _saving ? null : _submit,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppTheme.primaryColor,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
+                          onTap: _isEditingRiwayat ? null : _date,
                         ),
-                        icon: _saving
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Icon(
-                                Icons.cloud_upload_rounded,
+                      ],
+                    ),
+                  ),
+                  FormSection(
+                    number: 7,
+                    title: 'Foto Dokumentasi',
+                    subtitle: 'Tambahkan 1–5 foto kondisi usaha di lapangan.',
+                    icon: Icons.photo_camera,
+                    hasError: _sectionErrors.contains(_Section.foto),
+                    child: PhotoPicker(
+                      photos: _data.photos,
+                      existingUrls: <String>[
+                        for (final f in _data.fotoLama) f.url,
+                      ],
+                      onRemoveExisting: (int i) => setState(() {
+                        final f = _data.fotoLama.removeAt(i);
+                        _data.fotoHapusIds.add(f.id);
+                      }),
+                      onChanged: (v) => setState(() {
+                        _data.photos
+                          ..clear()
+                          ..addAll(v);
+                      }),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 54,
+                    child: FilledButton.icon(
+                      onPressed: _saving ? null : _submit,                      
+                      icon: _saving
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
                                 color: Colors.white,
                               ),
-                        label: Text(
-                          _saving
-                              ? (_isEditing
-                                    ? 'Menyimpan perubahan...'
-                                    : 'Menyimpan data...')
-                              : (_isEditing
-                                    ? 'Simpan Perubahan'
-                                    : 'Simpan Pengawasan'),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: AppTheme.fontJudulKartu,
-                            color: Colors.white,
-                          ),
+                            )
+                          : const Icon(
+                              Icons.cloud_upload_rounded,
+                              color: Colors.white,
+                            ),
+                      label: Text(
+                        _saving
+                            ? (_isEditing
+                                  ? 'Menyimpan perubahan...'
+                                  : 'Menyimpan data...')
+                            : (_isEditing
+                                  ? 'Simpan Perubahan'
+                                  : 'Simpan Pengawasan'),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: AppTheme.fontJudulKartu,
+                          color: Colors.white,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
-      ),
+            ),
     ),
   );
 }
@@ -1357,6 +1243,64 @@ class _RequiredCheck {
   final _Section section;
   final bool hasError;
   _RequiredCheck(this.section, this.hasError);
+}
+
+/// Pilihan 2-3 opsi bergaya iOS (segmented control) dengan label di atas.
+class ChoiceField<T extends Object> extends StatelessWidget {
+  const ChoiceField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.choices,
+    required this.onChanged,
+  });
+
+  final String label;
+  final T value;
+  final Map<T, String> choices;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          label,
+          style: TextStyle(
+            color: AppTheme.textColor(context),
+            fontSize: AppTheme.fontIsiKecil,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 9),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<T>(
+            groupValue: choices.containsKey(value) ? value : null,
+            backgroundColor: AppTheme.surfaceMuted(context),
+            children: <T, Widget>{
+              for (final MapEntry<T, String> e in choices.entries)
+                e.key: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    e.value,
+                    style: TextStyle(
+                      fontSize: AppTheme.fontIsiKecil,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.textColor(context),
+                    ),
+                  ),
+                ),
+            },
+            onValueChanged: (T? v) {
+              if (v != null) onChanged(v);
+            },
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 enum _BackAction { discard, cancel, saveDraft }

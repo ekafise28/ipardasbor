@@ -219,7 +219,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
         border: Border.all(color: border),
       ),
       child: Column(
@@ -244,14 +244,16 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
   Widget _header() {
     return InkWell(
       onTap: () => setState(() => _expanded = !_expanded),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
         decoration: BoxDecoration(
           color: AppTheme.surfaceMuted(context),
           borderRadius: BorderRadius.vertical(
-            top: const Radius.circular(15),
-            bottom: _expanded ? Radius.zero : const Radius.circular(15),
+            top: const Radius.circular(AppTheme.radiusKartu),
+            bottom: _expanded
+                ? Radius.zero
+                : const Radius.circular(AppTheme.radiusKartu),
           ),
         ),
         child: Row(
@@ -262,7 +264,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: _primary,
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 '${widget.index + 1}',
@@ -282,13 +284,13 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
                 style: TextStyle(
                   color: AppTheme.textColor(context),
                   fontWeight: FontWeight.w700,
-                  fontSize: 14,
+                  fontSize: AppTheme.fontJudulKartu,
                 ),
               ),
             ),
             _StatusBadge(status: _d.validasiStatus),
             IconButton(
-              icon: const Icon(Icons.delete_outline_rounded, color: Colors.red),
+              icon: Icon(Icons.delete_outline_rounded, color: AppTheme.danger),
               onPressed: widget.onRemove,
               tooltip: 'Hapus akomodasi ini',
             ),
@@ -505,11 +507,6 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
               builder: (context, offline, _) => SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
                   onPressed: (_cekLoading || offline) ? null : _cekValidasi,
                   icon: _cekLoading
                       ? const SizedBox(
@@ -540,8 +537,8 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
               style: TextStyle(
                 fontSize: 12,
                 color: _d.validasiStatus == AkomodasiValidasiStatus.valid
-                    ? Colors.green[700]
-                    : Colors.red[700],
+                    ? AppTheme.success
+                    : AppTheme.danger,
               ),
             ),
           ],
@@ -785,15 +782,15 @@ class _StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (Color color, IconData icon) = switch (status) {
-      AkomodasiValidasiStatus.valid => (Colors.green, Icons.check_circle),
-      AkomodasiValidasiStatus.tidakValid => (Colors.orange, Icons.error),
-      AkomodasiValidasiStatus.gagalKoneksi => (Colors.red, Icons.wifi_off),
+      AkomodasiValidasiStatus.valid => (AppTheme.success, Icons.check_circle),
+      AkomodasiValidasiStatus.tidakValid => (AppTheme.warning, Icons.error),
+      AkomodasiValidasiStatus.gagalKoneksi => (AppTheme.danger, Icons.wifi_off),
       AkomodasiValidasiStatus.sedangMemeriksa => (
-        Colors.blueGrey,
+        AppTheme.menuProfil,
         Icons.hourglass_top,
       ),
       AkomodasiValidasiStatus.belumDicek => (
-        Colors.grey,
+        AppTheme.textMuted,
         Icons.circle_outlined,
       ),
     };

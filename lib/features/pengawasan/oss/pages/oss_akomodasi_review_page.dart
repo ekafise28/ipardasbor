@@ -6,7 +6,9 @@ import 'package:ipardasbor/core/constants/ota_platform_constants.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
 import 'package:ipardasbor/shared/utils/foto_auth.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart'
     show BarisTile, Baris, KotakBaris;
 
@@ -178,63 +180,40 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
         );
       }
       if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: const Icon(Icons.check_circle, color: Colors.green, size: 52),
-          title: const Text('Berhasil'),
-          content: Text(
-            _isEditing
-                ? 'Perubahan data berhasil disimpan.'
-                : 'Data Manajemen Akomodasi berhasil disimpan ke server.',
-          ),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(c),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: 'Berhasil',
+        message: _isEditing
+            ? 'Perubahan data berhasil disimpan.'
+            : 'Data Manajemen Akomodasi berhasil disimpan ke server.',
+        aksi: const <AlertAksi<void>>[
+          AlertAksi<void>(label: 'OK', utama: true),
+        ],
       );
       if (mounted) _tutupSemua();
     } on ApiException catch (e) {
       if (!mounted) return;
 
       if (_isEditing && e.statusCode == 409) {
-        await showDialog<void>(
-          context: context,
-          builder: (c) => AlertDialog(
-            icon: const Icon(
-              Icons.sync_problem_rounded,
-              color: AppTheme.amber,
-              size: 48,
-            ),
-            title: const Text('Data sudah berubah'),
-            content: const Text(
+        await showAppAlert<void>(
+          context,
+          title: 'Data sudah berubah',
+          message:
               'Data ini sudah diubah oleh pengguna lain. Perubahan Anda '
               'belum tersimpan. Detail akan dimuat ulang.',
-            ),
-            actions: [
-              FilledButton(
-                onPressed: () => Navigator.pop(c),
-                child: const Text('Muat Ulang'),
-              ),
-            ],
-          ),
+          aksi: const <AlertAksi<void>>[
+            AlertAksi<void>(label: 'Muat Ulang', utama: true),
+          ],
         );
         if (mounted) _tutupSemua();
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.message)));
-    } catch (_) {
+      tampilkanPesan(context, e.message);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Gagal menyimpan data. Periksa koneksi internet.'),
-        ),
+      tampilkanPesan(
+        context,
+        'Gagal menyimpan data. Periksa koneksi internet.',
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -261,13 +240,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        title: Text(
-          _isEditing ? 'Review Perubahan' : 'Review Sebelum Simpan',
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
+        title: Text(_isEditing ? 'Review Perubahan' : 'Review Sebelum Simpan'),
       ),
       body: _loadingWilayah
           ? const Center(child: CircularProgressIndicator())
@@ -331,11 +304,6 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                   width: double.infinity,
                   height: 48,
                   child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                    ),
                     onPressed: _saving ? null : () => Navigator.pop(context),
                     icon: const Icon(Icons.arrow_back_rounded),
                     label: const Text(
@@ -351,12 +319,6 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                     height: 54,
                     child: FilledButton.icon(
                       onPressed: (_saving || offline) ? null : _submit,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppTheme.primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                      ),
                       icon: _saving
                           ? const SizedBox(
                               width: 20,
@@ -574,7 +536,7 @@ class _ReviewSectionState extends State<_ReviewSection> {
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
         border: Border.all(color: AppTheme.border(context)),
       ),
       child: Column(
@@ -582,7 +544,7 @@ class _ReviewSectionState extends State<_ReviewSection> {
         children: <Widget>[
           InkWell(
             onTap: () => setState(() => _expanded = !_expanded),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               child: Row(
@@ -611,7 +573,7 @@ class _ReviewSectionState extends State<_ReviewSection> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: AppTheme.textColor(context),
-                        fontSize: 14,
+                        fontSize: AppTheme.fontJudulKartu,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

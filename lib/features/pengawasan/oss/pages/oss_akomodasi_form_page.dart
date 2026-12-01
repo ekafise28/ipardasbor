@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/features/pengawasan/oss/pages/oss_akomodasi_review_page.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 import '../../../../app/app_theme.dart';
 import '../../../../core/api/api_client.dart';
@@ -62,9 +65,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
 
   Future<void> _hapusAkomodasi(int index) async {
     if (_items.length <= 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Minimal harus ada satu data akomodasi.')),
-      );
+      tampilkanPesan(context, 'Minimal harus ada satu data akomodasi.');
       return;
     }
 
@@ -73,27 +74,16 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
     // Item yang sudah ada di server: konfirmasi dulu, karena foto dan OTA-nya
     // ikut terhapus saat perubahan disimpan.
     if (item.id != null) {
-      final bool? yakin = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Hapus akomodasi ini?'),
-          content: const Text(
-            'Data beserta foto dan OTA akomodasi ini akan dihapus dari server '
-            'setelah Anda menyimpan perubahan.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: const Text('Batal'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: const Text('Hapus'),
-            ),
-          ],
+      final bool yakin = await showConfirmSheet(
+        context,
+        title: 'Hapus akomodasi ini?',
+        message: const Text(
+          'Data beserta foto dan OTA akomodasi ini akan dihapus dari server '
+          'setelah Anda menyimpan perubahan.',
         ),
+        confirmLabel: 'Hapus',
       );
-      if (yakin != true || !mounted) return;
+      if (!yakin || !mounted) return;
       _hapusAkomodasiIds.add(item.id!);
     }
 
@@ -138,14 +128,11 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
 
     if (!formValid || belumLengkap.isNotEmpty) {
       setState(() {});
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            belumLengkap.isNotEmpty
-                ? 'Lengkapi data akomodasi nomor: ${belumLengkap.join(', ')}.'
-                : 'Periksa kembali data yang diisi.',
-          ),
-        ),
+      tampilkanPesan(
+        context,
+        belumLengkap.isNotEmpty
+            ? 'Lengkapi data akomodasi nomor: ${belumLengkap.join(', ')}.'
+            : 'Periksa kembali data yang diisi.',
       );
       return;
     }
@@ -168,29 +155,13 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        titleSpacing: 4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _isEditing
-                  ? 'Edit Tahap 2 - Akomodasi'
-                  : 'Tahap 2 - Akomodasi yang Dikelola',
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              _isEditing
-                  ? 'NIB, KBLI, dan NKU akomodasi lama terkunci'
-                  : 'Minimal satu akomodasi, isi lengkap tiap kartu',
-              style: const TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ],
+        title: TwoLineTitle(
+          title: _isEditing
+              ? 'Edit Tahap 2 - Akomodasi'
+              : 'Tahap 2 - Akomodasi',
+          subtitle: _isEditing
+              ? 'NIB, KBLI, dan NKU akomodasi lama terkunci'
+              : 'Minimal satu akomodasi, isi lengkap tiap kartu',
         ),
       ),
       body: Form(
@@ -211,12 +182,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
             SizedBox(
               width: double.infinity,
               height: 48,
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                ),
+              child: OutlinedButton.icon(                
                 onPressed: _tambahAkomodasi,
                 icon: const Icon(Icons.add),
                 label: const Text(
@@ -229,13 +195,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
             SizedBox(
               height: 54,
               child: FilledButton.icon(
-                onPressed: _submit,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                ),
+                onPressed: _submit,                
                 icon: const Icon(
                   Icons.rate_review_outlined,
                   color: Colors.white,

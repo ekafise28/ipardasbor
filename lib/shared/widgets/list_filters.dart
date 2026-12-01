@@ -42,6 +42,11 @@ class ListSearchField extends StatelessWidget {
   /// Aksi tambahan di ujung kanan (mis. tombol tempel dan scan OCR).
   final Widget? trailing;
 
+  static final OutlineInputBorder _tanpaGaris = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(10),
+    borderSide: BorderSide.none,
+  );
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -87,10 +92,9 @@ class ListSearchField extends StatelessWidget {
             filled: true,
             fillColor: AppTheme.surface(context),
             contentPadding: const EdgeInsets.symmetric(vertical: 0),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
+            border: _tanpaGaris,
+            enabledBorder: _tanpaGaris,
+            focusedBorder: _tanpaGaris,
           ),
         );
       },
@@ -154,7 +158,7 @@ class StatusFilterBar extends StatelessWidget {
             onSelected: (_) => onChanged(o.value),
             labelStyle: TextStyle(
               fontSize: AppTheme.fontIsiKecil,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: aktif ? o.color : AppTheme.textSecondary(context),
             ),
             selectedColor: o.color.withValues(alpha: 0.14),
@@ -274,8 +278,8 @@ class FilterAction extends StatelessWidget {
       icon: Badge(
         isLabelVisible: activeCount > 0,
         label: Text('$activeCount'),
-        backgroundColor: Colors.amberAccent,
-        textColor: Colors.black87,
+        backgroundColor: AppTheme.danger,
+        textColor: Colors.white,
         child: const Icon(Icons.filter_list_rounded),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/non_oss_form_page.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
@@ -13,8 +14,11 @@ import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/shared/utils/form_validators.dart';
 import 'package:ipardasbor/shared/utils/ota_utils.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
+import 'package:ipardasbor/shared/widgets/form/form_section.dart';
 import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 import '../../../../core/api/api_client.dart';
 import '../../../../shared/region/models/region_option.dart';
@@ -414,11 +418,10 @@ class _OssFormPageState extends State<OssFormPage>
 
   void _error(Object e) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
-        backgroundColor: Colors.red,
-      ),
+    tampilkanPesan(
+      context,
+      e.toString().replaceFirst('Exception: ', ''),
+      sukses: false,
     );
   }
 
@@ -502,19 +505,13 @@ class _OssFormPageState extends State<OssFormPage>
       if (!mounted) return;
       setState(() => _saving = false);
 
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: const Icon(Icons.check_circle, color: Colors.green, size: 52),
-          title: const Text('Berhasil'),
-          content: const Text('Perubahan data berhasil disimpan.'),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(c),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: 'Berhasil',
+        message: 'Perubahan data berhasil disimpan.',
+        aksi: const <AlertAksi<void>>[
+          AlertAksi<void>(label: 'OK', utama: true),
+        ],
       );
       if (mounted) Navigator.pop(context, true);
     } on ApiException catch (e) {
@@ -522,26 +519,15 @@ class _OssFormPageState extends State<OssFormPage>
       setState(() => _saving = false);
 
       if (e.statusCode == 409) {
-        await showDialog<void>(
-          context: context,
-          builder: (c) => AlertDialog(
-            icon: const Icon(
-              Icons.sync_problem_rounded,
-              color: AppTheme.amber,
-              size: 48,
-            ),
-            title: const Text('Data sudah berubah'),
-            content: const Text(
+        await showAppAlert<void>(
+          context,
+          title: 'Data sudah berubah',
+          message:
               'Data ini sudah diubah oleh pengguna lain. Perubahan Anda '
               'belum tersimpan. Detail akan dimuat ulang.',
-            ),
-            actions: [
-              FilledButton(
-                onPressed: () => Navigator.pop(c),
-                child: const Text('Muat Ulang'),
-              ),
-            ],
-          ),
+          aksi: const <AlertAksi<void>>[
+            AlertAksi<void>(label: 'Muat Ulang', utama: true),
+          ],
         );
         if (mounted) Navigator.pop(context, true);
       } else {
@@ -658,8 +644,6 @@ class _OssFormPageState extends State<OssFormPage>
         decoration: InputDecoration(
           labelText: '$label${required ? ' *' : ''}',
           hintText: hintText,
-          filled: true,
-          fillColor: AppTheme.scaffoldColorDynamic(context),
           prefixIcon: Icon(icon, size: 20),
           suffixIcon: diubah
               ? Tooltip(
@@ -667,7 +651,7 @@ class _OssFormPageState extends State<OssFormPage>
                   child: Icon(
                     Icons.edit_note_rounded,
                     size: 20,
-                    color: Colors.orange.shade700,
+                    color: AppTheme.amberDark
                   ),
                 )
               : null,
@@ -711,91 +695,6 @@ class _OssFormPageState extends State<OssFormPage>
     );
   }
 
-  Widget _choice<T>({
-    required String label,
-    required T value,
-    required Map<T, String> choices,
-    required ValueChanged<T> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            color: AppTheme.textColor(context),
-            fontSize: AppTheme.fontIsiKecil,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 9),
-        Row(
-          children: choices.entries.map((entry) {
-            final selected = entry.key == value;
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  right: entry.key == choices.keys.last ? 0 : 8,
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: () => onChanged(entry.key),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 13,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppTheme.textOnBrandBadge
-                          : AppTheme.scaffoldColorDynamic(context),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: selected
-                            ? AppTheme.primaryColor
-                            : AppTheme.border(context),
-                        width: selected ? 1.5 : 1,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          selected
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_off,
-                          size: 18,
-                          color: selected
-                              ? AppTheme.primaryColor
-                              : AppTheme.textMuted,
-                        ),
-                        const SizedBox(width: 7),
-                        Flexible(
-                          child: Text(
-                            entry.value,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: selected
-                                  ? AppTheme.primaryColor
-                                  : AppTheme.textSecondary(context),
-                              fontSize: AppTheme.fontIsiKecil,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
-
   /// Banner status validasi di atas form: hijau kalau data OSS tervalidasi,
   /// merah kalau belum. Sengaja mencolok supaya petugas langsung tahu
   /// kondisi data sebelum mengisi form.
@@ -813,7 +712,7 @@ class _OssFormPageState extends State<OssFormPage>
           end: Alignment.bottomRight,
           colors: [warnaAwal, warnaAkhir],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -919,7 +818,7 @@ class _OssFormPageState extends State<OssFormPage>
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: AppTheme.scaffoldColorDynamic(context),
+          fillColor: AppTheme.surfaceMuted(context),
           prefixIcon: Icon(icon, size: 20),
           suffixIcon: Icon(
             Icons.lock_outline_rounded,
@@ -970,528 +869,354 @@ class _OssFormPageState extends State<OssFormPage>
   }
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: AppTheme.formTheme(context),
-    child: Scaffold(
-      backgroundColor: AppTheme.scaffoldColorDynamic(context),
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        titleSpacing: 4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _isEditing ? 'Edit Pengawasan OSS' : 'Validasi OSS',
-              style: const TextStyle(
-                fontSize: AppTheme.fontJudulHalaman,
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Text(
-              _namaBidang ?? 'Form lanjutan pendataan usaha',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: AppTheme.fontKeterangan,
-                color: Colors.white,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: AppTheme.scaffoldColorDynamic(context),
+    appBar: AppBar(
+      title: TwoLineTitle(
+        title: _isEditing ? 'Edit Pengawasan OSS' : 'Validasi OSS',
+        subtitle: _namaBidang ?? 'Form lanjutan pendataan usaha',
       ),
-      body: _loadingRegions
-          ? const Center(child: CircularProgressIndicator())
-          : Form(
-              key: _key,
-              child: SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                // Screenshot Scroll
-                child: FullPageCapture(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _statusBanner(),
-                        FormSectionOss(
-                          number: 1,
-                          title: 'Identitas Usaha',
-                          subtitle:
-                              'NIB, KBLI, dan NKU terkunci dari hasil validasi.',
-                          icon: Icons.store,
-                          hasError: _sectionErrors.contains(_Section.identitas),
-                          child: Column(
-                            children: [
-                              _identityStrip(),
-                              _text(
-                                'Nama Pemilik',
-                                _namaPemilikCtrl,
-                                (v) => _data.namaPemilik = v,
-                                icon: Icons.person_outline_rounded,
-                                autofillKey: 'namaPemilik',
-                              ),
-                              _text(
-                                'Nama Brand',
-                                _namaBrandCtrl,
-                                (v) => _data.namaBrand = v,
-                                icon: Icons.storefront_outlined,
-                              ),
-                              if (!_isManajemenAkomodasi)
-                                (_data.isValid || _isEditing)
-                                    ? _lockedField(
-                                        _isEditing
-                                            ? 'Jenis Produk'
-                                            : 'Jenis Produk (dari KBLI)',
-                                        _isEditing
-                                            ? _labelJenisProdukEdit
-                                            : _labelJenisProdukTerkunci,
-                                      )
-                                    : JenisProdukDropdown(
-                                        options: _jenisProdukOptions,
-                                        value: _data.jenisProduk,
-                                        onChanged: (v) => setState(
-                                          () => _data.jenisProduk = v,
-                                        ),
-                                      ),
-                            ],
-                          ),
-                        ),
-                        FormSectionOss(
-                          number: 2,
-                          title: 'Wilayah dan Alamat',
-                          subtitle:
-                              'Pilih wilayah secara berurutan hingga kelurahan.',
-                          icon: Icons.location_city,
-                          hasError: _sectionErrors.contains(_Section.wilayah),
-                          child: Column(
-                            children: [
-                              _region(
-                                'Provinsi',
-                                _data.provinsiId,
-                                _provinces,
-                                _chooseProvince,
-                                hintNamaAsli: _hintWilayahAsli['provinsi'],
-                              ),
-                              _region(
-                                'Kabupaten/Kota',
-                                _data.kabupatenId,
-                                _regencies,
-                                _chooseRegency,
-                                hintNamaAsli: _hintWilayahAsli['kabupaten'],
-                              ),
-                              _region(
-                                'Kecamatan',
-                                _data.kecamatanId,
-                                _districts,
-                                _chooseDistrict,
-                                hintNamaAsli: _hintWilayahAsli['kecamatan'],
-                              ),
-                              _region(
-                                'Kelurahan/Desa',
-                                _data.kelurahanId,
-                                _villages,
-                                (v) => setState(() => _data.kelurahanId = v),
-                                hintNamaAsli: _hintWilayahAsli['kelurahan'],
-                              ),
-                              _text(
-                                'Alamat Lengkap',
-                                _alamatCtrl,
-                                (v) => _data.alamat = v,
-                                lines: 3,
-                                icon: Icons.home_work_outlined,
-                                autofillKey: 'alamat',
-                              ),
-                            ],
-                          ),
-                        ),
-                        FormSectionOss(
-                          number: 3,
-                          title: 'Lokasi dan Peta',
-                          subtitle:
-                              'Ambil koordinat langsung dari perangkat petugas.',
-                          icon: Icons.gps_fixed,
-                          hasError: _sectionErrors.contains(_Section.lokasi),
-                          child: LocationPicker(
-                            latitude: _data.latitude,
-                            longitude: _data.longitude,
-                            loading: gpsLoading,
-                            status: gpsStatus,
-                            sisaDetik: gpsCountdown,
-                            source: gpsSource,
-                            savedAt: gpsSavedAt,
-                            onGetLocation: () => ambilLokasiGps(
-                              onBerhasil: (hasil) => setState(() {
-                                _data.latitude = hasil.position.latitude
-                                    .toStringAsFixed(8);
-                                _data.longitude = hasil.position.longitude
-                                    .toStringAsFixed(8);
-                              }),
+    ),
+    body: _loadingRegions
+        ? const Center(child: CircularProgressIndicator.adaptive())
+        : Form(
+            key: _key,
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              // Screenshot Scroll
+              child: FullPageCapture(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _statusBanner(),
+                      FormSection(
+                        number: 1,
+                        title: 'Identitas Usaha',
+                        subtitle:
+                            'NIB, KBLI, dan NKU terkunci dari hasil validasi.',
+                        icon: Icons.store,
+                        hasError: _sectionErrors.contains(_Section.identitas),
+                        child: Column(
+                          children: [
+                            _identityStrip(),
+                            _text(
+                              'Nama Pemilik',
+                              _namaPemilikCtrl,
+                              (v) => _data.namaPemilik = v,
+                              icon: Icons.person_outline_rounded,
+                              autofillKey: 'namaPemilik',
                             ),
-                          ),
-                        ),
-                        FormSectionOss(
-                          number: 4,
-                          title: 'Kontak',
-                          subtitle:
-                              'Data kontak aktif memudahkan proses verifikasi.',
-                          icon: Icons.contact_phone,
-                          hasError: _sectionErrors.contains(_Section.kontak),
-                          child: Column(
-                            children: [
-                              _text(
-                                'NPWPD',
-                                _npwpdCtrl,
-                                (v) => _data.npwpd = v,
-                                required: false,
-                                icon: Icons.badge_outlined,
-                              ),
-                              _text(
-                                'Website',
-                                _websiteCtrl,
-                                (v) => _data.website = v,
-                                required: false,
-                                type: TextInputType.url,
-                                hintText: 'https://www.example.com',
-                                validator: _urlValidator,
-                                icon: Icons.language_rounded,
-                              ),
-                              _text(
-                                'Telepon/WhatsApp',
-                                _noHpCtrl,
-                                (v) => _data.noHp = v,
-                                type: TextInputType.phone,
-                                hintText: '081234567890',
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  LengthLimitingTextInputFormatter(15),
-                                ],
-                                validator: _phoneValidator,
-                                icon: Icons.phone_outlined,
-                                autofillKey: 'noHp',
-                              ),
-                              _text(
-                                'Email',
-                                _emailCtrl,
-                                (v) => _data.email = v,
-                                type: TextInputType.emailAddress,
-                                hintText: 'example@example.com',
-                                validator: _emailValidator,
-                                icon: Icons.email_outlined,
-                                autofillKey: 'email',
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (!_isManajemenAkomodasi)
-                          FormSectionOss(
-                            number: 5,
-                            title: 'Platform OTA',
-                            subtitle: 'Catat platform dan URL listing usaha.',
-                            icon: Icons.travel_explore,
-                            hasError: _sectionErrors.contains(_Section.ota),
-                            child: Column(
-                              children: [
-                                _choice<String>(
-                                  label: 'Apakah terdaftar di OTA? *',
-                                  value: _data.terdaftarOta,
-                                  choices: const {'YA': 'Ya', 'TIDAK': 'Tidak'},
-                                  onChanged: (v) =>
-                                      setState(() => _data.terdaftarOta = v),
-                                ),
-                                if (_data.terdaftarOta == 'YA') ...[
-                                  const SizedBox(height: 12),
-                                  OtaPlatformSelector(
-                                    urls: _data.otaUrls,
-                                    onChanged: (v) => setState(() {
-                                      _data.otaUrls
-                                        ..clear()
-                                        ..addAll(v);
-                                    }),
-                                    lainnyaNama: _data.otaLainnyaNama,
-                                    onLainnyaChanged: (v) =>
-                                        _data.otaLainnyaNama = v,
-                                  ),
-                                ],
-                              ],
+                            _text(
+                              'Nama Brand',
+                              _namaBrandCtrl,
+                              (v) => _data.namaBrand = v,
+                              icon: Icons.storefront_outlined,
                             ),
-                          ),
-                        if (!_data.isValid)
-                          FormSectionOss(
-                            number: 6,
-                            title: 'Status Hasil Pengawasan',
-                            subtitle:
-                                'Pilih kondisi yang ditemukan di lapangan.',
-                            icon: Icons.report_gmailerrorred_rounded,
-                            hasError: _sectionErrors.contains(
-                              _Section.ketidaksesuaian,
-                            ),
-                            child: StatusKetidaksesuaianSelector(
-                              options: StatusKetidaksesuaianSelector
-                                  .ossStatusHasilOptions,
-                              selected: _data.statusKetidaksesuaian,
-                              onChanged: (v) => setState(() {
-                                _data.statusKetidaksesuaian
-                                  ..clear()
-                                  ..addAll(v);
-                              }),
-                              keteranganLainnya:
-                                  _data.keteranganKetidaksesuaian,
-                              onKeteranganChanged: (v) =>
-                                  _data.keteranganKetidaksesuaian = v,
-                            ),
-                          ),
-                        FormSectionOss(
-                          number: _data.isValid ? 6 : 7,
-                          title: 'Catatan dan Tanggal',
-                          icon: Icons.fact_check,
-                          hasError: _sectionErrors.contains(_Section.hasil),
-                          child: Column(
-                            children: [
-                              _text(
-                                'Catatan Petugas',
-                                _catatanPetugasCtrl,
-                                (v) => _data.catatanPetugas = v,
-                                required: false,
-                                lines: 3,
-                                icon: Icons.edit_note_rounded,
-                              ),
-                              ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                title: const Text('Tanggal Pengawasan *'),
-                                subtitle: Text(
-                                  DateFormat(
-                                    'dd-MM-yyyy',
-                                  ).format(_data.tanggalPengawasan),
-                                ),
-                                trailing: Icon(
-                                  _isEditing
-                                      ? Icons.lock_outline_rounded
-                                      : Icons.calendar_month,
-                                ),
-                                onTap: _isEditing ? null : _date,
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (!_isManajemenAkomodasi)
-                          FormSectionOss(
-                            number: _data.isValid ? 7 : 8,
-                            title: 'Foto Dokumentasi',
-                            subtitle:
-                                'Tambahkan 1–5 foto kondisi usaha di lapangan.',
-                            icon: Icons.photo_camera,
-                            hasError: _sectionErrors.contains(_Section.foto),
-                            child: PhotoPicker(
-                              photos: _data.photos,
-                              existingUrls: <String>[
-                                for (final f in _data.fotoLama) f.url,
-                              ],
-                              onRemoveExisting: (int i) => setState(() {
-                                final f = _data.fotoLama.removeAt(i);
-                                _data.fotoHapusIds.add(f.id);
-                              }),
-                              onChanged: (v) => setState(() {
-                                _data.photos
-                                  ..clear()
-                                  ..addAll(v);
-                              }),
-                            ),
-                          ),
-                        SizedBox(
-                          height: 54,
-                          child: FilledButton.icon(
-                            onPressed: _saving ? null : _submit,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppTheme.primaryColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                            ),
-                            icon: _saving
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
+                            if (!_isManajemenAkomodasi)
+                              (_data.isValid || _isEditing)
+                                  ? _lockedField(
+                                      _isEditing
+                                          ? 'Jenis Produk'
+                                          : 'Jenis Produk (dari KBLI)',
+                                      _isEditing
+                                          ? _labelJenisProdukEdit
+                                          : _labelJenisProdukTerkunci,
+                                    )
+                                  : JenisProdukDropdown(
+                                      options: _jenisProdukOptions,
+                                      value: _data.jenisProduk,
+                                      onChanged: (v) =>
+                                          setState(() => _data.jenisProduk = v),
                                     ),
-                                  )
-                                : Icon(
-                                    _isManajemenAkomodasi
-                                        ? Icons.arrow_forward_rounded
-                                        : Icons.cloud_upload_rounded,
+                          ],
+                        ),
+                      ),
+                      FormSection(
+                        number: 2,
+                        title: 'Wilayah dan Alamat',
+                        subtitle:
+                            'Pilih wilayah secara berurutan hingga kelurahan.',
+                        icon: Icons.location_city,
+                        hasError: _sectionErrors.contains(_Section.wilayah),
+                        child: Column(
+                          children: [
+                            _region(
+                              'Provinsi',
+                              _data.provinsiId,
+                              _provinces,
+                              _chooseProvince,
+                              hintNamaAsli: _hintWilayahAsli['provinsi'],
+                            ),
+                            _region(
+                              'Kabupaten/Kota',
+                              _data.kabupatenId,
+                              _regencies,
+                              _chooseRegency,
+                              hintNamaAsli: _hintWilayahAsli['kabupaten'],
+                            ),
+                            _region(
+                              'Kecamatan',
+                              _data.kecamatanId,
+                              _districts,
+                              _chooseDistrict,
+                              hintNamaAsli: _hintWilayahAsli['kecamatan'],
+                            ),
+                            _region(
+                              'Kelurahan/Desa',
+                              _data.kelurahanId,
+                              _villages,
+                              (v) => setState(() => _data.kelurahanId = v),
+                              hintNamaAsli: _hintWilayahAsli['kelurahan'],
+                            ),
+                            _text(
+                              'Alamat Lengkap',
+                              _alamatCtrl,
+                              (v) => _data.alamat = v,
+                              lines: 3,
+                              icon: Icons.home_work_outlined,
+                              autofillKey: 'alamat',
+                            ),
+                          ],
+                        ),
+                      ),
+                      FormSection(
+                        number: 3,
+                        title: 'Lokasi dan Peta',
+                        subtitle:
+                            'Ambil koordinat langsung dari perangkat petugas.',
+                        icon: Icons.gps_fixed,
+                        hasError: _sectionErrors.contains(_Section.lokasi),
+                        child: LocationPicker(
+                          latitude: _data.latitude,
+                          longitude: _data.longitude,
+                          loading: gpsLoading,
+                          status: gpsStatus,
+                          sisaDetik: gpsCountdown,
+                          source: gpsSource,
+                          savedAt: gpsSavedAt,
+                          onGetLocation: () => ambilLokasiGps(
+                            onBerhasil: (hasil) => setState(() {
+                              _data.latitude = hasil.position.latitude
+                                  .toStringAsFixed(8);
+                              _data.longitude = hasil.position.longitude
+                                  .toStringAsFixed(8);
+                            }),
+                          ),
+                        ),
+                      ),
+                      FormSection(
+                        number: 4,
+                        title: 'Kontak',
+                        subtitle:
+                            'Data kontak aktif memudahkan proses verifikasi.',
+                        icon: Icons.contact_phone,
+                        hasError: _sectionErrors.contains(_Section.kontak),
+                        child: Column(
+                          children: [
+                            _text(
+                              'NPWPD',
+                              _npwpdCtrl,
+                              (v) => _data.npwpd = v,
+                              required: false,
+                              icon: Icons.badge_outlined,
+                            ),
+                            _text(
+                              'Website',
+                              _websiteCtrl,
+                              (v) => _data.website = v,
+                              required: false,
+                              type: TextInputType.url,
+                              hintText: 'https://www.example.com',
+                              validator: _urlValidator,
+                              icon: Icons.language_rounded,
+                            ),
+                            _text(
+                              'Telepon/WhatsApp',
+                              _noHpCtrl,
+                              (v) => _data.noHp = v,
+                              type: TextInputType.phone,
+                              hintText: '081234567890',
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(15),
+                              ],
+                              validator: _phoneValidator,
+                              icon: Icons.phone_outlined,
+                              autofillKey: 'noHp',
+                            ),
+                            _text(
+                              'Email',
+                              _emailCtrl,
+                              (v) => _data.email = v,
+                              type: TextInputType.emailAddress,
+                              hintText: 'example@example.com',
+                              validator: _emailValidator,
+                              icon: Icons.email_outlined,
+                              autofillKey: 'email',
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!_isManajemenAkomodasi)
+                        FormSection(
+                          number: 5,
+                          title: 'Platform OTA',
+                          subtitle: 'Catat platform dan URL listing usaha.',
+                          icon: Icons.travel_explore,
+                          hasError: _sectionErrors.contains(_Section.ota),
+                          child: Column(
+                            children: [
+                              ChoiceField<String>(
+                                label: 'Apakah terdaftar di OTA? *',
+                                value: _data.terdaftarOta,
+                                choices: const {'YA': 'Ya', 'TIDAK': 'Tidak'},
+                                onChanged: (v) =>
+                                    setState(() => _data.terdaftarOta = v),
+                              ),
+                              if (_data.terdaftarOta == 'YA') ...[
+                                const SizedBox(height: 12),
+                                OtaPlatformSelector(
+                                  urls: _data.otaUrls,
+                                  onChanged: (v) => setState(() {
+                                    _data.otaUrls
+                                      ..clear()
+                                      ..addAll(v);
+                                  }),
+                                  lainnyaNama: _data.otaLainnyaNama,
+                                  onLainnyaChanged: (v) =>
+                                      _data.otaLainnyaNama = v,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      if (!_data.isValid)
+                        FormSection(
+                          number: 6,
+                          title: 'Status Hasil Pengawasan',
+                          subtitle: 'Pilih kondisi yang ditemukan di lapangan.',
+                          icon: Icons.report_gmailerrorred_rounded,
+                          hasError: _sectionErrors.contains(
+                            _Section.ketidaksesuaian,
+                          ),
+                          child: StatusKetidaksesuaianSelector(
+                            options: StatusKetidaksesuaianSelector
+                                .ossStatusHasilOptions,
+                            selected: _data.statusKetidaksesuaian,
+                            onChanged: (v) => setState(() {
+                              _data.statusKetidaksesuaian
+                                ..clear()
+                                ..addAll(v);
+                            }),
+                            keteranganLainnya: _data.keteranganKetidaksesuaian,
+                            onKeteranganChanged: (v) =>
+                                _data.keteranganKetidaksesuaian = v,
+                          ),
+                        ),
+                      FormSection(
+                        number: _data.isValid ? 6 : 7,
+                        title: 'Catatan dan Tanggal',
+                        icon: Icons.fact_check,
+                        hasError: _sectionErrors.contains(_Section.hasil),
+                        child: Column(
+                          children: [
+                            _text(
+                              'Catatan Petugas',
+                              _catatanPetugasCtrl,
+                              (v) => _data.catatanPetugas = v,
+                              required: false,
+                              lines: 3,
+                              icon: Icons.edit_note_rounded,
+                            ),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text('Tanggal Pengawasan *'),
+                              subtitle: Text(
+                                DateFormat(
+                                  'dd-MM-yyyy',
+                                ).format(_data.tanggalPengawasan),
+                              ),
+                              trailing: Icon(
+                                _isEditing
+                                    ? Icons.lock_outline_rounded
+                                    : Icons.calendar_month,
+                              ),
+                              onTap: _isEditing ? null : _date,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!_isManajemenAkomodasi)
+                        FormSection(
+                          number: _data.isValid ? 7 : 8,
+                          title: 'Foto Dokumentasi',
+                          subtitle:
+                              'Tambahkan 1–5 foto kondisi usaha di lapangan.',
+                          icon: Icons.photo_camera,
+                          hasError: _sectionErrors.contains(_Section.foto),
+                          child: PhotoPicker(
+                            photos: _data.photos,
+                            existingUrls: <String>[
+                              for (final f in _data.fotoLama) f.url,
+                            ],
+                            onRemoveExisting: (int i) => setState(() {
+                              final f = _data.fotoLama.removeAt(i);
+                              _data.fotoHapusIds.add(f.id);
+                            }),
+                            onChanged: (v) => setState(() {
+                              _data.photos
+                                ..clear()
+                                ..addAll(v);
+                            }),
+                          ),
+                        ),
+                      SizedBox(
+                        height: 54,
+                        child: FilledButton.icon(
+                          onPressed: _saving ? null : _submit,                          
+                          icon: _saving
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
                                     color: Colors.white,
                                   ),
-                            label: Text(
-                              _saving
-                                  ? (_isEditing && !_isManajemenAkomodasi
-                                        ? 'Menyimpan perubahan...'
-                                        : 'Menyimpan data...')
-                                  : (_isManajemenAkomodasi
-                                        ? 'Lanjut ke Tahap 2'
-                                        : (_isEditing
-                                              ? 'Simpan Perubahan'
-                                              : 'Simpan Pengawasan')),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: AppTheme.fontJudulKartu,
-                                color: Colors.white,
-                              ),
+                                )
+                              : Icon(
+                                  _isManajemenAkomodasi
+                                      ? Icons.arrow_forward_rounded
+                                      : Icons.cloud_upload_rounded,
+                                  color: Colors.white,
+                                ),
+                          label: Text(
+                            _saving
+                                ? (_isEditing && !_isManajemenAkomodasi
+                                      ? 'Menyimpan perubahan...'
+                                      : 'Menyimpan data...')
+                                : (_isManajemenAkomodasi
+                                      ? 'Lanjut ke Tahap 2'
+                                      : (_isEditing
+                                            ? 'Simpan Perubahan'
+                                            : 'Simpan Pengawasan')),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: AppTheme.fontJudulKartu,
+                              color: Colors.white,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-    ),
-  );
-}
-
-/// Kartu section untuk halaman OSS - SENGAJA disalin dari [FormSection]
-/// milik Non-OSS (bukan reuse) sesuai keputusan untuk belum menyatukan ke
-/// shared widget. Style identik, gampang dipindah ke shared nanti.
-class FormSectionOss extends StatelessWidget {
-  const FormSectionOss({
-    super.key,
-    required this.number,
-    required this.title,
-    required this.icon,
-    required this.child,
-    this.subtitle,
-    this.hasError = false,
-  });
-
-  final int number;
-  final String title;
-  final String? subtitle;
-  final IconData icon;
-  final Widget child;
-  final bool hasError;
-
-  @override
-  Widget build(BuildContext context) {
-    const primary = AppTheme.primaryColor;
-    final Color border = AppTheme.border(context);
-    final Color surface = AppTheme.surface(context);
-    final Color headerBg = AppTheme.surfaceMuted(context);
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: hasError ? Colors.red.withValues(alpha: 0.05) : surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: hasError ? Colors.red : border,
-          width: hasError ? 1.5 : 1,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowForm,
-            blurRadius: 14,
-            offset: Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            decoration: BoxDecoration(
-              color: headerBg,
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(15),
-              ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: hasError ? Colors.red : primary,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: Text(
-                    '$number',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: surface,
-                    borderRadius: const BorderRadius.all(Radius.circular(9)),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: hasError ? Colors.red : primary,
-                    size: 19,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              title,
-                              style: TextStyle(
-                                color: AppTheme.textColor(context),
-                                fontSize: AppTheme.fontJudulKartu,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          if (hasError)
-                            const Icon(
-                              Icons.error_rounded,
-                              color: Colors.red,
-                              size: 17,
-                            ),
-                        ],
                       ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle!,
-                          style: TextStyle(
-                            color: AppTheme.textSecondary(context),
-                            fontSize: AppTheme.fontKeterangan,
-                            height: 1.3,
-                          ),
-                        ),
-                      ],
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
-              ],
+              ),
             ),
           ),
-          Padding(padding: const EdgeInsets.all(14), child: child),
-        ],
-      ),
-    );
-  }
+  );
 }
 
 enum _Section {

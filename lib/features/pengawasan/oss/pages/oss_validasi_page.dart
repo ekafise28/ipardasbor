@@ -280,15 +280,9 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: AppTheme.formTheme(context),
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: AppTheme.scaffoldColorDynamic(context),
         appBar: AppBar(
-          elevation: 0,
-          backgroundColor: AppTheme.primaryDark,
-          foregroundColor: Colors.white,
-          titleSpacing: 4,
           title: const TwoLineTitle(
             title: 'Validasi Data OSS',
             subtitle: 'Periksa NIB, KBLI, dan NKU usaha',
@@ -310,7 +304,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                     end: Alignment.bottomRight,
                     colors: AppTheme.formHeaderGradient,
                   ),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Row(
                   children: [
@@ -562,13 +556,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                 builder: (context, offline, _) => SizedBox(
                   height: 54,
                   child: FilledButton.icon(
-                    onPressed: (_submitting || offline) ? null : _submit,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                    ),
+                    onPressed: (_submitting || offline) ? null : _submit,                    
                     icon: _submitting
                         ? const SizedBox(
                             width: 20,
@@ -602,7 +590,6 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
             ],
           ),
         ),
-      ),
-    );
+      );
   }
 }
