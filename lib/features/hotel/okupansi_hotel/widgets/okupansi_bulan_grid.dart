@@ -76,7 +76,7 @@ class _SelBulan extends StatelessWidget {
               formatPersen(nilai, desimal: 1, kosong: '-'),
               style: TextStyle(
                 fontSize: 12.5,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: kosong
                     ? AppTheme.textMuted
                     : AppTheme.textColor(context),

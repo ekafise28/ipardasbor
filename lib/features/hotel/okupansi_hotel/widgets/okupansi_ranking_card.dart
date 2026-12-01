@@ -114,7 +114,7 @@ class _BarisPeringkat extends StatelessWidget {
                   '$urutan',
                   style: TextStyle(
                     fontSize: 12.5,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppTheme.textSecondary(context),
                   ),
                 ),
@@ -136,7 +136,7 @@ class _BarisPeringkat extends StatelessWidget {
                 formatPersen(nilai, desimal: 2),
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppTheme.textColor(context),
                 ),
               ),

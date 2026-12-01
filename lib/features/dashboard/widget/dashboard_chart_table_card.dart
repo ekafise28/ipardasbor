@@ -81,7 +81,7 @@ class _DashboardChartTableCardState extends State<DashboardChartTableCard> {
             style: TextStyle(
               color: AppTheme.textColor(context),
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 3),

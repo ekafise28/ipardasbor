@@ -166,7 +166,7 @@ class _BarisProvinsi extends StatelessWidget {
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
                     ),

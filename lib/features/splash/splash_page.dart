@@ -299,7 +299,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 28,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 1.4,
                   ),
                 ),

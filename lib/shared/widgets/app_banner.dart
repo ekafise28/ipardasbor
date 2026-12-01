@@ -31,7 +31,7 @@ class AppBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isDark = AppTheme.isDark(context);
 
     final (
       Color accent,
@@ -40,10 +40,10 @@ class AppBanner extends StatelessWidget {
       Color bodyColor,
     ) = switch (tone) {
       BannerTone.success => (
-        Colors.green,
-        Colors.green.withValues(alpha: 0.10),
-        Colors.green.shade700,
-        Colors.green.shade700,
+        AppTheme.success,
+        AppTheme.success.withValues(alpha: 0.10),
+        AppTheme.tintForeground(context, AppTheme.success),
+        AppTheme.tintForeground(context, AppTheme.success),
       ),
       BannerTone.warning => (
         AppTheme.warning,
@@ -88,7 +88,7 @@ class AppBanner extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
       decoration: BoxDecoration(
         color: surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: accent.withValues(alpha: 0.28)),
       ),
       child: Row(
@@ -113,7 +113,7 @@ class AppBanner extends StatelessWidget {
                     style: TextStyle(
                       color: titleColor,
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -142,7 +142,7 @@ class AppBanner extends StatelessWidget {
               ),
               child: Text(
                 actionLabel!,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
         ],

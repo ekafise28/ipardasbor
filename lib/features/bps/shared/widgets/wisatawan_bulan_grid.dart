@@ -93,7 +93,7 @@ class _SelBulan extends StatelessWidget {
                 kosong ? '-' : formatRingkas(n.toDouble()),
                 style: TextStyle(
                   fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: kosong
                       ? AppTheme.textMuted
                       : AppTheme.textColor(context),

@@ -240,7 +240,7 @@ mixin GpsCaptureMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObser
         title: const Text(
           'Aktifkan Lokasi?',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
         ),
         content: const Text(
           'Layanan lokasi (GPS) di perangkat ini sedang nonaktif. '
@@ -298,7 +298,7 @@ mixin GpsCaptureMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObser
         title: const Text(
           'Gunakan Koordinat Cadangan?',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
         ),
         content: Text(
           'Lokasi GPS tidak aktif. Gunakan koordinat tersimpan terakhir '

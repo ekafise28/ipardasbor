@@ -153,7 +153,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 ? const NotificationSkeleton()
                 : _items.isEmpty
                 ? _buildEmpty()
-                : RefreshIndicator(
+                : RefreshIndicator.adaptive(
                     onRefresh: _muat,
                     child: ListView.separated(
                       physics: const AlwaysScrollableScrollPhysics(),
@@ -281,7 +281,7 @@ class _NotificationTile extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: item.isRead
                             ? FontWeight.w600
-                            : FontWeight.w800,
+                            : FontWeight.w700,
                         fontSize: 13.5,
                         color: AppTheme.textColor(context),
                       ),

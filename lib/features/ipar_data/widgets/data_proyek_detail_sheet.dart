@@ -41,7 +41,7 @@ class _DetailIsi extends StatelessWidget {
           item.namaPerusahaan,
           style: TextStyle(
             fontSize: 17,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             height: 1.25,
             color: AppTheme.textColor(context),
           ),

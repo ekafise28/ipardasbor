@@ -93,7 +93,7 @@ class _DetailIsiState extends State<_DetailIsi> {
           h.namaHotel,
           style: TextStyle(
             fontSize: 17,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             height: 1.25,
             color: AppTheme.textColor(context),
           ),
@@ -202,7 +202,7 @@ class _TabelKaryawan extends StatelessWidget {
         textAlign: kanan ? TextAlign.right : TextAlign.left,
         style: TextStyle(
           fontSize: kepala ? 11.5 : 13.5,
-          fontWeight: (kepala || tebal) ? FontWeight.w800 : FontWeight.w600,
+          fontWeight: (kepala || tebal) ? FontWeight.w700 : FontWeight.w600,
           letterSpacing: kepala ? 0.4 : 0,
           color:
               warna ??

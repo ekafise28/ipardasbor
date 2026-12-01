@@ -311,7 +311,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 17,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: AppTheme.textColor(context),
                             ),
                           ),

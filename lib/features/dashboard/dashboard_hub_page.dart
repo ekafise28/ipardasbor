@@ -8,7 +8,7 @@ import '../okupansi_akomodasi/okupansi_akomodasi_page.dart';
 import '../profil_pasar_wisman/profil_pasar_wisman_page.dart';
 import '../wisatawan_mancanegara/wisatawan_mancanegara_page.dart';
 import 'dashboard_page.dart';
-import '../../../shared/widgets/list_parts.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 class _HubItem {
   const _HubItem(this.menu, this.builder);
@@ -77,8 +77,6 @@ class DashboardHubPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Dashboard',
           subtitle: 'Pilih Menu Dashboard',
@@ -87,21 +85,20 @@ class DashboardHubPage extends StatelessWidget {
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-          children: [
-            // Card disusun ke bawah, satu per baris.
-            for (int i = 0; i < _items.length; i++)
-              Padding(
-                padding: EdgeInsets.only(
-                  bottom: i == _items.length - 1 ? 0 : 10,
-                ),
-                child: MenuListTile(
-                  menu: _items[i].menu,
-                  badgeCount: 0,
-                  onTap: () => Navigator.of(
-                    context,
-                  ).push(MaterialPageRoute<void>(builder: _items[i].builder)),
-                ),
-              ),
+          children: <Widget>[
+            InsetGroup(
+              indent: InsetGroup.indentIkon,
+              children: <Widget>[
+                for (final _HubItem item in _items)
+                  MenuListTile(
+                    menu: item.menu,
+                    badgeCount: 0,
+                    onTap: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: item.builder)),
+                  ),
+              ],
+            ),
           ],
         ),
       ),

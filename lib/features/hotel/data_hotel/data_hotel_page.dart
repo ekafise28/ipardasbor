@@ -363,7 +363,7 @@ class _DataHotelPageState extends State<DataHotelPage>
     final List<HotelItem> items = _ctrl.items;
     final int awal = _chart.isEmpty ? 0 : 1; // item pertama = grafik
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView.builder(
         controller: scroll,

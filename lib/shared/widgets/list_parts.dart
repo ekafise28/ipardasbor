@@ -84,34 +84,90 @@ class ListSummaryLine extends StatelessWidget {
   }
 }
 
+/// Chip dasar untuk semua label berlatar tint: jenis, status, platform,
+/// badge, dan lencana nilai. Satu-satunya chip semacam ini di aplikasi.
+///
+/// - [icon] atau [titik]: penanda di depan teks (pilih salah satu).
+/// - [garis]: tambah garis tepi tipis.
+/// - [kotak]: sudut 6 (jenis, lencana nilai) alih-alih pil.
+/// - [kapital]: huruf besar renggang (chip jenis).
+/// - [maxBaris]: 1 = satu baris dengan elipsis, null = boleh turun baris.
+///
+/// Warna teks otomatis disesuaikan mode terang/gelap.
+class TintChip extends StatelessWidget {
+  const TintChip({
+    super.key,
+    required this.label,
+    required this.color,
+    this.icon,
+    this.titik = false,
+    this.garis = false,
+    this.kotak = false,
+    this.kapital = false,
+    this.maxBaris = 1,
+  });
+
+  final String label;
+  final Color color;
+  final IconData? icon;
+  final bool titik;
+  final bool garis;
+  final bool kotak;
+  final bool kapital;
+  final int? maxBaris;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool adaPenanda = titik || icon != null;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: kotak ? 3 : 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(kotak ? 6 : 20),
+        border: garis ? Border.all(color: color.withValues(alpha: 0.35)) : null,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (titik)
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            )
+          else if (icon != null)
+            Icon(icon, size: 13, color: color),
+          if (adaPenanda) const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              kapital ? label.toUpperCase() : label,
+              maxLines: maxBaris,
+              overflow: maxBaris == null ? null : TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: AppTheme.fontKeterangan,
+                fontWeight: FontWeight.w700,
+                letterSpacing: kapital ? 0.6 : null,
+                color: AppTheme.tintForeground(context, color),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class DistanceBadge extends StatelessWidget {
   const DistanceBadge({super.key, required this.km});
   final double km;
 
   @override
   Widget build(BuildContext context) {
-    final Color warna = AppTheme.primaryColor;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-      decoration: BoxDecoration(
-        color: warna.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.near_me_rounded, size: 12, color: warna),
-          const SizedBox(width: 4),
-          Text(
-            formatJarak(km),
-            style: TextStyle(
-              fontSize: AppTheme.fontIsiKecil,
-              fontWeight: FontWeight.w700,
-              color: warna,
-            ),
-          ),
-        ],
-      ),
+    return TintChip(
+      label: formatJarak(km),
+      color: AppTheme.primaryColor,
+      icon: Icons.near_me_rounded,
     );
   }
 }
@@ -130,11 +186,17 @@ class TwoLineTitle extends StatelessWidget {
       children: <Widget>[
         Text(
           title,
-          style: const TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+            fontSize: AppTheme.fontJudulHalaman,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         Text(
           subtitle,
-          style: const TextStyle(fontSize: AppTheme.fontKeterangan, fontWeight: FontWeight.w400),
+          style: const TextStyle(
+            fontSize: AppTheme.fontKeterangan,
+            fontWeight: FontWeight.w400,
+          ),
         ),
       ],
     );
@@ -178,52 +240,10 @@ class ListInfoRow extends StatelessWidget {
               text,
               maxLines: maxLines,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: AppTheme.fontIsi, height: 1.3, color: warna),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Chip pil berlatar tint (jenis, status, platform, dsb).
-class TintChip extends StatelessWidget {
-  const TintChip({
-    super.key,
-    required this.label,
-    required this.color,
-    this.icon,
-  });
-
-  final String label;
-  final Color color;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (icon != null) ...<Widget>[
-            Icon(icon, size: 13, color: color),
-            const SizedBox(width: 4),
-          ],
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w800,
-                color: color,
+                fontSize: AppTheme.fontIsi,
+                height: 1.3,
+                color: warna,
               ),
             ),
           ),
@@ -260,7 +280,7 @@ class StripCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       color: background ?? AppTheme.surface(context),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: AppTheme.border(context)),
       ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -312,7 +332,7 @@ class CardTitleRow extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: AppTheme.fontJudulKartu,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               height: 1.25,
               color: AppTheme.textColor(context),
             ),
@@ -429,6 +449,107 @@ class KodeRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Kelompok baris gaya iOS: satu kartu membulat berisi baris-baris yang
+/// dipisah garis tipis. [indent] = jarak garis dari kiri (pakai
+/// [indentIkon] untuk baris berikon 30px).
+class InsetGroup extends StatelessWidget {
+  const InsetGroup({super.key, required this.children, this.indent = 16});
+
+  /// 16 padding + 30 ikon + 12 jarak.
+  static const double indentIkon = 58;
+
+  final List<Widget> children;
+  final double indent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.surface(context),
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: <Widget>[
+          for (int i = 0; i < children.length; i++) ...<Widget>[
+            if (i > 0)
+              Divider(
+                height: 0.5,
+                thickness: 0.5,
+                indent: indent,
+                color: AppTheme.border(context),
+              ),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Judul bagian di atas [InsetGroup] (huruf kapital kecil), atau catatan
+/// di bawahnya bila [footer] true.
+class SectionLabel extends StatelessWidget {
+  const SectionLabel(this.label, {super.key, this.footer = false});
+
+  final String label;
+  final bool footer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: footer
+          ? const EdgeInsets.fromLTRB(16, 8, 16, 0)
+          : const EdgeInsets.fromLTRB(16, 22, 16, 6),
+      child: Text(
+        footer ? label : label.toUpperCase(),
+        style: TextStyle(
+          color: AppTheme.textSecondary(context),
+          fontSize: footer ? AppTheme.fontIsiKecil : AppTheme.fontKeterangan,
+          fontWeight: footer ? FontWeight.w400 : FontWeight.w600,
+          letterSpacing: footer ? null : 0.3,
+        ),
+      ),
+    );
+  }
+}
+
+/// Baris aksi satu teks di tengah (Keluar, Hapus ...) di dalam
+/// [InsetGroup]. [onTap] null = redup dan tidak bisa ditekan.
+class InsetActionRow extends StatelessWidget {
+  const InsetActionRow({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.destruktif = false,
+  });
+
+  final String label;
+  final VoidCallback? onTap;
+  final bool destruktif;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color warna = destruktif
+        ? AppTheme.danger
+        : AppTheme.primaryColor;
+
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 48,
+        alignment: Alignment.center,
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: AppTheme.fontJudulKartu,
+            fontWeight: FontWeight.w600,
+            color: onTap == null ? AppTheme.textMuted : warna,
+          ),
+        ),
+      ),
     );
   }
 }

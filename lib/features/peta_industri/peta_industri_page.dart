@@ -138,7 +138,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
       appBar: AppBar(
         title: const Text(
           'Peta Industri',
-          style: TextStyle(fontWeight: FontWeight.w800),
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(
@@ -282,7 +282,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: AppTheme.fontJudulKartu,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -367,7 +367,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
                 p.nama,
                 style: TextStyle(
                   fontSize: AppTheme.fontJudulHalaman,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppTheme.textColor(sheet),
                 ),
               ),
@@ -410,7 +410,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
                 style: const TextStyle(
                   color: AppTheme.primaryColor,
                   fontSize: AppTheme.fontJudulHalaman,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -654,7 +654,7 @@ class _DaftarProvinsiSheetState extends State<_DaftarProvinsiSheet> {
                               style: const TextStyle(
                                 color: AppTheme.primaryColor,
                                 fontSize: AppTheme.fontKeterangan,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
@@ -682,7 +682,7 @@ class _DaftarProvinsiSheetState extends State<_DaftarProvinsiSheet> {
                             style: const TextStyle(
                               color: AppTheme.primaryColor,
                               fontSize: AppTheme.fontIsi,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         );

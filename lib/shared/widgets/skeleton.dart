@@ -2,15 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_theme.dart';
 
-Color _skeletonBase(BuildContext context) {
-  final bool isDark = Theme.of(context).brightness == Brightness.dark;
-  return isDark ? const Color(0xFF2A2A2A) : const Color(0xFFE6EAF0);
-}
+Color _skeletonBase(BuildContext context) => AppTheme.surfaceMuted(context);
 
-Color _skeletonHighlight(BuildContext context) {
-  final bool isDark = Theme.of(context).brightness == Brightness.dark;
-  return isDark ? const Color(0xFF3A3A3A) : const Color(0xFFF6F8FB);
-}
+Color _skeletonHighlight(BuildContext context) => AppTheme.isDark(context)
+    ? const Color(0xFF3A3A3C)
+    : const Color(0xFFF8F8FB);
 
 // ======================================================================
 // Mekanisme dasar
@@ -163,7 +159,7 @@ class SkeletonCard extends StatelessWidget {
   const SkeletonCard({
     super.key,
     required this.child,
-    this.radius = 14,
+    this.radius = 12,
     this.padding = const EdgeInsets.all(14),
     this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
   });

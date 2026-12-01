@@ -246,13 +246,13 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
 
     // Tanpa data sama sekali: tampilkan keadaan kosong, bukan grafik kosong.
     if (_ctrl.total == 0) {
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: () => _ctrl.reload(showLoading: false),
         child: ScrollableFill(child: _buildKosong()),
       );
     }
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -289,7 +289,7 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
                     'Rekap per Provinsi',
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
                   ),

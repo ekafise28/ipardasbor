@@ -52,7 +52,7 @@ class WisnusBpsCard extends StatelessWidget {
                 formatNumber(item.total),
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: warna,
                 ),
               ),

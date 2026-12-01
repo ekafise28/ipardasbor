@@ -253,7 +253,7 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
             // Garis loading tipis di bawah AppBar
             if (_loading) const LinearProgressIndicator(minHeight: 3),
             Expanded(
-              child: RefreshIndicator(
+              child: RefreshIndicator.adaptive(
                 color: AppTheme.primaryColor,
                 onRefresh: _refresh,
                 child: ListView(
@@ -326,7 +326,7 @@ class _HeroCard extends StatelessWidget {
             style: TextStyle(
               color: Colors.white,
               fontSize: 17,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),

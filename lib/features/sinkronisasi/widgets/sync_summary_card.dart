@@ -71,7 +71,7 @@ class SyncSummaryCard extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -109,7 +109,7 @@ class SyncSummaryCard extends StatelessWidget {
                     style: const TextStyle(
                       color: AppTheme.primaryColor,
                       fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -227,7 +227,7 @@ class _SummaryBox extends StatelessWidget {
                     style: TextStyle(
                       color: color,
                       fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),

@@ -189,7 +189,7 @@ class _OcrResultSheetState extends State<_OcrResultSheet> {
                   'Hasil scan',
                   style: TextStyle(
                     fontSize: AppTheme.fontJudulHalaman,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppTheme.textColor(context),
                   ),
                 ),
@@ -317,7 +317,7 @@ class _OcrResultSheetState extends State<_OcrResultSheet> {
           Text(
             'Tidak ada angka yang terbaca.',
             style: TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),
@@ -426,7 +426,7 @@ class _OcrResultSheetState extends State<_OcrResultSheet> {
               Text(
                 t.displayName,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppTheme.textColor(context),
                 ),
               ),
@@ -500,7 +500,7 @@ class _OcrResultSheetState extends State<_OcrResultSheet> {
                   text.isEmpty ? '-' : _group(text, t),
                   style: TextStyle(
                     fontSize: 21,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 1,
                     color: AppTheme.textColor(context),
                   ),

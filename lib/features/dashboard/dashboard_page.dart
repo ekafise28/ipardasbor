@@ -8,6 +8,7 @@ import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/features/dashboard/models/dashboard_insight.dart';
 import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
 import '../../core/api/api_exception.dart';
@@ -215,7 +216,7 @@ class _DashboardPageState extends State<DashboardPage>
           children: [
             Text(
               'Dashboard',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
             ),
             Text(
               'Ringkasan Pengawasan Pariwisata',
@@ -516,7 +517,7 @@ class _DashboardPageState extends State<DashboardPage>
   }
 
   Widget _buildBody() {
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       color: AppTheme.primaryColor,
       onRefresh: _refreshDashboard,
       child: LayoutBuilder(
@@ -715,13 +716,20 @@ class _DashboardPageState extends State<DashboardPage>
           ),
           if (provinces.isNotEmpty) ...[
             const SizedBox(height: 14),
-            DropdownButtonFormField<String>(
-              initialValue: provinceExists ? _selectedProvince : null,
-              isExpanded: true,
-              dropdownColor: AppTheme.surface(context),
-              icon: const Icon(
-                Icons.keyboard_arrow_down_rounded,
+            PickerFormField<String>(
+              label: 'Pilih Provinsi',
+              value: provinceExists ? _selectedProvince : null,
+              options: <(String, String)>[
+                for (final item in provinces) (item.slug, item.name),
+              ],
+              enabled: !_isLoading,
+              onChanged: (String? value) {
+                if (value != null) _changeProvince(value);
+              },
+              valueStyle: const TextStyle(
                 color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
               ),
               decoration: InputDecoration(
                 labelText: 'Pilih Provinsi',
@@ -733,6 +741,10 @@ class _DashboardPageState extends State<DashboardPage>
                   Icons.location_on_outlined,
                   color: Colors.white,
                   size: 20,
+                ),
+                suffixIcon: const Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  color: Colors.white,
                 ),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.13),
@@ -746,46 +758,7 @@ class _DashboardPageState extends State<DashboardPage>
                     color: Colors.white.withValues(alpha: 0.18),
                   ),
                 ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(13),
-                  borderSide: const BorderSide(color: Colors.white),
-                ),
               ),
-              selectedItemBuilder: (context) {
-                return provinces.map((item) {
-                  return Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      item.name,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  );
-                }).toList();
-              },
-              items: provinces.map((item) {
-                return DropdownMenuItem<String>(
-                  value: item.slug,
-                  child: Text(
-                    item.name,
-                    style: TextStyle(
-                      color: AppTheme.textColor(context),
-                      fontSize: 14,
-                    ),
-                  ),
-                );
-              }).toList(),
-              onChanged: _isLoading
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        _changeProvince(value);
-                      }
-                    },
             ),
           ],
         ],
@@ -823,7 +796,7 @@ class _DashboardPageState extends State<DashboardPage>
           style: TextStyle(
             color: AppTheme.textColor(context),
             fontSize: 19,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 4),
@@ -1101,7 +1074,7 @@ class _KpiPill extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontSize: 14,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -1310,7 +1283,7 @@ class _DashboardPanel extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1375,7 +1348,7 @@ class _CompositionRow extends StatelessWidget {
           style: TextStyle(
             color: AppTheme.textColor(context),
             fontSize: 13,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(width: 10),
@@ -1387,7 +1360,7 @@ class _CompositionRow extends StatelessWidget {
             style: TextStyle(
               color: color,
               fontSize: 12,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),

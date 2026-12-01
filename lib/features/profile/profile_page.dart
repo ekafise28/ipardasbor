@@ -108,7 +108,7 @@ class _ProfilePageState extends State<ProfilePage> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: AppTheme.fontJudulHalaman,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),
@@ -184,14 +184,14 @@ class _ProfilePageState extends State<ProfilePage> {
         scrolledUnderElevation: 0,
         title: const Text(
           'Profil Petugas',
-          style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w700),
         ),
       ),
       body: Column(
         children: [
           const OfflineBanner(),
           Expanded(
-            child: RefreshIndicator(
+            child: RefreshIndicator.adaptive(
               color: AppTheme.primaryColor,
               onRefresh: _refresh,
               child: FutureBuilder<AuthUser>(
@@ -403,7 +403,7 @@ class _ProfileHeader extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 26,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -418,7 +418,7 @@ class _ProfileHeader extends StatelessWidget {
             style: const TextStyle(
               color: Colors.white,
               fontSize: AppTheme.fontJudulHalaman,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           if (user.jabatan != null && user.jabatan!.isNotEmpty) ...[
@@ -530,7 +530,7 @@ class _InfoSection extends StatelessWidget {
             style: TextStyle(
               color: AppTheme.textColor(context),
               fontSize: AppTheme.fontIsi,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),

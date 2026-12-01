@@ -3,36 +3,31 @@ import 'package:flutter/services.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Menampilkan satu snackbar (yang lama otomatis diganti).
+/// Menampilkan satu snackbar (yang lama otomatis diganti). Bentuk, warna
+/// dasar, dan posisi melayang diatur oleh snackBarTheme di AppTheme.
 ///
-/// [sukses] null  : snackbar standar tema.
-/// [sukses] true  : hijau, melayang.
-/// [sukses] false : oranye tua, melayang.
+/// [sukses] null  : warna standar tema.
+/// [sukses] true  : hijau.
+/// [sukses] false : oranye tua (galat/peringatan).
 /// [durasi] null  : durasi bawaan snackbar (4 detik).
+///
+/// Satu-satunya pintu snackbar. Jangan panggil ScaffoldMessenger langsung
+/// dari halaman.
 void tampilkanPesan(
   BuildContext context,
   String pesan, {
   bool? sukses,
   Duration? durasi,
 }) {
-  final bool gaya = sukses != null;
-
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(
-          pesan,
-          style: gaya ? const TextStyle(color: Colors.white) : null,
-        ),
+        content: Text(pesan),
         duration: durasi ?? const Duration(seconds: 4),
-        backgroundColor: !gaya
+        backgroundColor: sukses == null
             ? null
             : (sukses ? AppTheme.success : AppTheme.warningStrong),
-        behavior: gaya ? SnackBarBehavior.floating : null,
-        shape: gaya
-            ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))
-            : null,
       ),
     );
 }
@@ -66,17 +61,10 @@ Future<bool> bukaTautan(
   String? url, {
   String pesanGagal = 'Tidak dapat membuka tautan.',
 }) async {
-  // Diambil sebelum await, jadi aman dipakai sesudahnya.
-  final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-
-  void beritahu(String pesan) => messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(pesan)));
-
   final String bersih = (url ?? '').trim();
   final Uri? uri = bersih.isEmpty ? null : Uri.tryParse(bersih);
   if (uri == null) {
-    beritahu('Tautan tidak valid.');
+    tampilkanPesan(context, 'Tautan tidak valid.');
     return false;
   }
 
@@ -87,6 +75,6 @@ Future<bool> bukaTautan(
     berhasil = false;
   }
 
-  if (!berhasil) beritahu(pesanGagal);
+  if (!berhasil && context.mounted) tampilkanPesan(context, pesanGagal);
   return berhasil;
 }

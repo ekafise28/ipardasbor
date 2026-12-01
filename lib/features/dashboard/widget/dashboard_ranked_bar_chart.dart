@@ -186,7 +186,7 @@ class DashboardRankedBarChart extends StatelessWidget {
               style: TextStyle(
                 color: AppTheme.textColor(context),
                 fontSize: 13,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

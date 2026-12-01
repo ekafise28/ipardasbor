@@ -74,7 +74,7 @@ class SyncReadyCard extends StatelessWidget {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: 15,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

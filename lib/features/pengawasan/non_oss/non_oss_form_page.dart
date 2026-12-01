@@ -10,6 +10,8 @@ import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_local_data.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
 import 'package:ipardasbor/shared/widgets/form/status_ketidaksesuaian_selector.dart';
 import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
@@ -129,23 +131,15 @@ class _NonOssFormPageState extends State<NonOssFormPage>
   }
 
   Future<bool> _konfirmasiBuangPerubahan() async {
-    final bool? buang = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Buang perubahan?'),
-        content: const Text('Perubahan yang belum disimpan akan hilang.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: const Text('Lanjut Mengedit'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Buang'),
-          ),
-        ],
-      ),
+    final bool? buang = await showAppAlert<bool>(
+      context,
+      title: 'Buang perubahan?',
+      message: 'Perubahan yang belum disimpan akan hilang.',
+      dismissible: true,
+      aksi: const <AlertAksi<bool>>[
+        AlertAksi<bool>(label: 'Lanjut Mengedit', value: false, utama: true),
+        AlertAksi<bool>(label: 'Buang', value: true, destruktif: true),
+      ],
     );
     return buang ?? false;
   }
@@ -173,19 +167,13 @@ class _NonOssFormPageState extends State<NonOssFormPage>
       if (!mounted) return;
       setState(() => _saving = false);
 
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: const Icon(Icons.check_circle, color: Colors.green, size: 52),
-          title: const Text('Berhasil'),
-          content: const Text('Perubahan data berhasil disimpan.'),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(c),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: 'Berhasil',
+        message: 'Perubahan data berhasil disimpan.',
+        aksi: const <AlertAksi<void>>[
+          AlertAksi<void>(label: 'OK', utama: true),
+        ],
       );
       if (mounted) Navigator.pop(context, true);
     } on ApiException catch (e) {
@@ -193,26 +181,15 @@ class _NonOssFormPageState extends State<NonOssFormPage>
       setState(() => _saving = false);
 
       if (e.statusCode == 409) {
-        await showDialog<void>(
-          context: context,
-          builder: (c) => AlertDialog(
-            icon: const Icon(
-              Icons.sync_problem_rounded,
-              color: AppTheme.amber,
-              size: 48,
-            ),
-            title: const Text('Data sudah berubah'),
-            content: const Text(
+        await showAppAlert<void>(
+          context,
+          title: 'Data sudah berubah',
+          message:
               'Data ini sudah diubah oleh pengguna lain. Perubahan Anda '
               'belum tersimpan. Detail akan dimuat ulang.',
-            ),
-            actions: [
-              FilledButton(
-                onPressed: () => Navigator.pop(c),
-                child: const Text('Muat Ulang'),
-              ),
-            ],
-          ),
+          aksi: const <AlertAksi<void>>[
+            AlertAksi<void>(label: 'Muat Ulang', utama: true),
+          ],
         );
         // true = pemanggil memuat ulang detail dan melihat versi terbaru.
         if (mounted) Navigator.pop(context, true);
@@ -227,75 +204,26 @@ class _NonOssFormPageState extends State<NonOssFormPage>
   }
 
   Future<_BackAction?> _tanyaSimpanDraft() {
-    return showDialog<_BackAction>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: const Text(
-          'Simpan sebagai draft?',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: AppTheme.fontJudulHalaman,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        content: const Text(
+    return showAppAlert<_BackAction>(
+      context,
+      title: 'Simpan sebagai draft?',
+      message:
           'Data yang sudah diisi belum tersimpan. Simpan sebagai draft '
           'supaya bisa dilanjutkan nanti, atau buang perubahan ini.',
-          textAlign: TextAlign.center,
+      dismissible: true,
+      aksi: const <AlertAksi<_BackAction>>[
+        AlertAksi<_BackAction>(
+          label: 'Simpan Draft',
+          value: _BackAction.saveDraft,
+          utama: true,
         ),
-        actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-        actions: [
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () =>
-                      Navigator.pop(dialogContext, _BackAction.saveDraft),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.primaryColor,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text(
-                    'Simpan Draft',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () =>
-                          Navigator.pop(dialogContext, _BackAction.discard),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.red,
-                        side: const BorderSide(color: Colors.red),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                      child: const Text('Buang'),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () =>
-                          Navigator.pop(dialogContext, _BackAction.cancel),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                      child: const Text('Batal'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
+        AlertAksi<_BackAction>(
+          label: 'Buang',
+          value: _BackAction.discard,
+          destruktif: true,
+        ),
+        AlertAksi<_BackAction>(label: 'Batal', value: _BackAction.cancel),
+      ],
     );
   }
 
@@ -593,11 +521,10 @@ class _NonOssFormPageState extends State<NonOssFormPage>
 
   void _error(Object e) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
-        backgroundColor: Colors.red,
-      ),
+    tampilkanPesan(
+      context,
+      e.toString().replaceFirst('Exception: ', ''),
+      sukses: false,
     );
   }
 
@@ -690,8 +617,7 @@ class _NonOssFormPageState extends State<NonOssFormPage>
     // Untuk data baru, pesannya tergantung apakah berhasil ke server atau
     // jatuh ke penyimpanan lokal.
     String pesanSukses;
-    IconData ikonSukses = Icons.check_circle;
-    Color warnaIkonSukses = Colors.green;
+    String judulSukses = 'Berhasil';
 
     try {
       if (_isEditing) {
@@ -705,25 +631,18 @@ class _NonOssFormPageState extends State<NonOssFormPage>
           pesanSukses =
               'Tidak ada koneksi ke server. Data disimpan sementara '
               'di perangkat. Lihat status di halaman Sinkronisasi.';
-          ikonSukses = Icons.cloud_off_rounded;
-          warnaIkonSukses = AppTheme.amber;
+          judulSukses = 'Disimpan di Perangkat';
         }
       }
 
       if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: Icon(ikonSukses, color: warnaIkonSukses, size: 52),
-          title: const Text('Berhasil'),
-          content: Text(pesanSukses),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(c),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: judulSukses,
+        message: pesanSukses,
+        aksi: const <AlertAksi<void>>[
+          AlertAksi<void>(label: 'OK', utama: true),
+        ],
       );
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -844,31 +763,17 @@ class _NonOssFormPageState extends State<NonOssFormPage>
     List<RegionOption> values,
     ValueChanged<int?> changed,
   ) {
-    final int? nilai = values.any((RegionOption r) => r.id == value)
-        ? value
-        : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: DropdownButtonFormField<int>(
-        key: ValueKey<String>('$label-$nilai-${values.length}'),
-        initialValue: nilai,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: '$label *',
-          filled: true,
-          fillColor: AppTheme.scaffoldColorDynamic(context),
-          prefixIcon: const Icon(Icons.location_on_outlined, size: 20),
-        ),
-        items: values
-            .map(
-              (region) => DropdownMenuItem(
-                value: region.id,
-                child: Text(region.name, overflow: TextOverflow.ellipsis),
-              ),
-            )
-            .toList(),
+      child: PickerFormField<int>(
+        label: '$label *',
+        icon: Icons.location_on_outlined,
+        value: value,
+        options: <(int, String)>[
+          for (final RegionOption r in values) (r.id, r.name),
+        ],
         onChanged: changed,
-        validator: (selected) => selected == null ? 'Wajib dipilih.' : null,
+        wajib: true,
       ),
     );
   }
@@ -1016,7 +921,7 @@ class _NonOssFormPageState extends State<NonOssFormPage>
                 _modeEdit ? 'Edit Pengawasan Non-OSS' : 'Pengawasan Non-OSS',
                 style: const TextStyle(
                   fontSize: AppTheme.fontJudulHalaman,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
@@ -1070,7 +975,7 @@ class _NonOssFormPageState extends State<NonOssFormPage>
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: AppTheme.fontJudulKartu,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -1430,7 +1335,7 @@ class _NonOssFormPageState extends State<NonOssFormPage>
                                     ? 'Simpan Perubahan'
                                     : 'Simpan Pengawasan'),
                           style: TextStyle(
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             fontSize: AppTheme.fontJudulKartu,
                             color: Colors.white,
                           ),

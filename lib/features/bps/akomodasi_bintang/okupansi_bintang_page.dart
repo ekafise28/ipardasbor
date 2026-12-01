@@ -229,7 +229,7 @@ class _OkupansiBintangPageState extends State<OkupansiBintangPage> {
     final OkupansiBintangResult? h = _hasil;
     if (h == null) return const SizedBox.shrink();
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -264,7 +264,7 @@ class _OkupansiBintangPageState extends State<OkupansiBintangPage> {
                     'Rincian Data Okupansi',
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
                   ),

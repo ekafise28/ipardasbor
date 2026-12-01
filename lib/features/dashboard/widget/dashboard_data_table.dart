@@ -206,7 +206,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

@@ -264,7 +264,7 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 17,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),
@@ -370,7 +370,7 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
           style: TextStyle(
             color: Colors.white,
             fontSize: 19,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         actions: [

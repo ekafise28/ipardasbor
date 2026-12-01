@@ -91,13 +91,16 @@ class StatusKetidaksesuaianSelector extends StatelessWidget {
                 }
                 onChanged(next);
               },
-              selectedColor: AppTheme.textOnBrandBadge,
-              checkmarkColor: AppTheme.primaryColor,
+              selectedColor: AppTheme.primaryColor.withValues(alpha: 0.14),
+              checkmarkColor: AppTheme.tintForeground(
+                context,
+                AppTheme.primaryColor,
+              ),
               labelStyle: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: checked
-                    ? AppTheme.primaryColor
+                    ? AppTheme.tintForeground(context, AppTheme.primaryColor)
                     : AppTheme.textSecondary(context),
               ),
               side: BorderSide(

@@ -898,7 +898,7 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
                                   ? '${_selected.length} baris terpilih'
                                   : 'Teks terpilih',
                               style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(fontWeight: FontWeight.w800),
+                                  ?.copyWith(fontWeight: FontWeight.w700),
                             ),
                             const Spacer(),
                             IconButton(

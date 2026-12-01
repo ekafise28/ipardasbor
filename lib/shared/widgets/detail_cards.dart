@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 // ======================================================================
 // Dasar kartu
@@ -41,7 +42,7 @@ class DetailCard extends StatelessWidget {
       elevation: 0,
       color: AppTheme.surface(context),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: AppTheme.border(context)),
       ),
       margin: EdgeInsets.zero,
@@ -71,7 +72,7 @@ class DetailCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: AppTheme.fontIsi,
                         letterSpacing: 0.4,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
                     ),
@@ -98,13 +99,6 @@ class DetailCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Teks pada latar tipis: digelapkan (mode terang) / diterangkan (mode
-/// gelap) dari warna dasarnya supaya kontrasnya terbaca.
-Color _teksDariWarna(BuildContext context, Color warna) {
-  final bool gelap = Theme.of(context).brightness == Brightness.dark;
-  return Color.lerp(warna, gelap ? Colors.white : Colors.black, 0.35)!;
 }
 
 bool _terisi(String? s) => s != null && s.trim().isNotEmpty;
@@ -434,7 +428,11 @@ class BarisTile extends StatelessWidget {
       return _LinkValue(text: baris.value!, url: baris.url!);
     }
     if (baris.warnaLencana != null) {
-      return _LencanaNilai(text: baris.value!, warna: baris.warnaLencana!);
+      return TintChip(
+        label: baris.value!,
+        color: baris.warnaLencana!,
+        kotak: true,
+      );
     }
     if (baris.kode) {
       return _KodeNilai(
@@ -450,7 +448,7 @@ class BarisTile extends StatelessWidget {
       textAlign: TextAlign.right,
       style: TextStyle(
         fontSize: AppTheme.fontIsi,
-        fontWeight: baris.sorot ? FontWeight.w800 : FontWeight.w600,
+        fontWeight: baris.sorot ? FontWeight.w700 : FontWeight.w600,
         color: baris.sorot ? AppTheme.danger : AppTheme.textColor(context),
       ),
     );
@@ -639,33 +637,6 @@ class _KodeNilai extends StatelessWidget {
   }
 }
 
-/// Lencana kecil untuk nilai status (mis. SELESAI).
-class _LencanaNilai extends StatelessWidget {
-  const _LencanaNilai({required this.text, required this.warna});
-
-  final String text;
-  final Color warna;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: warna.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: AppTheme.fontIsiKecil,
-          fontWeight: FontWeight.w700,
-          color: _teksDariWarna(context, warna),
-        ),
-      ),
-    );
-  }
-}
-
 /// Pil aksi berlabel (Telepon, Kirim Pesan).
 class _PilAksi extends StatelessWidget {
   const _PilAksi({required this.aksi});
@@ -677,7 +648,7 @@ class _PilAksi extends StatelessWidget {
     final Color? w = aksi.warna;
     final Color fg = w == null
         ? AppTheme.textColor(context)
-        : _teksDariWarna(context, w);
+        : AppTheme.tintForeground(context, w);
 
     return Material(
       color: w == null
@@ -722,8 +693,9 @@ class _LinkValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color warna = isDark ? AppTheme.primaryLight : AppTheme.primaryColor;
+    final Color warna = AppTheme.isDark(context)
+        ? AppTheme.primaryLight
+        : AppTheme.primaryColor;
 
     return InkWell(
       onTap: () => bukaTautan(context, url),
@@ -760,46 +732,17 @@ class _DaftarNilai extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color warna = AppTheme.warning;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: 6,
       children: <Widget>[
-        for (int i = 0; i < items.length; i++)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: warna.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: warna.withValues(alpha: 0.35)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: warna,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      items[i],
-                      style: TextStyle(
-                        fontSize: AppTheme.fontIsiKecil,
-                        fontWeight: FontWeight.w600,
-                        color: _teksDariWarna(context, warna),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        for (final String item in items)
+          TintChip(
+            label: item,
+            color: AppTheme.warning,
+            titik: true,
+            garis: true,
+            maxBaris: null,
           ),
       ],
     );
@@ -907,16 +850,14 @@ class StatusHeaderCard extends StatelessWidget {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: <Widget>[
-            for (final StatusBadge b in badges) _BadgeChip(badge: b),
-          ],
+          children: <Widget>[for (final StatusBadge b in badges) _chip(b)],
         ),
         const SizedBox(height: 10),
         Text(
           title,
           style: TextStyle(
             fontSize: AppTheme.fontJudulHalaman,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: AppTheme.textColor(context),
           ),
         ),
@@ -950,7 +891,13 @@ class StatusHeaderCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   if (jenis != null) ...<Widget>[
-                    _JenisChip(badge: jenis!),
+                    TintChip(
+                      label: jenis!.text,
+                      color: jenis!.color,
+                      garis: true,
+                      kotak: true,
+                      kapital: true,
+                    ),
                     const SizedBox(height: 8),
                   ],
                   Text(
@@ -958,7 +905,7 @@ class StatusHeaderCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: AppTheme.fontJudulHalaman,
                       height: 1.25,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -0.3,
                       color: AppTheme.textColor(context),
                     ),
@@ -982,12 +929,8 @@ class StatusHeaderCard extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 150),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    for (int i = 0; i < badges.length; i++) ...<Widget>[
-                      if (i > 0) const SizedBox(height: 6),
-                      _BadgeChip(badge: badges[i]),
-                    ],
-                  ],
+                  spacing: 6,
+                  children: <Widget>[for (final StatusBadge b in badges) _chip(b)],
                 ),
               ),
             ],
@@ -1003,15 +946,15 @@ class StatusHeaderCard extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 12,
             children: <Widget>[
-              for (int i = 0; i < meta.length; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: 12),
+              for (final HeaderMeta m in meta)
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        meta[i].label,
+                        m.label,
                         style: TextStyle(
                           fontSize: AppTheme.fontKeterangan,
                           fontWeight: FontWeight.w500,
@@ -1020,7 +963,7 @@ class StatusHeaderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        _terisi(meta[i].value) ? meta[i].value!.trim() : '-',
+                        _terisi(m.value) ? m.value!.trim() : '-',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1032,13 +975,20 @@ class StatusHeaderCard extends StatelessWidget {
                     ],
                   ),
                 ),
-              ],
             ],
           ),
         ],
       ],
     );
   }
+
+  Widget _chip(StatusBadge b) => TintChip(
+    label: b.text,
+    color: b.color,
+    icon: b.ikon,
+    titik: b.titik,
+    garis: true,
+  );
 }
 
 class _ErrorNote extends StatelessWidget {
@@ -1075,80 +1025,6 @@ class _ErrorNote extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _BadgeChip extends StatelessWidget {
-  const _BadgeChip({required this.badge});
-
-  final StatusBadge badge;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: badge.color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: badge.color.withValues(alpha: 0.35)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (badge.titik)
-            Container(
-              width: 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: badge.color,
-                shape: BoxShape.circle,
-              ),
-            )
-          else if (badge.ikon != null)
-            Icon(badge.ikon, size: 14, color: badge.color),
-          if (badge.titik || badge.ikon != null) const SizedBox(width: 5),
-          Flexible(
-            child: Text(
-              badge.text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w700,
-                color: _teksDariWarna(context, badge.color),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _JenisChip extends StatelessWidget {
-  const _JenisChip({required this.badge});
-
-  final StatusBadge badge;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        color: badge.color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: badge.color.withValues(alpha: 0.3)),
-      ),
-      child: Text(
-        badge.text.toUpperCase(),
-        style: TextStyle(
-          fontSize: AppTheme.fontKeterangan,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.6,
-          color: _teksDariWarna(context, badge.color),
-        ),
       ),
     );
   }
@@ -1478,12 +1354,12 @@ class _OtaTile extends StatelessWidget {
   Color _warnaStatus() {
     switch ((item.status ?? '').toUpperCase()) {
       case 'AKTIF':
-        return Colors.green;
+        return AppTheme.success;
       case 'TIDAK AKTIF':
       case 'NONAKTIF':
-        return Colors.red;
+        return AppTheme.danger;
       default:
-        return Colors.orange;
+        return AppTheme.warning;
     }
   }
 
@@ -1529,21 +1405,7 @@ class _OtaTile extends StatelessWidget {
               ),
             ),
             if (_terisi(item.status))
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: _warnaStatus().withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  item.status!,
-                  style: TextStyle(
-                    fontSize: AppTheme.fontKeterangan,
-                    fontWeight: FontWeight.w700,
-                    color: _warnaStatus(),
-                  ),
-                ),
-              ),
+              TintChip(label: item.status!, color: _warnaStatus()),
           ],
         ),
         if (_terisi(item.platform)) ...<Widget>[

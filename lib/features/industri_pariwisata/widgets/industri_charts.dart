@@ -44,7 +44,7 @@ class IndustriSectionTitle extends StatelessWidget {
           style: TextStyle(
             color: AppTheme.textColor(context),
             fontSize: AppTheme.fontJudulHalaman,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 3),
@@ -203,7 +203,7 @@ class IndustriChartCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppTheme.primaryColor,
                         fontSize: AppTheme.fontSumbu,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -213,7 +213,7 @@ class IndustriChartCard extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -491,7 +491,7 @@ class _DoughnutViewState extends State<_DoughnutView> {
                           style: TextStyle(
                             color: AppTheme.textColor(context),
                             fontSize: AppTheme.fontJudulHalaman,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -603,7 +603,7 @@ class _DataPanel extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: AppTheme.fontIsiKecil,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -693,7 +693,7 @@ class _CopyButtonState extends State<_CopyButton> {
               style: TextStyle(
                 color: warnaTeks,
                 fontSize: AppTheme.fontSumbu,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -718,7 +718,7 @@ class _DataTable extends StatelessWidget {
     final TextStyle styleHeader = TextStyle(
       color: AppTheme.textSecondary(context),
       fontSize: AppTheme.fontMikro,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w700,
       letterSpacing: 0.4,
     );
 
@@ -792,7 +792,7 @@ class _DataTable extends StatelessWidget {
                                     style: const TextStyle(
                                       color: AppTheme.primaryColor,
                                       fontSize: AppTheme.fontKeterangan,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ],

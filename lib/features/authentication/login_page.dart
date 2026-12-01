@@ -331,7 +331,7 @@ class _LoginPageState extends State<LoginPage> {
           style: TextStyle(
             color: _goldColor,
             fontSize: 12,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             letterSpacing: 1.5,
           ),
         ),
@@ -378,7 +378,7 @@ class _LoginPageState extends State<LoginPage> {
               color: Colors.white,
               fontSize: 24,
               height: 1.2,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
@@ -537,7 +537,7 @@ class _LoginPageState extends State<LoginPage> {
                             'Login',
                             style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
@@ -607,7 +607,7 @@ class _LoginPageState extends State<LoginPage> {
           style: TextStyle(
             color: Colors.white,
             fontSize: 12,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         SizedBox(height: 5),

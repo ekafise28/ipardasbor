@@ -230,7 +230,7 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
           children: [
             const Text(
               'Detail Rekap',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             Text(
               widget.provinsi,
@@ -468,7 +468,7 @@ class _RekapCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppTheme.primaryColor,
                           fontSize: 10.5,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -506,7 +506,7 @@ class _RekapCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppTheme.primaryColor,
                         fontSize: 18,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const Text(

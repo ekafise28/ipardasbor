@@ -86,7 +86,7 @@ class _AppLockGateState extends State<AppLockGate> with WidgetsBindingObserver {
                       'Aplikasi terkunci',
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
                     ),

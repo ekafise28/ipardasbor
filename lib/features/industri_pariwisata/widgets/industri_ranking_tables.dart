@@ -148,7 +148,7 @@ class _RankingCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppTheme.primaryColor,
                         fontSize: AppTheme.fontKeterangan,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -158,7 +158,7 @@ class _RankingCard extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -175,7 +175,7 @@ class _RankingCard extends StatelessWidget {
                   style: TextStyle(
                     color: AppTheme.primaryColor,
                     fontSize: AppTheme.fontKeterangan,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -256,7 +256,7 @@ class _RankingCard extends StatelessWidget {
     final TextStyle styleHeader = TextStyle(
       color: AppTheme.textSecondary(context),
       fontSize: AppTheme.fontKeterangan,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w700,
       letterSpacing: 0.4,
     );
 
@@ -331,7 +331,7 @@ class _RankingCard extends StatelessWidget {
               style: TextStyle(
                 color: AppTheme.textSecondary(context),
                 fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -346,7 +346,7 @@ class _RankingCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppTheme.primaryColor,
                           fontSize: AppTheme.fontKeterangan,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -377,7 +377,7 @@ class _RankingCard extends StatelessWidget {
             style: const TextStyle(
               color: AppTheme.primaryColor,
               fontSize: AppTheme.fontIsiKecil,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],

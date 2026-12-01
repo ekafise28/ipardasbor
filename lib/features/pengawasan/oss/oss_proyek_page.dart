@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/features/pengawasan/oss/pages/oss_proyek_filter_sheet.dart';
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
@@ -355,7 +356,7 @@ class _OssProyekPageState extends State<OssProyekPage>
         ? 'Mencari ${jenis.displayName}. NIB dan NKU sama-sama terbaca, '
               'hanya satu yang dipakai.'
         : 'Mencari ${jenis.displayName} dari hasil scan.';
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(info)));
+    tampilkanPesan(context, info);
   }
 
   /// Tempel dari clipboard: dicoba sebagai NKU dulu, lalu NIB.
@@ -402,7 +403,7 @@ class _OssProyekPageState extends State<OssProyekPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   Future<void> _bukaFilter() async {
@@ -555,8 +556,6 @@ class _OssProyekPageState extends State<OssProyekPage>
       floatingActionButton: buildBackToTopFab(),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: TwoLineTitle(
           title: widget.namaBidang ?? 'Validasi OSS',
           subtitle: 'Verifikasi Proyek dan Usaha OSS',
@@ -677,7 +676,7 @@ class _OssProyekPageState extends State<OssProyekPage>
     final List<OssProyekItem> items = _ctrl.items;
     final int jumlahBaris = items.isEmpty ? 1 : items.length;
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView.builder(
         controller: scroll,
@@ -769,7 +768,7 @@ class _KartuCekManual extends StatelessWidget {
                               ? 'Cek Data OSS (perlu koneksi)'
                               : 'Cek Data OSS',
                           style: TextStyle(
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: AppTheme.textColor(context),
                           ),
                         ),

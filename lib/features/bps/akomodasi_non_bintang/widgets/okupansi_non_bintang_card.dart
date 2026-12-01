@@ -39,7 +39,7 @@ class OkupansiNonBintangCard extends StatelessWidget {
                 formatPersen(item.persentase, desimal: 2),
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: warna,
                 ),
               ),

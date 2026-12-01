@@ -13,6 +13,7 @@ import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/shared/utils/form_validators.dart';
 import 'package:ipardasbor/shared/utils/ota_utils.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
 
 import '../../../../core/api/api_client.dart';
@@ -691,34 +692,21 @@ class _OssFormPageState extends State<OssFormPage>
     ValueChanged<int?> changed, {
     String? hintNamaAsli,
   }) {
-    final int? nilai = values.any((RegionOption r) => r.id == value)
-        ? value
-        : null;
+    final bool ada = values.any((RegionOption r) => r.id == value);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: DropdownButtonFormField<int>(
-        initialValue: nilai,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: '$label *',
-          filled: true,
-          fillColor: AppTheme.scaffoldColorDynamic(context),
-          prefixIcon: const Icon(Icons.location_on_outlined, size: 20),
-          helperText: (nilai == null && hintNamaAsli != null)
-              ? 'Data OSS: $hintNamaAsli \u2014 tidak ditemukan di daftar, pilih manual.'
-              : null,
-          helperMaxLines: 2,
-        ),
-        items: values
-            .map(
-              (region) => DropdownMenuItem(
-                value: region.id,
-                child: Text(region.name, overflow: TextOverflow.ellipsis),
-              ),
-            )
-            .toList(),
+      child: PickerFormField<int>(
+        label: '$label *',
+        icon: Icons.location_on_outlined,
+        value: value,
+        options: <(int, String)>[
+          for (final RegionOption r in values) (r.id, r.name),
+        ],
         onChanged: changed,
-        validator: (selected) => selected == null ? 'Wajib dipilih.' : null,
+        wajib: true,
+        helper: (!ada && hintNamaAsli != null)
+            ? 'Data OSS: $hintNamaAsli \u2014 tidak ditemukan di daftar, pilih manual.'
+            : null,
       ),
     );
   }
@@ -861,7 +849,7 @@ class _OssFormPageState extends State<OssFormPage>
                     style: TextStyle(
                       color: warnaAkhir,
                       fontSize: AppTheme.fontKeterangan,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: 0.6,
                     ),
                   ),
@@ -872,7 +860,7 @@ class _OssFormPageState extends State<OssFormPage>
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: AppTheme.fontJudulKartu,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -999,7 +987,7 @@ class _OssFormPageState extends State<OssFormPage>
               style: const TextStyle(
                 fontSize: AppTheme.fontJudulHalaman,
                 color: Colors.white,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             Text(
@@ -1350,7 +1338,7 @@ class _OssFormPageState extends State<OssFormPage>
                                               ? 'Simpan Perubahan'
                                               : 'Simpan Pengawasan')),
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: AppTheme.fontJudulKartu,
                                 color: Colors.white,
                               ),
@@ -1439,7 +1427,7 @@ class FormSectionOss extends StatelessWidget {
                     '$number',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -1470,7 +1458,7 @@ class FormSectionOss extends StatelessWidget {
                               style: TextStyle(
                                 color: AppTheme.textColor(context),
                                 fontSize: AppTheme.fontJudulKartu,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),

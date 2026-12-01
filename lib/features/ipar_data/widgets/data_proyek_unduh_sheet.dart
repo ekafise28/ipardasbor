@@ -138,7 +138,7 @@ class _UnduhSheetState extends State<_UnduhSheet> {
               'Unduh Data (CSV)',
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppTheme.textColor(context),
               ),
             ),

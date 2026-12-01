@@ -276,7 +276,7 @@ class _SyncPageState extends State<SyncPage> {
         titleSpacing: 4,
         title: const Text(
           'Antrean Sinkronisasi',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(
@@ -296,7 +296,7 @@ class _SyncPageState extends State<SyncPage> {
             )
           : null,
       body: SafeArea(
-        child: RefreshIndicator(
+        child: RefreshIndicator.adaptive(
           color: AppTheme.primaryColor,
           onRefresh: () => _loadAllData(showLoading: false),
           child: LayoutBuilder(
@@ -417,7 +417,7 @@ class _SyncPageState extends State<SyncPage> {
               style: TextStyle(
                 color: AppTheme.textColor(context),
                 fontSize: 16,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             if (count != null) ...[
@@ -435,7 +435,7 @@ class _SyncPageState extends State<SyncPage> {
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

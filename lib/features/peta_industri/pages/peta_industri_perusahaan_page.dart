@@ -291,7 +291,7 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
           children: [
             const Text(
               'Daftar Perusahaan',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             Text(
               '${widget.provinsi} • ${widget.item.kbli}',
@@ -474,7 +474,7 @@ class _PerusahaanCard extends StatelessWidget {
             style: TextStyle(
               color: AppTheme.textColor(context),
               fontSize: 14,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               height: 1.3,
             ),
           ),

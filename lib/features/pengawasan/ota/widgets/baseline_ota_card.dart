@@ -35,182 +35,150 @@ class BaselineOtaCard extends StatelessWidget {
         : AppTheme.amber;
     final bool adaAlamat = (item.alamat ?? '').trim().isNotEmpty;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Material(
-        color: AppTheme.surface(context),
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: AppTheme.border(context)),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
+    return StripCard(
+      stripColor: strip,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Strip status di sisi kiri: hijau = terverifikasi, kuning = belum.
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                child: Container(width: 5, color: strip),
+              CardTitleRow(
+                title: item.namaListing?.trim().isNotEmpty == true
+                    ? item.namaListing!
+                    : '(Tanpa nama listing)',
+                statusLabel: item.sudahDiverifikasi ? 'Terverifikasi' : 'Belum',
+                statusColor: item.sudahDiverifikasi
+                    ? AppTheme.success
+                    : AppTheme.amberDark,
+                statusIcon: item.sudahDiverifikasi
+                    ? Icons.check_circle
+                    : Icons.access_time,
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(19, 14, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item.namaListing?.trim().isNotEmpty == true
-                                ? item.namaListing!
-                                : '(Tanpa nama listing)',
-                            style: TextStyle(
-                              color: AppTheme.textColor(context),
-                              fontWeight: FontWeight.w800,
-                              fontSize: AppTheme.fontJudulKartu,
-                              height: 1.25,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        OtaStatusBadge(
-                          sudahDiverifikasi: item.sudahDiverifikasi,
-                        ),
-                      ],
+              const SizedBox(height: 8),
+              // Baris meta: platform (chip berwarna) + tanggal scraping + ID.
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  OtaPlatformChip(platform: item.platformOta),
+                  if (item.jarakKm != null)
+                    DistanceBadge(km: item.jarakKm!)
+                  else if (item.latitude == null || item.longitude == null)
+                    const TintChip(
+                      label: 'Tanpa koordinat',
+                      color: AppTheme.amber,
+                      icon: Icons.location_off_outlined,
                     ),
-                    const SizedBox(height: 8),
-                    // Baris meta: platform (chip berwarna) + tanggal scraping + ID.
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 8,
-                      runSpacing: 4,
-                      children: [
-                        OtaPlatformChip(platform: item.platformOta),
-                        if (item.jarakKm != null)
-                          DistanceBadge(km: item.jarakKm!)
-                        else if (item.latitude == null ||
-                            item.longitude == null)
-                          const Text(
-                            'Tanpa koordinat',
-                            style: TextStyle(
-                              fontSize: AppTheme.fontIsiKecil,
-                              color: AppTheme.amberDark,
+                  if (item.scrapedAt != null)
+                    Text(
+                      'Scraping ${formatTanggal(item.scrapedAt)}',
+                      style: TextStyle(
+                        fontSize: AppTheme.fontIsiKecil,
+                        color: AppTheme.textSecondary(context),
+                      ),
+                    ),
+                  Text(
+                    '#${item.id}',
+                    style: TextStyle(
+                      fontSize: AppTheme.fontIsiKecil,
+                      color: AppTheme.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              if (adaAlamat)
+                ListInfoRow(
+                  icon: Icons.location_on_outlined,
+                  text: item.alamat!,
+                  maxLines: 3,
+                ),
+              ListInfoRow(
+                icon: Icons.map_outlined,
+                text: item.wilayahRingkas,
+                maxLines: 2,
+                redup: adaAlamat,
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _LinkButton(
+                    icon: Icons.open_in_new_rounded,
+                    enabled: (item.sourceUrl ?? '').trim().isNotEmpty,
+                    tooltip: 'Buka listing OTA',
+                    onTap: () => bukaTautan(context, item.sourceUrl),
+                  ),
+                  const SizedBox(width: 8),
+                  _LinkButton(
+                    icon: Icons.map_rounded,
+                    enabled: (item.urlMaps ?? '').trim().isNotEmpty,
+                    tooltip: 'Buka di Maps',
+                    onTap: () => bukaTautan(context, item.urlMaps),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              const Divider(height: 1),
+              const SizedBox(height: 12),
+              if (item.sudahDiverifikasi)
+                OtaSudahDiverifikasiBox(verifikasi: item.verifikasiAktif)
+              else
+                ValueListenableBuilder<bool>(
+                  valueListenable: NetworkStatus.instance,
+                  builder: (context, offline, _) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: OtaVerifButton(
+                              label: 'Ada NIB',
+                              color: AppTheme.primaryColor,
+                              filled: true,
+                              onTap: offline ? null : onAdaNib,
                             ),
                           ),
-                        if (item.scrapedAt != null)
-                          Text(
-                            'Scraping ${formatTanggal(item.scrapedAt)}',
+                          const SizedBox(width: 6),
+                          Expanded(
+                            flex: 4,
+                            child: OtaVerifButton(
+                              label: 'Tidak Ada',
+                              color: AppTheme.danger,
+                              onTap: offline ? null : onTidakAda,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            flex: 4,
+                            child: OtaVerifButton(
+                              label: 'Tidak Tahu',
+                              color: AppTheme.menuProfil,
+                              onTap: offline ? null : onTidakTahu,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (offline)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            'Perlu koneksi untuk verifikasi',
                             style: TextStyle(
-                              fontSize: AppTheme.fontIsiKecil,
+                              fontSize: AppTheme.fontKeterangan,
                               color: AppTheme.textSecondary(context),
                             ),
                           ),
-                        Text(
-                          '#${item.id}',
-                          style: TextStyle(
-                            fontSize: AppTheme.fontIsiKecil,
-                            color: AppTheme.textMuted,
-                          ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    if (adaAlamat)
-                      ListInfoRow(
-                        icon: Icons.location_on_outlined,
-                        text: item.alamat!,
-                        maxLines: 3,
-                      ),
-                    ListInfoRow(
-                      icon: Icons.map_outlined,
-                      text: item.wilayahRingkas,
-                      maxLines: 2,
-                      redup: adaAlamat,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        _LinkButton(
-                          icon: Icons.open_in_new_rounded,
-                          enabled: (item.sourceUrl ?? '').trim().isNotEmpty,
-                          tooltip: 'Buka listing OTA',
-                          onTap: () => bukaTautan(context, item.sourceUrl),
-                        ),
-                        const SizedBox(width: 8),
-                        _LinkButton(
-                          icon: Icons.map_rounded,
-                          enabled: (item.urlMaps ?? '').trim().isNotEmpty,
-                          tooltip: 'Buka di Maps',
-                          onTap: () => bukaTautan(context, item.urlMaps),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    const Divider(height: 1),
-                    const SizedBox(height: 12),
-                    if (item.sudahDiverifikasi)
-                      OtaSudahDiverifikasiBox(verifikasi: item.verifikasiAktif)
-                    else
-                      ValueListenableBuilder<bool>(
-                        valueListenable: NetworkStatus.instance,
-                        builder: (context, offline, _) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 5,
-                                  child: OtaVerifButton(
-                                    label: 'Ada NIB',
-                                    color: AppTheme.primaryColor,
-                                    filled: true,
-                                    onTap: offline ? null : onAdaNib,
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  flex: 4,
-                                  child: OtaVerifButton(
-                                    label: 'Tidak Ada',
-                                    color: AppTheme.danger,
-                                    onTap: offline ? null : onTidakAda,
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  flex: 4,
-                                  child: OtaVerifButton(
-                                    label: 'Tidak Tahu',
-                                    color: AppTheme.menuProfil,
-                                    onTap: offline ? null : onTidakTahu,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            if (offline)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 6),
-                                child: Text(
-                                  'Perlu koneksi untuk verifikasi',
-                                  style: TextStyle(
-                                    fontSize: AppTheme.fontKeterangan,
-                                    color: AppTheme.textSecondary(context),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }
@@ -291,12 +259,9 @@ class OtaVerifButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(11),
-    );
-    final textStyle = const TextStyle(
+    const TextStyle teks = TextStyle(
       fontSize: AppTheme.fontIsiKecil,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w600,
     );
 
     return SizedBox(
@@ -308,8 +273,7 @@ class OtaVerifButton extends StatelessWidget {
                 backgroundColor: color,
                 foregroundColor: Colors.white,
                 padding: EdgeInsets.zero,
-                shape: shape,
-                textStyle: textStyle,
+                textStyle: teks,
               ),
               child: Text(label),
             )
@@ -319,8 +283,7 @@ class OtaVerifButton extends StatelessWidget {
                 foregroundColor: color,
                 side: BorderSide(color: color.withValues(alpha: 0.55)),
                 padding: EdgeInsets.zero,
-                shape: shape,
-                textStyle: textStyle,
+                textStyle: teks,
               ),
               child: Text(label),
             ),
@@ -394,8 +357,8 @@ class OtaSudahDiverifikasiBox extends StatelessWidget {
                   label,
                   style: TextStyle(
                     fontSize: AppTheme.fontIsi,
-                    fontWeight: FontWeight.w800,
-                    color: warna,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.tintForeground(context, warna),
                   ),
                 ),
                 if (nib != null)

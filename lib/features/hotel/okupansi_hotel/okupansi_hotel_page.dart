@@ -287,7 +287,7 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
     final OkupansiHotelResult? h = _hasil;
     if (h == null) return const SizedBox.shrink();
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -349,7 +349,7 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
               : null,
         ),
         Expanded(
-          child: RefreshIndicator(
+          child: RefreshIndicator.adaptive(
             onRefresh: () => _ctrl.reload(showLoading: false),
             child: ListView.builder(
               controller: scroll,

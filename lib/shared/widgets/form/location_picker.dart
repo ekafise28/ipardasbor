@@ -6,11 +6,6 @@ import 'package:latlong2/latlong.dart';
 
 import '../../gps/location_fetch_status.dart';
 
-const Color _hijauLokasi = Color(0xFF1F9D68);
-const Color _hijauLokasiGaris = Color(0xFFBCE8D1);
-const Color _abuLatar = Color(0xFFF7F9FB);
-const Color _abuSlate = Color(0xFF64748B);
-
 class LocationPicker extends StatelessWidget {
   const LocationPicker({
     super.key,
@@ -52,13 +47,13 @@ class LocationPicker extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: hasLocation
-                ? const Color(0xFFEAF8F1)
-                : _abuLatar,
+                ? AppTheme.success.withValues(alpha: 0.12)
+                : AppTheme.surfaceMuted(context),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: hasLocation
-                  ? _hijauLokasiGaris
-                  : const Color(0xFFE5EBF0),
+                  ? AppTheme.success.withValues(alpha: 0.35)
+                  : AppTheme.border(context),
             ),
           ),
           child: Row(
@@ -66,15 +61,15 @@ class LocationPicker extends StatelessWidget {
               Icon(
                 hasLocation ? Icons.check_circle : Icons.location_searching,
                 color: hasLocation
-                    ? _hijauLokasi
+                    ? AppTheme.success
                     : AppTheme.textSecondary(context),
               ),
               const SizedBox(width: 9),
               Expanded(
                 child: Text(
                   _pesanStatus(hasLocation),
-                  style: const TextStyle(
-                    color: Color(0xFF405366),
+                  style: TextStyle(
+                    color: AppTheme.textSecondary(context),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -104,7 +99,7 @@ class LocationPicker extends StatelessWidget {
           ],
           const SizedBox(height: 10),
           ClipRRect(
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(12),
             child: SizedBox(
               height: 190,
               child: FlutterMap(
@@ -158,12 +153,6 @@ class LocationPicker extends StatelessWidget {
           height: 48,
           child: FilledButton.icon(
             onPressed: loading ? null : onGetLocation,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppTheme.primaryColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
             icon: loading
                 ? const SizedBox(
                     width: 18,
@@ -176,10 +165,7 @@ class LocationPicker extends StatelessWidget {
                 : const Icon(Icons.my_location_rounded, color: Colors.white),
             label: Text(
               _labelTombol(hasLocation),
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
         ),
@@ -235,16 +221,16 @@ class _CountdownBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _hijauLokasiGaris),
+        border: Border.all(color: AppTheme.success.withValues(alpha: 0.35)),
       ),
       child: Text(
         '${sisaDetik}s',
         style: const TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w800,
-          color: _hijauLokasi,
+          fontWeight: FontWeight.w700,
+          color: AppTheme.success,
         ),
       ),
     );
@@ -262,8 +248,8 @@ class _Coordinate extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: _abuLatar,
-        borderRadius: BorderRadius.circular(11),
+        color: AppTheme.surfaceMuted(context),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,8 +265,8 @@ class _Coordinate extends StatelessWidget {
           Text(
             value,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Color(0xFF172B3A),
+            style: TextStyle(
+              color: AppTheme.textColor(context),
               fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
@@ -309,7 +295,7 @@ class _SumberBadge extends StatelessWidget {
             'Perangkat sedang offline - koordinat ini dari lokasi tersimpan terakhir, bukan posisi saat ini.';
         break;
       case LocationSource.tersimpanSinyalLemah:
-        warna = _abuSlate;
+        warna = AppTheme.neutralGrey;
         pesan =
             'Sinyal GPS lemah - koordinat ini dari lokasi tersimpan terakhir, bukan posisi saat ini.';
         break;
@@ -322,7 +308,7 @@ class _SumberBadge extends StatelessWidget {
             'GPS dan lokasi tersimpan sistem tidak tersedia - memakai koordinat cadangan aplikasi dari $waktu, bukan posisi saat ini.';
         break;
       case LocationSource.gpsLangsung:
-        warna = _abuSlate;
+        warna = AppTheme.neutralGrey;
         pesan = '';
         break;
       case LocationSource.tersimpanLayananNonaktif:
@@ -337,9 +323,9 @@ class _SumberBadge extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: warna.withValues(alpha:0.1),
+        color: warna.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: warna.withValues(alpha:0.35)),
+        border: Border.all(color: warna.withValues(alpha: 0.35)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

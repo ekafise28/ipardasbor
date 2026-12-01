@@ -84,7 +84,7 @@ class _Stat extends StatelessWidget {
             value,
             style: TextStyle(
               fontSize: 14.5,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),

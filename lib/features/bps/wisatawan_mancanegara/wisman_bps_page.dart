@@ -248,13 +248,13 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
 
     // Tanpa data sama sekali: tampilkan keadaan kosong, bukan kartu bernilai 0.
     if (_ctrl.total == 0) {
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: () => _ctrl.reload(showLoading: false),
         child: ScrollableFill(child: _buildKosong()),
       );
     }
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -289,7 +289,7 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
                     'Rincian per Pintu Masuk',
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
                   ),

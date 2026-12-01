@@ -7,6 +7,7 @@ import 'package:ipardasbor/features/bps/akomodasi_non_bintang/okupansi_non_binta
     show OkupansiNonBintangPage;
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/wisman_bps_page.dart';
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/wisnus_bps_page.dart';
+import 'package:ipardasbor/features/home/widgets/count_badge.dart';
 import 'package:ipardasbor/features/hotel/data_hotel/data_hotel_page.dart'
     show DataHotelPage;
 import 'package:ipardasbor/features/ipar_data/data_proyek_page.dart';
@@ -18,6 +19,8 @@ import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
 import 'package:ipardasbor/features/pengawasan/ota/baseline_ota_page.dart';
 import 'package:ipardasbor/features/notifications/notification_page.dart';
 import 'package:ipardasbor/features/notifications/services/notification_service.dart';
+import 'package:ipardasbor/shared/widgets/animation.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import '../dashboard/dashboard_hub_page.dart';
 import '../../app/app_theme.dart';
 import '../peta_industri/peta_industri_page.dart';
@@ -425,18 +428,16 @@ class _HomePageState extends State<HomePage>
               crossAxisCount = 4;
             }
 
-            return RefreshIndicator(
+            return RefreshIndicator.adaptive(
               color: AppTheme.primaryColor,
               onRefresh: _refreshSyncStatus,
               child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: ClampingScrollPhysics(),
-                ),
+                physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Staggered(
+                    StaggeredEntrance(
                       animation: _entrance,
                       index: 0,
                       child: WelcomeCard(
@@ -476,13 +477,7 @@ class _HomePageState extends State<HomePage>
     for (final _MenuGroup group in _groups) {
       final int startIndex = index;
 
-      children.add(
-        _Staggered(
-          animation: _entrance,
-          index: startIndex,
-          child: _GroupHeader(title: group.title),
-        ),
-      );
+      children.add(SectionLabel(group.title));
 
       if (_isGridView) {
         children.add(
@@ -498,7 +493,7 @@ class _HomePageState extends State<HomePage>
             ),
             itemBuilder: (context, i) {
               final MenuData menu = group.items[i];
-              return _Staggered(
+              return StaggeredEntrance(
                 animation: _entrance,
                 index: startIndex + i,
                 child: MenuCard(
@@ -512,29 +507,23 @@ class _HomePageState extends State<HomePage>
         );
       } else {
         children.add(
-          Column(
-            children: List.generate(group.items.length, (i) {
-              final MenuData menu = group.items[i];
-              return Padding(
-                padding: EdgeInsets.only(
-                  bottom: i == group.items.length - 1 ? 0 : 10,
-                ),
-                child: _Staggered(
-                  animation: _entrance,
-                  index: startIndex + i,
-                  child: MenuListTile(
+          StaggeredEntrance(
+            animation: _entrance,
+            index: startIndex,
+            child: InsetGroup(
+              indent: InsetGroup.indentIkon,
+              children: <Widget>[
+                for (final MenuData menu in group.items)
+                  MenuListTile(
                     menu: menu,
                     badgeCount: _badgeFor(menu),
                     onTap: () => _openMenu(context, menu),
                   ),
-                ),
-              );
-            }),
+              ],
+            ),
           ),
         );
       }
-
-      children.add(const SizedBox(height: 18));
       index += group.items.length;
     }
 
@@ -548,6 +537,7 @@ class _HomePageState extends State<HomePage>
   PreferredSizeWidget _buildAppBar(BuildContext context) {
     return AppBar(
       automaticallyImplyLeading: false,
+      centerTitle: false,
       toolbarHeight: 68,
       titleSpacing: 16,
       title: Row(
@@ -565,7 +555,7 @@ class _HomePageState extends State<HomePage>
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -617,7 +607,7 @@ class _HomePageState extends State<HomePage>
                 style: TextStyle(
                   color: AppTheme.textColor(context),
                   fontSize: 19,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: -0.2,
                 ),
               ),
@@ -672,74 +662,6 @@ class _MenuGroup {
   final List<MenuData> items;
 }
 
-/// Judul kecil per kelompok menu: label + garis tipis.
-class _GroupHeader extends StatelessWidget {
-  const _GroupHeader({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        children: [
-          Text(
-            title.toUpperCase(),
-            style: TextStyle(
-              color: AppTheme.textSecondary(context),
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.9,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Container(height: 1, color: AppTheme.border(context)),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Fade + geser sedikit ke atas, tertunda sesuai [index]. Dipakai bersama
-/// satu AnimationController supaya semua item bergerak berurutan.
-/// Dilewati jika pengguna mematikan animasi di pengaturan perangkat.
-class _Staggered extends StatelessWidget {
-  const _Staggered({
-    required this.animation,
-    required this.index,
-    required this.child,
-  });
-
-  final Animation<double> animation;
-  final int index;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return child;
-
-    final double start = (index * 0.07).clamp(0.0, 0.55);
-    final double end = (start + 0.45).clamp(0.0, 1.0);
-
-    final Animation<double> eased = animation.drive(
-      CurveTween(curve: Interval(start, end, curve: Curves.easeOutCubic)),
-    );
-
-    return FadeTransition(
-      opacity: eased,
-      child: SlideTransition(
-        position: eased.drive(
-          Tween<Offset>(begin: const Offset(0, 0.12), end: Offset.zero),
-        ),
-        child: child,
-      ),
-    );
-  }
-}
-
 class _AppLogo extends StatelessWidget {
   const _AppLogo();
 
@@ -750,14 +672,7 @@ class _AppLogo extends StatelessWidget {
       height: 41,
       decoration: BoxDecoration(
         gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(13),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.primaryColor.withValues(alpha: 0.20),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(12),
       ),
       child: const Icon(
         Icons.location_on_rounded,
@@ -796,7 +711,7 @@ class _AppBarAction extends StatelessWidget {
               height: 38,
               decoration: BoxDecoration(
                 color: AppTheme.surfaceMuted(context),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 21, color: AppTheme.textColor(context)),
             ),
@@ -804,30 +719,7 @@ class _AppBarAction extends StatelessWidget {
               Positioned(
                 right: -2,
                 top: -2,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.red,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: AppTheme.surface(context),
-                      width: 1.5,
-                    ),
-                  ),
-                  constraints: const BoxConstraints(minWidth: 16),
-                  child: Text(
-                    badgeCount > 99 ? '99+' : '$badgeCount',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
+                child: IgnorePointer(child: CountBadge(count: badgeCount)),
               ),
           ],
         ),

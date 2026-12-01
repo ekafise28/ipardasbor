@@ -645,7 +645,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
             style: const TextStyle(
               color: Colors.white,
               fontSize: 14,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
             ),
           ),

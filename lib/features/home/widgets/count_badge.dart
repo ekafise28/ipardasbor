@@ -4,9 +4,13 @@ import '../../../app/app_theme.dart';
 
 /// Badge angka kecil (merah) untuk ditempel di pojok ikon menu.
 class CountBadge extends StatelessWidget {
-  const CountBadge({super.key, required this.count});
+  const CountBadge({super.key, required this.count, this.borderColor});
 
   final int count;
+
+  /// Warna garis tepi; default warna kartu (surface). Isi bila badge
+  /// berada di atas latar berwarna (mis. kartu sambutan).
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,10 @@ class CountBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.danger,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppTheme.surface(context), width: 1.5),
+        border: Border.all(
+          color: borderColor ?? AppTheme.surface(context),
+          width: 1.5,
+        ),
       ),
       child: Text(
         count > 99 ? '99+' : '$count',
@@ -24,7 +31,7 @@ class CountBadge extends StatelessWidget {
         style: const TextStyle(
           color: Colors.white,
           fontSize: 9,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           height: 1.3,
         ),
       ),

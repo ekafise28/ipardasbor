@@ -1,0 +1,2043 @@
+COMMIT,f2d01aeff8fc6897357af4fe9118627c7b7490eb,2026-11-23,edit riwayat pengawasan; kbli 55900/55901 belum
+M	lib/features/pengawasan/non_oss/models/non_oss_form_data.dart
+M	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+M	lib/features/pengawasan/oss/models/oss_form_data.dart
+M	lib/features/pengawasan/oss/pages/oss_form_page.dart
+M	lib/features/pengawasan/riwayat/models/riwayat_detail.dart
+M	lib/features/pengawasan/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/pengawasan/riwayat/riwayat_page.dart
+M	lib/features/pengawasan/riwayat/services/riwayat_service.dart
+M	lib/shared/widgets/form/photo_picker.dart
+
+COMMIT,54df0f704c1f071d78b02df6bb2adf3fc6e4291a,2026-11-23,konsistensi font
+M	lib/app/app_theme.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/industri_pariwisata/widgets/industri_charts.dart
+M	lib/features/industri_pariwisata/widgets/industri_ranking_tables.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_charts.dart
+M	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_form_page.dart
+M	lib/features/pengawasan/ota/widgets/baseline_ota_card.dart
+M	lib/features/peta_industri/pages/peta_industri_grafik_page.dart
+M	lib/features/peta_industri/peta_industri_page.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_charts.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/profile/pages/password_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/settings/pages/data_offline_page.dart
+M	lib/features/settings/settings_page.dart
+M	lib/features/sinkronisasi/widgets/sync_draft_card.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_charts.dart
+M	lib/shared/ocr/widgets/ocr_result_sheet.dart
+M	lib/shared/widgets/app_sheet.dart
+M	lib/shared/widgets/detail_cards.dart
+M	lib/shared/widgets/list_filters.dart
+M	lib/shared/widgets/list_parts.dart
+
+COMMIT,85ebfc913db88f12412433b8f986990a08fd6d31,2026-11-23,t4b
+M	lib/app/app_theme.dart
+M	lib/features/hotel/data_hotel/pages/hotel_form_pages.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/shared/ocr/flows/ocr_scan_flow.dart
+M	lib/shared/widgets/app_sheet.dart
+
+COMMIT,39a8c2ef6afeda4d3494107539d95c70b6b3faa8,2026-11-23,tahapan 3 penyatuan sheet - s3 - fase 2
+M	lib/features/dashboard/widget/dashboard_filter_panel.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/notifications/services/notification_triggers.dart
+M	lib/features/pengawasan/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/pengawasan/riwayat/riwayat_page.dart
+M	lib/features/pengawasan/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/peta_industri/peta_industri_page.dart
+M	lib/shared/utils/formatters.dart
+M	lib/shared/widgets/app_sheet.dart
+M	lib/shared/widgets/list_filters.dart
+
+COMMIT,2d2ed38aad4a850f119a7490644040e8cf051a26,2026-11-23,tahapan 3 penyatuan sheet - s3
+M	lib/app/app_theme.dart
+M	lib/core/constants/ota_platform_constants.dart
+M	lib/features/authentication/login_page.dart
+M	lib/features/home/pages/feature_placeholder_page.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/hotel/data_hotel/widgets/hotel_detail_sheet.dart
+M	lib/features/hotel/data_hotel/widgets/hotel_filter_sheet.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+M	lib/features/industri_pariwisata/widgets/industri_charts.dart
+M	lib/features/industri_pariwisata/widgets/industri_multi_select_sheet.dart
+M	lib/features/ipar_data/widgets/data_proyek_detail_sheet.dart
+M	lib/features/ipar_data/widgets/data_proyek_filter_sheet.dart
+M	lib/features/ipar_data/widgets/data_proyek_option_picker.dart
+M	lib/features/ipar_data/widgets/data_proyek_unduh_sheet.dart
+M	lib/features/okupansi_akomodasi/okupansi_akomodasi_page.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_filter_panel.dart
+M	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/pengawasan/oss/pages/oss_validasi_page.dart
+M	lib/features/pengawasan/ota/baseline_ota_page.dart
+M	lib/features/pengawasan/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/pengawasan/ota/widgets/baseline_ota_card.dart
+M	lib/features/pengawasan/ota/widgets/baseline_ota_filter_sheet.dart
+M	lib/features/pengawasan/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/peta_industri/peta_industri_page.dart
+M	lib/features/profil_pasar_wisman/profil_pasar_wisman_page.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_filter_panel.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/widgets/sync_table.dart
+M	lib/features/splash/splash_page.dart
+M	lib/features/wisatawan_mancanegara/models/wisman_filter.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_charts.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_filter_panel.dart
+M	lib/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart
+M	lib/shared/ocr/widgets/ocr_result_sheet.dart
+M	lib/shared/widgets/app_banner.dart
+A	lib/shared/widgets/app_sheet.dart
+M	lib/shared/widgets/form/location_picker.dart
+M	lib/shared/widgets/form/photo_picker.dart
+M	lib/shared/widgets/list_filters.dart
+M	lib/shared/widgets/tahun_provinsi_filter_sheet.dart
+
+COMMIT,270116e41223816f4f88758ac7112771fd29c67a,2026-11-20,penyatuan tema aplikasi
+M	lib/app/app_theme.dart
+M	lib/features/authentication/login_page.dart
+M	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/widget/dashboard_bar_chart.dart
+M	lib/features/dashboard/widget/dashboard_chart_table_card.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+M	lib/features/industri_pariwisata/widgets/industri_charts.dart
+M	lib/features/industri_pariwisata/widgets/industri_kpi_cards.dart
+M	lib/features/industri_pariwisata/widgets/industri_ranking_tables.dart
+M	lib/features/ipar_data/widgets/data_proyek_unduh_sheet.dart
+M	lib/features/okupansi_akomodasi/okupansi_akomodasi_page.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_charts.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_filter_panel.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_kpi_cards.dart
+M	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_form_page.dart
+M	lib/features/pengawasan/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/pengawasan/ota/widgets/baseline_ota_card.dart
+M	lib/features/profil_pasar_wisman/profil_pasar_wisman_page.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_charts.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_filter_panel.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_kpi_cards.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/sinkronisasi/widgets/sync_draft_card.dart
+M	lib/features/sinkronisasi/widgets/sync_table.dart
+M	lib/features/splash/splash_page.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_charts.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_filter_panel.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart
+M	lib/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart
+M	lib/shared/bidang_usaha/pilih_bidang_page.dart
+M	lib/shared/gps/gps_capture_mixin.dart
+M	lib/shared/ocr/pages/ocr_image_picker_page.dart
+M	lib/shared/ocr/pages/ocr_live_camera_page.dart
+M	lib/shared/ocr/pages/ocr_live_copy_page.dart
+M	lib/shared/ocr/widgets/ocr_result_sheet.dart
+M	lib/shared/utils/ui_actions.dart
+M	lib/shared/widgets/form/form_section.dart
+M	lib/shared/widgets/form/location_picker.dart
+M	lib/shared/widgets/list_parts.dart
+
+COMMIT,4fd52499c00cfc9a8c8c4f5048bdc8699ac355ef,2026-11-20,merapikan tema aplikasi agar konsisten
+M	lib/app/app_theme.dart
+M	lib/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart
+M	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart
+M	lib/features/bps/shared/widgets/wisatawan_trend_chart.dart
+M	lib/features/bps/wisatawan_mancanegara/widgets/wisman_bps_card.dart
+M	lib/features/bps/wisatawan_mancanegara/widgets/wisman_bps_summary_card.dart
+M	lib/features/bps/wisatawan_mancanegara/wisman_bps_page.dart
+D	lib/features/bps/wisatawan_mancanegara/wisman_bps_style.dart
+M	lib/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart
+D	lib/features/hotel/okupansi_hotel/okupansi_hotel_style.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_bulan_grid.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_hotel_card.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_ranking_card.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_trend_chart.dart
+D	lib/shared/widgets/chart_colors.dart
+
+COMMIT,9fb284022d8d8dbf5871e130ff6da39fd39a4929,2026-11-20,hapus import
+M	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_summary_card.dart
+
+COMMIT,0b35cf87a2c447d4c6439ffc39005d6d99cd6271,2026-11-18,wisman-wisnus-hotel-bps
+M	lib/features/authentication/login_page.dart
+M	lib/features/bps/akomodasi_bintang/okupansi_bintang_page.dart
+M	lib/features/bps/akomodasi_bintang/services/okupansi_bintang_service.dart
+M	lib/features/bps/akomodasi_non_bintang/okupansi_non_bintang_page.dart
+M	lib/features/bps/akomodasi_non_bintang/services/okupansi_non_bintang_service.dart
+M	lib/features/bps/shared/widgets/wisatawan_trend_chart.dart
+M	lib/features/bps/shared/wisatawan_bulanan.dart
+M	lib/features/bps/wisatawan_mancanegara/services/wisman_bps_service.dart
+M	lib/features/bps/wisatawan_mancanegara/wisman_bps_page.dart
+M	lib/features/bps/wisatawan_nusantara/services/wisnus_bps_service.dart
+A	lib/features/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart
+A	lib/features/bps/wisatawan_nusantara/wisnus_bps_page.dart
+M	lib/features/home/home_page.dart
+M	lib/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart
+M	lib/features/hotel/okupansi_hotel/okupansi_hotel_page.dart
+M	lib/features/hotel/okupansi_hotel/okupansi_hotel_style.dart
+M	lib/features/hotel/okupansi_hotel/services/okupansi_hotel_service.dart
+D	lib/features/hotel/okupansi_hotel/widgets/okupansi_filter_sheet.dart
+A	lib/shared/widgets/chart_colors.dart
+M	lib/shared/widgets/list_filters.dart
+R087	lib/features/bps/shared/widgets/wisatawan_filter_sheet.dart	lib/shared/widgets/tahun_provinsi_filter_sheet.dart
+
+COMMIT,76425eb63c2b3748a8c9d0233d394a4862edef1c,2026-11-17,menyatukan api client
+M	lib/app/app.dart
+M	lib/core/api/api_client.dart
+M	lib/features/bps/akomodasi_bintang/services/okupansi_bintang_service.dart
+M	lib/features/bps/akomodasi_non_bintang/services/okupansi_non_bintang_service.dart
+M	lib/features/bps/wisatawan_mancanegara/services/wisman_bps_service.dart
+M	lib/features/bps/wisatawan_nusantara/services/wisnus_bps_service.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/services/dashboard_service.dart
+M	lib/features/home/home_page.dart
+M	lib/features/hotel/data_hotel/services/data_hotel_service.dart
+M	lib/features/hotel/okupansi_hotel/services/okupansi_hotel_service.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+M	lib/features/ipar_data/services/proyek_data_service.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/okupansi_akomodasi/okupansi_akomodasi_page.dart
+M	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_akomodasi_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/pengawasan/oss/pages/oss_form_page.dart
+M	lib/features/pengawasan/oss/pages/oss_validasi_page.dart
+M	lib/features/pengawasan/oss/services/oss_proyek_service.dart
+M	lib/features/pengawasan/ota/baseline_ota_page.dart
+M	lib/features/pengawasan/riwayat/services/riwayat_service.dart
+M	lib/features/peta_industri/services/peta_industri_service.dart
+M	lib/features/profil_pasar_wisman/profil_pasar_wisman_page.dart
+M	lib/features/profile/services/profile_service.dart
+M	lib/features/settings/settings_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart
+M	lib/shared/region/services/wilayah_akses_service.dart
+
+COMMIT,4908edff062237df034098bd5bf103d3450679d6,2026-11-17,batch 1-5
+M	lib/core/api/api_endpoints.dart
+M	lib/features/bps/akomodasi_bintang/models/okupansi_bintang_data.dart
+M	lib/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart
+M	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart
+M	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart
+A	lib/features/bps/shared/widgets/wisatawan_bulan_grid.dart
+A	lib/features/bps/shared/widgets/wisatawan_filter_sheet.dart
+A	lib/features/bps/shared/widgets/wisatawan_trend_chart.dart
+A	lib/features/bps/shared/wisatawan_bulanan.dart
+A	lib/features/bps/wisatawan_mancanegara/models/wisman_bps_data.dart
+A	lib/features/bps/wisatawan_mancanegara/models/wisman_bps_filter.dart
+A	lib/features/bps/wisatawan_mancanegara/services/wisman_bps_service.dart
+A	lib/features/bps/wisatawan_mancanegara/widgets/wisman_bps_card.dart
+A	lib/features/bps/wisatawan_mancanegara/widgets/wisman_bps_summary_card.dart
+A	lib/features/bps/wisatawan_mancanegara/wisman_bps_page.dart
+A	lib/features/bps/wisatawan_mancanegara/wisman_bps_style.dart
+A	lib/features/bps/wisatawan_nusantara/models/wisnus_bps_data.dart
+A	lib/features/bps/wisatawan_nusantara/models/wisnus_bps_filter.dart
+A	lib/features/bps/wisatawan_nusantara/services/wisnus_bps_service.dart
+M	lib/features/home/home_page.dart
+M	lib/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart
+M	lib/features/hotel/okupansi_hotel/okupansi_hotel_style.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_bulan_grid.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_hotel_card.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_ranking_card.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_summary_card.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_trend_chart.dart
+M	lib/shared/utils/formatters.dart
+M	lib/shared/utils/json_parse.dart
+A	lib/shared/widgets/legend_chip.dart
+
+COMMIT,055abf923122d0640a9ba04b074bb5edb3f55c38,2026-11-17,Update api_endpoints.dart
+M	lib/core/api/api_endpoints.dart
+
+COMMIT,dfa0cc598ff3c679254e8a792ca207574eee0db6,2026-11-17,Update api_client.dart
+M	lib/core/api/api_client.dart
+
+COMMIT,533be51dfc86036c93403bd5a4755c2710031148,2026-11-17,fase 1
+M	lib/app/app_theme.dart
+M	lib/core/api/api_endpoints.dart
+M	lib/features/dashboard/models/dashboard_data.dart
+M	lib/features/dashboard/models/dashboard_insight.dart
+M	lib/features/dashboard/models/dashboard_map_model.dart
+M	lib/features/dashboard/widget/dashboard_filter_panel.dart
+M	lib/features/hotel/data_hotel/models/hotel_item.dart
+D	lib/features/industri_pariwisata/industri_endpoints.dart
+D	lib/features/industri_pariwisata/industri_format.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+M	lib/features/industri_pariwisata/models/industri_parse.dart
+M	lib/features/industri_pariwisata/services/industri_pariwisata_service.dart
+M	lib/features/industri_pariwisata/widgets/industri_charts.dart
+M	lib/features/industri_pariwisata/widgets/industri_kpi_cards.dart
+M	lib/features/industri_pariwisata/widgets/industri_ranking_tables.dart
+M	lib/features/ipar_data/models/proyek_data_parse.dart
+M	lib/features/ipar_data/widgets/data_proyek_filter_sheet.dart
+M	lib/features/notifications/services/notification_category_preferences.dart
+M	lib/features/notifications/services/notification_retention_controller.dart
+M	lib/features/notifications/services/notification_statusbar_controller.dart
+M	lib/features/okupansi_akomodasi/models/okupansi_dashboard_data.dart
+D	lib/features/okupansi_akomodasi/okupansi_endpoints.dart
+D	lib/features/okupansi_akomodasi/okupansi_format.dart
+M	lib/features/okupansi_akomodasi/services/okupansi_service.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_charts.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_filter_panel.dart
+M	lib/features/okupansi_akomodasi/widgets/okupansi_kpi_cards.dart
+M	lib/features/pengawasan/non_oss/models/non_oss_form_data.dart
+M	lib/features/pengawasan/non_oss/offline/auto_sync_controller.dart
+M	lib/features/pengawasan/oss/models/oss_form_data.dart
+M	lib/features/pengawasan/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/pengawasan/oss/services/oss_akomodasi_service.dart
+M	lib/features/pengawasan/ota/models/baseline_ota_item.dart
+M	lib/features/pengawasan/riwayat/models/riwayat_detail.dart
+M	lib/features/pengawasan/riwayat/models/riwayat_filter.dart
+M	lib/features/pengawasan/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/peta_industri/models/peta_detail_model.dart
+M	lib/features/peta_industri/models/peta_grafik_model.dart
+M	lib/features/peta_industri/models/peta_industri_model.dart
+M	lib/features/profil_pasar_wisman/models/rekap_dashboard_data.dart
+D	lib/features/profil_pasar_wisman/rekap_endpoints.dart
+M	lib/features/profil_pasar_wisman/services/rekap_service.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_charts.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_filter_panel.dart
+M	lib/features/profil_pasar_wisman/widgets/rekap_kpi_cards.dart
+M	lib/features/sinkronisasi/widgets/sync_draft_card.dart
+M	lib/features/sinkronisasi/widgets/sync_formatters.dart
+M	lib/features/sinkronisasi/widgets/sync_ready_card.dart
+M	lib/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart
+M	lib/features/wisatawan_mancanegara/services/wisman_service.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_charts.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_filter_panel.dart
+M	lib/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart
+D	lib/features/wisatawan_mancanegara/wisman_endpoints.dart
+D	lib/features/wisatawan_mancanegara/wisman_format.dart
+M	lib/main.dart
+M	lib/shared/screenshot/screenshot_button_controller.dart
+M	lib/shared/utils/formatters.dart
+A	lib/shared/utils/json_parse.dart
+A	lib/shared/utils/pref_notifier.dart
+
+COMMIT,48f98ba9f73d07b76526f59f62a6294be96abdeb,2026-11-17,batch 0
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/api_cache.dart
+D	lib/features/dashboard/widget/dashboard_horizontal_bar_chart.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/home/home_page.dart
+M	lib/features/notifications/services/notification_local_service.dart
+D	lib/features/okupansi_akomodasi/okupansi_akomodasi.dart
+D	lib/features/pengawasan/non_oss/offline/local_submission.dart
+M	lib/features/pengawasan/riwayat/models/riwayat_filter.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/profile/pages/password_page.dart
+D	lib/shared/ocr/ocr_debug_page.dart
+M	pubspec.yaml
+
+COMMIT,4955fc3d513f32df01c44e920b8023ecad0d3752,2026-11-16,memperbaiki hitungan draft dan ota
+M	lib/features/dashboard/dashboard_page.dart
+
+COMMIT,c1e4754b71ebb3c6f1d816c6e793ab710f6df5a1,2026-11-16,menambah tampilan proses waktu validasi
+M	lib/features/pengawasan/oss/pages/oss_validasi_page.dart
+
+COMMIT,47c731f75162e5d6448029d6253f4ef6441cb6df,2026-11-16,memperbaiki draft
+M	lib/features/pengawasan/non_oss/offline/non_oss_queue_store.dart
+
+COMMIT,dedf7c7db80a7a5e462f5bcac811dd2d34fe4e49,2026-10-27,tambah bps akomodasi bintang dan non bintang
+M	lib/core/api/api_endpoints.dart
+A	lib/features/bps/akomodasi_bintang/models/okupansi_bintang_data.dart
+A	lib/features/bps/akomodasi_bintang/models/okupansi_bintang_filter.dart
+A	lib/features/bps/akomodasi_bintang/okupansi_bintang_page.dart
+A	lib/features/bps/akomodasi_bintang/services/okupansi_bintang_service.dart
+A	lib/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart
+A	lib/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_data.dart
+A	lib/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_filter.dart
+A	lib/features/bps/akomodasi_non_bintang/okupansi_non_bintang_page.dart
+A	lib/features/bps/akomodasi_non_bintang/services/okupansi_non_bintang_service.dart
+A	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart
+A	lib/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart
+M	lib/features/home/home_page.dart
+M	lib/features/hotel/okupansi_hotel/okupansi_hotel_page.dart
+A	lib/features/hotel/okupansi_hotel/widgets/okupansi_bulan_grid.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_filter_sheet.dart
+M	lib/features/hotel/okupansi_hotel/widgets/okupansi_hotel_card.dart
+
+COMMIT,0bb7c9a00afb712a3a16da12e30ffbf17a4c6e4f,2026-10-27,pengelompokkan folder hotel
+M	lib/features/home/home_page.dart
+R098	lib/features/data_hotel/data_hotel_page.dart	lib/features/hotel/data_hotel/data_hotel_page.dart
+R100	lib/features/data_hotel/models/hotel_filter.dart	lib/features/hotel/data_hotel/models/hotel_filter.dart
+R100	lib/features/data_hotel/models/hotel_item.dart	lib/features/hotel/data_hotel/models/hotel_item.dart
+R100	lib/features/data_hotel/models/hotel_page_result.dart	lib/features/hotel/data_hotel/models/hotel_page_result.dart
+R099	lib/features/data_hotel/pages/hotel_form_pages.dart	lib/features/hotel/data_hotel/pages/hotel_form_pages.dart
+R093	lib/features/data_hotel/services/data_hotel_service.dart	lib/features/hotel/data_hotel/services/data_hotel_service.dart
+R100	lib/features/data_hotel/widgets/hotel_card.dart	lib/features/hotel/data_hotel/widgets/hotel_card.dart
+R100	lib/features/data_hotel/widgets/hotel_detail_sheet.dart	lib/features/hotel/data_hotel/widgets/hotel_detail_sheet.dart
+R100	lib/features/data_hotel/widgets/hotel_filter_sheet.dart	lib/features/hotel/data_hotel/widgets/hotel_filter_sheet.dart
+R100	lib/features/data_hotel/widgets/hotel_provinsi_chart.dart	lib/features/hotel/data_hotel/widgets/hotel_provinsi_chart.dart
+R100	lib/features/okupansi_hotel/models/okupansi_hotel_data.dart	lib/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart
+R100	lib/features/okupansi_hotel/models/okupansi_hotel_filter.dart	lib/features/hotel/okupansi_hotel/models/okupansi_hotel_filter.dart
+R099	lib/features/okupansi_hotel/okupansi_hotel_page.dart	lib/features/hotel/okupansi_hotel/okupansi_hotel_page.dart
+R100	lib/features/okupansi_hotel/okupansi_hotel_style.dart	lib/features/hotel/okupansi_hotel/okupansi_hotel_style.dart
+R091	lib/features/okupansi_hotel/services/okupansi_hotel_service.dart	lib/features/hotel/okupansi_hotel/services/okupansi_hotel_service.dart
+R100	lib/features/okupansi_hotel/widgets/okupansi_filter_sheet.dart	lib/features/hotel/okupansi_hotel/widgets/okupansi_filter_sheet.dart
+R100	lib/features/okupansi_hotel/widgets/okupansi_hotel_card.dart	lib/features/hotel/okupansi_hotel/widgets/okupansi_hotel_card.dart
+R100	lib/features/okupansi_hotel/widgets/okupansi_ranking_card.dart	lib/features/hotel/okupansi_hotel/widgets/okupansi_ranking_card.dart
+R100	lib/features/okupansi_hotel/widgets/okupansi_summary_card.dart	lib/features/hotel/okupansi_hotel/widgets/okupansi_summary_card.dart
+R100	lib/features/okupansi_hotel/widgets/okupansi_trend_chart.dart	lib/features/hotel/okupansi_hotel/widgets/okupansi_trend_chart.dart
+
+COMMIT,0dc86dce2c917f2fa2d757f306b9af5e37d8b119,2026-10-27,pengelompokan folder
+M	lib/app/app.dart
+M	lib/features/authentication/services/auth_service.dart
+M	lib/features/home/home_page.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/notifications/services/notification_triggers.dart
+R100	lib/features/non_oss/models/non_oss_form_data.dart	lib/features/pengawasan/non_oss/models/non_oss_form_data.dart
+R098	lib/features/non_oss/non_oss_form_page.dart	lib/features/pengawasan/non_oss/non_oss_form_page.dart
+R100	lib/features/non_oss/offline/auto_sync_controller.dart	lib/features/pengawasan/non_oss/offline/auto_sync_controller.dart
+R100	lib/features/non_oss/offline/draft_completeness.dart	lib/features/pengawasan/non_oss/offline/draft_completeness.dart
+R100	lib/features/non_oss/offline/local_submission.dart	lib/features/pengawasan/non_oss/offline/local_submission.dart
+R100	lib/features/non_oss/offline/non_oss_local_data.dart	lib/features/pengawasan/non_oss/offline/non_oss_local_data.dart
+R099	lib/features/non_oss/offline/non_oss_queue_store.dart	lib/features/pengawasan/non_oss/offline/non_oss_queue_store.dart
+R098	lib/features/non_oss/offline/offline_queue_service.dart	lib/features/pengawasan/non_oss/offline/offline_queue_service.dart
+R100	lib/features/non_oss/offline/permanent_photo_storage.dart	lib/features/pengawasan/non_oss/offline/permanent_photo_storage.dart
+R098	lib/features/non_oss/offline/sync_service.dart	lib/features/pengawasan/non_oss/offline/sync_service.dart
+R100	lib/features/non_oss/offline/sync_status.dart	lib/features/pengawasan/non_oss/offline/sync_status.dart
+R098	lib/features/non_oss/services/non_oss_service.dart	lib/features/pengawasan/non_oss/services/non_oss_service.dart
+R100	lib/features/oss/models/oss_akomodasi_item_data.dart	lib/features/pengawasan/oss/models/oss_akomodasi_item_data.dart
+R100	lib/features/oss/models/oss_form_data.dart	lib/features/pengawasan/oss/models/oss_form_data.dart
+R100	lib/features/oss/models/oss_jenis_produk_akomodasi.dart	lib/features/pengawasan/oss/models/oss_jenis_produk_akomodasi.dart
+R100	lib/features/oss/models/oss_proyek_filter.dart	lib/features/pengawasan/oss/models/oss_proyek_filter.dart
+R100	lib/features/oss/models/oss_proyek_item.dart	lib/features/pengawasan/oss/models/oss_proyek_item.dart
+R098	lib/features/oss/models/oss_proyek_page_result.dart	lib/features/pengawasan/oss/models/oss_proyek_page_result.dart
+R100	lib/features/oss/models/oss_validasi_result.dart	lib/features/pengawasan/oss/models/oss_validasi_result.dart
+R098	lib/features/oss/oss_proyek_page.dart	lib/features/pengawasan/oss/oss_proyek_page.dart
+R095	lib/features/oss/pages/oss_akomodasi_form_page.dart	lib/features/pengawasan/oss/pages/oss_akomodasi_form_page.dart
+R098	lib/features/oss/pages/oss_akomodasi_review_page.dart	lib/features/pengawasan/oss/pages/oss_akomodasi_review_page.dart
+R098	lib/features/oss/pages/oss_form_page.dart	lib/features/pengawasan/oss/pages/oss_form_page.dart
+R099	lib/features/oss/pages/oss_proyek_filter_sheet.dart	lib/features/pengawasan/oss/pages/oss_proyek_filter_sheet.dart
+R099	lib/features/oss/pages/oss_validasi_page.dart	lib/features/pengawasan/oss/pages/oss_validasi_page.dart
+R096	lib/features/oss/services/oss_akomodasi_service.dart	lib/features/pengawasan/oss/services/oss_akomodasi_service.dart
+R091	lib/features/oss/services/oss_proyek_service.dart	lib/features/pengawasan/oss/services/oss_proyek_service.dart
+R096	lib/features/oss/services/oss_service.dart	lib/features/pengawasan/oss/services/oss_service.dart
+R098	lib/features/oss/widgets/oss_akomodasi_item_card.dart	lib/features/pengawasan/oss/widgets/oss_akomodasi_item_card.dart
+R097	lib/features/oss/widgets/oss_proyek_card.dart	lib/features/pengawasan/oss/widgets/oss_proyek_card.dart
+R097	lib/features/oss/widgets/oss_proyek_filter_chips.dart	lib/features/pengawasan/oss/widgets/oss_proyek_filter_chips.dart
+R097	lib/features/ota/baseline_ota_page.dart	lib/features/pengawasan/ota/baseline_ota_page.dart
+R100	lib/features/ota/models/baseline_ota_filter.dart	lib/features/pengawasan/ota/models/baseline_ota_filter.dart
+R100	lib/features/ota/models/baseline_ota_item.dart	lib/features/pengawasan/ota/models/baseline_ota_item.dart
+R095	lib/features/ota/models/baseline_ota_page_result.dart	lib/features/pengawasan/ota/models/baseline_ota_page_result.dart
+R100	lib/features/ota/models/baseline_ota_ringkasan.dart	lib/features/pengawasan/ota/models/baseline_ota_ringkasan.dart
+R099	lib/features/ota/pages/baseline_ota_detail_page.dart	lib/features/pengawasan/ota/pages/baseline_ota_detail_page.dart
+R085	lib/features/ota/services/baseline_ota_service.dart	lib/features/pengawasan/ota/services/baseline_ota_service.dart
+R099	lib/features/ota/widgets/baseline_ota_card.dart	lib/features/pengawasan/ota/widgets/baseline_ota_card.dart
+R097	lib/features/ota/widgets/baseline_ota_filter_sheet.dart	lib/features/pengawasan/ota/widgets/baseline_ota_filter_sheet.dart
+R100	lib/features/riwayat/models/riwayat_detail.dart	lib/features/pengawasan/riwayat/models/riwayat_detail.dart
+R100	lib/features/riwayat/models/riwayat_filter.dart	lib/features/pengawasan/riwayat/models/riwayat_filter.dart
+R100	lib/features/riwayat/models/riwayat_item.dart	lib/features/pengawasan/riwayat/models/riwayat_item.dart
+R100	lib/features/riwayat/models/riwayat_page_result.dart	lib/features/pengawasan/riwayat/models/riwayat_page_result.dart
+R099	lib/features/riwayat/pages/riwayat_detail_page.dart	lib/features/pengawasan/riwayat/pages/riwayat_detail_page.dart
+R098	lib/features/riwayat/riwayat_page.dart	lib/features/pengawasan/riwayat/riwayat_page.dart
+R095	lib/features/riwayat/services/riwayat_service.dart	lib/features/pengawasan/riwayat/services/riwayat_service.dart
+R097	lib/features/riwayat/widgets/riwayat_card.dart	lib/features/pengawasan/riwayat/widgets/riwayat_card.dart
+R099	lib/features/riwayat/widgets/riwayat_filter_sheet.dart	lib/features/pengawasan/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/settings/settings_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/sinkronisasi/widgets/sync_draft_card.dart
+M	lib/features/sinkronisasi/widgets/sync_formatters.dart
+M	lib/features/sinkronisasi/widgets/sync_ready_card.dart
+M	lib/features/sinkronisasi/widgets/sync_table.dart
+M	lib/main.dart
+M	lib/shared/bidang_usaha/pilih_bidang_page.dart
+
+COMMIT,3cc0453f36d00ccfc6f1f6a1b7bdaa1498a63ae7,2026-10-27,halaman okupansi hotel
+A	lib/features/okupansi_hotel/models/okupansi_hotel_data.dart
+A	lib/features/okupansi_hotel/models/okupansi_hotel_filter.dart
+A	lib/features/okupansi_hotel/okupansi_hotel_page.dart
+A	lib/features/okupansi_hotel/okupansi_hotel_style.dart
+A	lib/features/okupansi_hotel/services/okupansi_hotel_service.dart
+A	lib/features/okupansi_hotel/widgets/okupansi_filter_sheet.dart
+A	lib/features/okupansi_hotel/widgets/okupansi_hotel_card.dart
+A	lib/features/okupansi_hotel/widgets/okupansi_ranking_card.dart
+A	lib/features/okupansi_hotel/widgets/okupansi_summary_card.dart
+A	lib/features/okupansi_hotel/widgets/okupansi_trend_chart.dart
+
+COMMIT,1470c939038d8314135a98ab5f73085a19d6bfd1,2026-10-27,halaman data hotel
+M	lib/core/api/api_endpoints.dart
+A	lib/features/data_hotel/data_hotel_page.dart
+A	lib/features/data_hotel/models/hotel_filter.dart
+A	lib/features/data_hotel/models/hotel_item.dart
+A	lib/features/data_hotel/models/hotel_page_result.dart
+A	lib/features/data_hotel/pages/hotel_form_pages.dart
+A	lib/features/data_hotel/services/data_hotel_service.dart
+A	lib/features/data_hotel/widgets/hotel_card.dart
+A	lib/features/data_hotel/widgets/hotel_detail_sheet.dart
+A	lib/features/data_hotel/widgets/hotel_filter_sheet.dart
+A	lib/features/data_hotel/widgets/hotel_provinsi_chart.dart
+M	lib/features/home/home_page.dart
+M	lib/features/keamanan/services/biometric_service.dart
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+M	pubspec.lock
+M	pubspec.yaml
+M	windows/flutter/generated_plugin_registrant.cc
+M	windows/flutter/generated_plugins.cmake
+
+COMMIT,8ee560647252a396e28b374afd5fcd4a6159c9d7,2026-10-26,face unlock, belum bisa dari login
+M	lib/features/authentication/login_page.dart
+M	lib/features/keamanan/keamanan_page.dart
+A	lib/features/keamanan/services/face_login_store.dart
+M	lib/features/settings/settings_page.dart
+
+COMMIT,b7b77d81a59f4f5683c4c397a3a4b03667b8dc81,2026-10-26,Merge branch 'main' of https://github.com/ekafise28/ipardasbor
+COMMIT,94d854d3e166227b2634b9ebf944a01d79a702c5,2026-10-26,memperbaiki searching ota
+M	lib/features/ota/baseline_ota_page.dart
+
+COMMIT,099aaf226bc982af0dc91cbf5fd58d47a055f3bd,2026-10-26,filter oss dan riwayat
+M	lib/features/oss/models/oss_proyek_filter.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/riwayat/models/riwayat_filter.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+
+COMMIT,81ebcb9bf5ea88947695b9fd248e409802aa1ee0,2026-10-26,4 Menu dimasukin Ke dashboard
+M	android/app/src/main/AndroidManifest.xml
+M	android/app/src/main/kotlin/com/example/ipardasbor/MainActivity.kt
+M	lib/app/app.dart
+A	lib/features/dashboard/dashboard_hub_page.dart
+M	lib/features/home/home_page.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+A	lib/features/keamanan/app_lock_gate.dart
+A	lib/features/keamanan/keamanan_page.dart
+A	lib/features/keamanan/services/biometric_service.dart
+M	lib/features/okupansi_akomodasi/okupansi_akomodasi_page.dart
+M	lib/features/profil_pasar_wisman/profil_pasar_wisman_page.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/settings/settings_page.dart
+M	lib/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart
+
+COMMIT,0c0082f235f00e1cc9458e1a067990c76dd29290,2026-10-26,rapihin hint dan penggunaan komponen
+M	lib/features/ipar_data/widgets/data_proyek_detail_sheet.dart
+M	lib/features/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/shared/widgets/page_states.dart
+
+COMMIT,4c010d735fe48de46930e86c0a50af2c5cb82bef,2026-10-26,update ui filter 1
+M	lib/features/ipar_data/services/proyek_data_service.dart
+M	lib/features/ipar_data/widgets/data_proyek_filter_sheet.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/ota/models/baseline_ota_filter.dart
+M	lib/features/ota/widgets/baseline_ota_filter_sheet.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/shared/widgets/list_filters.dart
+
+COMMIT,41c214c3ce9247c8dc770059e9c876120205a6af,2026-10-26,kelar
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/home/home_page.dart
+A	lib/features/okupansi_akomodasi/models/okupansi_dashboard_data.dart
+A	lib/features/okupansi_akomodasi/models/okupansi_filter.dart
+A	lib/features/okupansi_akomodasi/okupansi_akomodasi.dart
+A	lib/features/okupansi_akomodasi/okupansi_akomodasi_page.dart
+A	lib/features/okupansi_akomodasi/okupansi_endpoints.dart
+A	lib/features/okupansi_akomodasi/okupansi_format.dart
+A	lib/features/okupansi_akomodasi/services/okupansi_service.dart
+A	lib/features/okupansi_akomodasi/widgets/okupansi_charts.dart
+A	lib/features/okupansi_akomodasi/widgets/okupansi_filter_panel.dart
+A	lib/features/okupansi_akomodasi/widgets/okupansi_kpi_cards.dart
+A	lib/features/profil_pasar_wisman/models/rekap_dashboard_data.dart
+A	lib/features/profil_pasar_wisman/models/rekap_filter.dart
+A	lib/features/profil_pasar_wisman/profil_pasar_wisman_page.dart
+A	lib/features/profil_pasar_wisman/rekap_endpoints.dart
+A	lib/features/profil_pasar_wisman/services/rekap_service.dart
+A	lib/features/profil_pasar_wisman/widgets/rekap_charts.dart
+A	lib/features/profil_pasar_wisman/widgets/rekap_filter_panel.dart
+A	lib/features/profil_pasar_wisman/widgets/rekap_kpi_cards.dart
+M	lib/features/wisatawan_mancanegara/wisman_endpoints.dart
+
+COMMIT,ce4e71a79d92fe6206e7952480b230c9001b499e,2026-10-23,optimasi kode
+M	lib/app/app_theme.dart
+M	lib/features/ipar_data/data_proyek_page.dart
+M	lib/features/ipar_data/services/proyek_data_service.dart
+M	lib/features/ipar_data/widgets/data_proyek_card.dart
+M	lib/features/ipar_data/widgets/data_proyek_detail_sheet.dart
+M	lib/features/ipar_data/widgets/data_proyek_filter_sheet.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/oss/pages/oss_proyek_filter_sheet.dart
+M	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+M	lib/features/ota/widgets/baseline_ota_filter_sheet.dart
+M	lib/features/peta_industri/pages/peta_industri_detail_page.dart
+M	lib/features/peta_industri/pages/peta_industri_grafik_page.dart
+M	lib/features/peta_industri/pages/peta_industri_perusahaan_page.dart
+D	lib/features/peta_industri/widgets/risiko_warna.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/sinkronisasi/sync_page.dart
+A	lib/shared/region/region_cascade.dart
+M	lib/shared/utils/csv_export.dart
+M	lib/shared/widgets/list_filters.dart
+M	lib/shared/widgets/skeleton.dart
+
+COMMIT,d20e7dea3b9d2caccd0592994f124bad21dc9a4f,2026-10-22,menambah fitur cache pada halaman ipar data - memperbaiki dropdown jenis produk
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/api_cache.dart
+M	lib/core/cache/cache_preferences.dart
+A	lib/core/database/app_database.dart
+M	lib/features/authentication/services/auth_service.dart
+M	lib/features/home/home_page.dart
+M	lib/features/ipar_data/data_proyek_page.dart
+M	lib/features/ipar_data/models/proyek_data_filter.dart
+M	lib/features/ipar_data/models/proyek_data_page_result.dart
+D	lib/features/ipar_data/offline/proyek_offline_engine.dart
+D	lib/features/ipar_data/offline/proyek_offline_meta.dart
+D	lib/features/ipar_data/offline/proyek_offline_service.dart
+D	lib/features/ipar_data/offline/proyek_offline_store.dart
+M	lib/features/ipar_data/services/proyek_data_service.dart
+D	lib/features/ipar_data/widgets/data_proyek_offline_sheet.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+A	lib/features/non_oss/offline/non_oss_queue_store.dart
+D	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/sync_service.dart
+M	lib/features/non_oss/services/non_oss_service.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/notifications/services/notification_service.dart
+M	lib/features/notifications/services/notification_triggers.dart
+M	lib/features/oss/services/oss_service.dart
+M	lib/features/settings/pages/data_offline_page.dart
+M	lib/features/settings/settings_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/main.dart
+M	lib/shared/utils/formatters.dart
+
+COMMIT,a476b9374e3fa855e319c6c4b5addd1179806f26,2026-10-22,rename - indentasi
+M	lib/features/ipar_data/services/proyek_data_service.dart
+D	lib/features/sinkronisasi/services/sync_last_time.dart
+
+COMMIT,30b38cc8c52d0a8dd4cdb84033e3a1488944d1c6,2026-10-22,rename
+M	lib/features/home/home_page.dart
+R099	lib/features/data_proyek/data_proyek_page.dart	lib/features/ipar_data/data_proyek_page.dart
+R100	lib/features/data_proyek/models/proyek_data_filter.dart	lib/features/ipar_data/models/proyek_data_filter.dart
+R100	lib/features/data_proyek/models/proyek_data_item.dart	lib/features/ipar_data/models/proyek_data_item.dart
+R100	lib/features/data_proyek/models/proyek_data_option.dart	lib/features/ipar_data/models/proyek_data_option.dart
+R100	lib/features/data_proyek/models/proyek_data_page_result.dart	lib/features/ipar_data/models/proyek_data_page_result.dart
+R100	lib/features/data_proyek/models/proyek_data_parse.dart	lib/features/ipar_data/models/proyek_data_parse.dart
+R100	lib/features/data_proyek/offline/proyek_offline_engine.dart	lib/features/ipar_data/offline/proyek_offline_engine.dart
+R100	lib/features/data_proyek/offline/proyek_offline_meta.dart	lib/features/ipar_data/offline/proyek_offline_meta.dart
+R100	lib/features/data_proyek/offline/proyek_offline_service.dart	lib/features/ipar_data/offline/proyek_offline_service.dart
+R100	lib/features/data_proyek/offline/proyek_offline_store.dart	lib/features/ipar_data/offline/proyek_offline_store.dart
+R092	lib/features/data_proyek/services/proyek_data_service.dart	lib/features/ipar_data/services/proyek_data_service.dart
+R100	lib/features/data_proyek/widgets/data_proyek_card.dart	lib/features/ipar_data/widgets/data_proyek_card.dart
+R100	lib/features/data_proyek/widgets/data_proyek_detail_sheet.dart	lib/features/ipar_data/widgets/data_proyek_detail_sheet.dart
+R100	lib/features/data_proyek/widgets/data_proyek_filter_sheet.dart	lib/features/ipar_data/widgets/data_proyek_filter_sheet.dart
+R100	lib/features/data_proyek/widgets/data_proyek_offline_sheet.dart	lib/features/ipar_data/widgets/data_proyek_offline_sheet.dart
+R100	lib/features/data_proyek/widgets/data_proyek_option_picker.dart	lib/features/ipar_data/widgets/data_proyek_option_picker.dart
+R100	lib/features/data_proyek/widgets/data_proyek_unduh_sheet.dart	lib/features/ipar_data/widgets/data_proyek_unduh_sheet.dart
+M	lib/features/settings/pages/data_offline_page.dart
+
+COMMIT,3316a52b2dede066a6346e5e85d884db21a45107,2026-10-22,Update home_page.dart
+M	lib/features/home/home_page.dart
+
+COMMIT,a55feac297d3ae3d81c222a36175eef8f1c99b68,2026-10-22,offline cache data proyek ipar data
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/cache_preferences.dart
+M	lib/features/data_proyek/data_proyek_page.dart
+M	lib/features/data_proyek/models/proyek_data_filter.dart
+M	lib/features/data_proyek/models/proyek_data_page_result.dart
+A	lib/features/data_proyek/offline/proyek_offline_engine.dart
+A	lib/features/data_proyek/offline/proyek_offline_meta.dart
+A	lib/features/data_proyek/offline/proyek_offline_service.dart
+A	lib/features/data_proyek/offline/proyek_offline_store.dart
+M	lib/features/data_proyek/services/proyek_data_service.dart
+A	lib/features/data_proyek/widgets/data_proyek_offline_sheet.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/settings/pages/data_offline_page.dart
+
+COMMIT,90e2289a52cba2041dace0ee0b7693f2f583bec4,2026-10-22,Industri Pariwisata dan Wisman
+M	lib/features/home/home_page.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+A	lib/features/industri_pariwisata/widgets/industri_charts.dart
+A	lib/features/industri_pariwisata/widgets/industri_ranking_tables.dart
+A	lib/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart
+A	lib/features/wisatawan_mancanegara/models/wisman_filter.dart
+A	lib/features/wisatawan_mancanegara/services/wisman_service.dart
+A	lib/features/wisatawan_mancanegara/widgets/wisman_charts.dart
+A	lib/features/wisatawan_mancanegara/widgets/wisman_filter_panel.dart
+A	lib/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart
+A	lib/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart
+A	lib/features/wisatawan_mancanegara/wisman_endpoints.dart
+A	lib/features/wisatawan_mancanegara/wisman_format.dart
+
+COMMIT,5d2875ef6e7ffeb1779c25ab03d9e67a533c3b27,2026-10-22,ekspor csv perusahaan - share grafik - efek icon peta
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/api_cache.dart
+M	lib/features/peta_industri/models/peta_detail_model.dart
+M	lib/features/peta_industri/pages/peta_industri_detail_page.dart
+M	lib/features/peta_industri/pages/peta_industri_grafik_page.dart
+M	lib/features/peta_industri/pages/peta_industri_perusahaan_page.dart
+M	lib/features/peta_industri/peta_industri_page.dart
+M	lib/features/peta_industri/services/peta_industri_service.dart
+M	lib/shared/screenshot/screenshot_service.dart
+A	lib/shared/utils/csv_export.dart
+
+COMMIT,65ca90701e93b7eaaf95546b7df6708874521348,2026-10-22,memperbaiki bug build release pada ocr
+M	android/app/proguard-rules.pro
+M	android/build/reports/problems/problems-report.html
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,799417935287f712556e8026c64c05bf3e4188cc,2026-10-21,flutter analyze
+M	lib/features/data_proyek/models/proyek_data_item.dart
+M	lib/features/industri_pariwisata/models/industri_parse.dart
+M	lib/features/industri_pariwisata/services/industri_pariwisata_service.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+
+COMMIT,282e0433252527cf63e3b4b2a91ef308c0f6bede,2026-10-21,halaman ipar data
+M	lib/core/api/api_client.dart
+M	lib/core/api/api_endpoints.dart
+A	lib/features/data_proyek/data_proyek_page.dart
+A	lib/features/data_proyek/models/proyek_data_filter.dart
+A	lib/features/data_proyek/models/proyek_data_item.dart
+A	lib/features/data_proyek/models/proyek_data_option.dart
+A	lib/features/data_proyek/models/proyek_data_page_result.dart
+A	lib/features/data_proyek/models/proyek_data_parse.dart
+A	lib/features/data_proyek/services/proyek_data_service.dart
+A	lib/features/data_proyek/widgets/data_proyek_card.dart
+A	lib/features/data_proyek/widgets/data_proyek_detail_sheet.dart
+A	lib/features/data_proyek/widgets/data_proyek_filter_sheet.dart
+A	lib/features/data_proyek/widgets/data_proyek_option_picker.dart
+A	lib/features/data_proyek/widgets/data_proyek_unduh_sheet.dart
+M	lib/features/home/home_page.dart
+
+COMMIT,2be999a4a1bbf9c1cd33da71b5e1160eadd2eec6,2026-10-21,list pilih provinsi peta industri
+M	lib/features/peta_industri/peta_industri_page.dart
+
+COMMIT,b45f663fe71167cc4352ab4387f10f17563a3e73,2026-10-21,memperbaiki format ekspor csv
+M	lib/features/peta_industri/pages/peta_industri_detail_page.dart
+
+COMMIT,f9dfe1afbc40ece511853b9885147657df2d0780,2026-10-21,peta industri ekspor csv
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/api_cache.dart
+M	lib/features/peta_industri/models/peta_detail_model.dart
+M	lib/features/peta_industri/pages/peta_industri_detail_page.dart
+A	lib/features/peta_industri/pages/peta_industri_perusahaan_page.dart
+M	lib/features/peta_industri/services/peta_industri_service.dart
+
+COMMIT,96992e426f73ad0718be7ca3e95fb657120a2387,2026-10-21,skeleton laoding
+M	lib/features/home/home_page.dart
+M	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/shared/widgets/skeleton.dart
+M	pubspec.lock
+
+COMMIT,167d93b8f0e2ecaa6ee27bd2fefc63fa714d53fe,2026-10-21,peta industri
+M	lib/core/api/api_endpoints.dart
+M	lib/core/cache/api_cache.dart
+M	lib/features/home/home_page.dart
+A	lib/features/peta_industri/models/peta_detail_model.dart
+A	lib/features/peta_industri/models/peta_grafik_model.dart
+A	lib/features/peta_industri/models/peta_industri_model.dart
+A	lib/features/peta_industri/pages/peta_industri_detail_page.dart
+A	lib/features/peta_industri/pages/peta_industri_grafik_page.dart
+A	lib/features/peta_industri/peta_industri_page.dart
+A	lib/features/peta_industri/services/peta_industri_service.dart
+A	lib/features/peta_industri/widgets/risiko_warna.dart
+
+COMMIT,aa1f2383d88a1ba0b0b97090d2f9c669cd6788b2,2026-10-20,Update home_page.dart
+M	lib/features/home/home_page.dart
+
+COMMIT,f3ed2795afb46298478eb684d27ef866bebbcef4,2026-10-20,Industri Pariwisata - Grafik
+A	lib/features/industri_pariwisata/industri_endpoints.dart
+A	lib/features/industri_pariwisata/industri_format.dart
+A	lib/features/industri_pariwisata/industri_pariwisata_page.dart
+A	lib/features/industri_pariwisata/models/industri_dashboard_data.dart
+A	lib/features/industri_pariwisata/models/industri_filter.dart
+A	lib/features/industri_pariwisata/models/industri_option.dart
+A	lib/features/industri_pariwisata/models/industri_parse.dart
+A	lib/features/industri_pariwisata/models/industri_ranking.dart
+A	lib/features/industri_pariwisata/services/industri_pariwisata_service.dart
+A	lib/features/industri_pariwisata/widgets/industri_filter_panel.dart
+A	lib/features/industri_pariwisata/widgets/industri_kpi_cards.dart
+A	lib/features/industri_pariwisata/widgets/industri_multi_select_sheet.dart
+
+COMMIT,7d14737b84c0ced0b25d27c776bdffe11db8af8b,2026-10-20,desain paginasi
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/shared/pagination/pagination_bar.dart
+
+COMMIT,dae18c6b9817b197c48e22766872ebd514ce6070,2026-10-20,Update home_page.dart
+M	lib/features/home/home_page.dart
+
+COMMIT,17e5a40345e2f3eb4e089a087333b16e3e2c0fd3,2026-10-20,paginasi
+M	lib/features/oss/models/oss_proyek_filter.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/ota/models/baseline_ota_filter.dart
+M	lib/features/riwayat/riwayat_page.dart
+R098	lib/features/oss/pages/oss_pilih_bidang_page.dart	lib/shared/bidang_usaha/pilih_bidang_page.dart
+M	lib/shared/pagination/paginated_list_controller.dart
+A	lib/shared/pagination/pagination_bar.dart
+
+COMMIT,72d3dc6ad7481aff4b114404d8b16ba7bd0caab4,2026-10-20,tambah sub Menu Dashboard
+M	lib/features/home/home_page.dart
+
+COMMIT,3ed5a5ceb9f4cedfa3c3ba949de2d333c1faa0de,2026-10-20,update tampilan sinkronisasi
+M	lib/features/non_oss/offline/draft_completeness.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+A	lib/features/sinkronisasi/services/sync_last_time.dart
+M	lib/features/sinkronisasi/sync_page.dart
+A	lib/features/sinkronisasi/widgets/sync_bottom_bar.dart
+A	lib/features/sinkronisasi/widgets/sync_connection_banner.dart
+A	lib/features/sinkronisasi/widgets/sync_draft_card.dart
+A	lib/features/sinkronisasi/widgets/sync_formatters.dart
+A	lib/features/sinkronisasi/widgets/sync_ready_card.dart
+M	lib/features/sinkronisasi/widgets/sync_summary_card.dart
+M	lib/features/sinkronisasi/widgets/sync_table.dart
+M	lib/shared/widgets/detail_cards.dart
+
+COMMIT,cee4d2b46f7131768a18f7da46e45442b8106867,2026-10-20,Batas Hak Akses
+M	.gitignore
+M	analysis_options.yaml
+M	lib/features/profile/pages/kelola_akun_page.dart
+
+COMMIT,b85d640d2bdfae2a1cb1790232578d2784cb517b,2026-10-20,Merge branch 'main' of https://github.com/ekafise28/ipardasbor
+COMMIT,54e7e8368564e142275c61cb06f616706a5c1518,2026-10-20,Pembatasan Hak Akses
+M	lib/core/api/api_endpoints.dart
+A	lib/features/profile/models/kelola_akun.dart
+M	lib/features/profile/pages/kelola_akun_page.dart
+M	lib/features/profile/services/profile_service.dart
+
+COMMIT,559ae5296c3c1f1716476ebd14a53e7da7c8090e,2026-10-20,perubahan tampilan halaman detail
+M	lib/app/app_theme.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/shared/widgets/detail_cards.dart
+M	lib/shared/widgets/skeleton.dart
+
+COMMIT,45aba262d90f3656fdb981128456be8129e38885,2026-10-19,perbaiki dropdown label jenis produk di oss dan akomodasi manajemen hotel
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+A	lib/shared/widgets/form/jenis_produk_dropdown.dart
+
+COMMIT,a5d41296bc7bcf88582f3d5ddcc91588e60621cb,2026-10-19,perbaiki tampilan riwayat
+M	lib/features/oss/widgets/oss_proyek_card.dart
+M	lib/features/riwayat/models/riwayat_item.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+M	lib/shared/widgets/list_parts.dart
+
+COMMIT,706c82f598ad03bd220d172e0722f815f6f2f4e9,2026-10-19,perbaikan tampilan riwayat
+M	lib/app/app_theme.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+M	lib/features/oss/widgets/oss_proyek_card.dart
+M	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+M	lib/features/riwayat/models/riwayat_filter.dart
+M	lib/features/riwayat/models/riwayat_page_result.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+D	lib/features/sinkronisasi/widgets/submission_photos.dart
+M	lib/shared/utils/formatters.dart
+M	lib/shared/utils/ui_actions.dart
+M	lib/shared/widgets/detail_cards.dart
+R089	lib/features/oss/widgets/oss_status_ketidaksesuaian_selector.dart	lib/shared/widgets/form/status_ketidaksesuaian_selector.dart
+M	lib/shared/widgets/list_parts.dart
+
+COMMIT,bb98356ffd9a4d75063ef5b2fcad2370c37e2821,2026-10-19,Kelola Akun Statis
+M	lib/app/app_theme.dart
+M	lib/features/home/home_page.dart
+A	lib/features/profile/pages/kelola_akun_page.dart
+
+COMMIT,755c40fb1f8e44ae8f97ca281d8276dbd4d8da0b,2026-10-16,perbaiki tampilan ota selector dan penyatuan file
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/offline/draft_completeness.dart
+M	lib/features/oss/models/oss_akomodasi_item_data.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+D	lib/shared/utils/ota_url_rules.dart
+R079	lib/shared/utils/ota_fields.dart	lib/shared/utils/ota_utils.dart
+M	lib/shared/widgets/form/ota_platform_selector.dart
+
+COMMIT,ab173283b45e231c49bbf32eab657375669f66c4,2026-10-16,perbaikan file pemilihan url ota
+A	lib/core/constants/ota_platform_constants.dart
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/offline/draft_completeness.dart
+D	lib/features/non_oss/widgets/ota_selector.dart
+M	lib/features/oss/models/oss_akomodasi_item_data.dart
+M	lib/features/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+D	lib/features/oss/widgets/oss_ota_platform_selector.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/shared/utils/form_validators.dart
+A	lib/shared/utils/ota_fields.dart
+A	lib/shared/utils/ota_url_rules.dart
+A	lib/shared/widgets/form/ota_platform_selector.dart
+
+COMMIT,847e4c0d722155c982c2fb4ad20a8399ea92f748,2026-10-15,mmbuat guard untuk duplikasi data
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/sync_service.dart
+M	lib/main.dart
+
+COMMIT,90256bc36cb920a63e89b1718ff4ebb392154a79,2026-10-14,Update baseline_ota_card.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+
+COMMIT,d3a31ace7eab06eeec54e948cddc032faeca7709,2026-10-14,ocr live copy
+M	lib/shared/ocr/flows/ocr_scan_flow.dart
+M	lib/shared/ocr/ocr_debug_page.dart
+A	lib/shared/ocr/pages/ocr_live_copy_page.dart
+M	lib/shared/ocr/parsing/ocr_parser.dart
+M	lib/shared/ocr/services/ocr_service.dart
+
+COMMIT,8c55d840f13722996e3267ed1ade76ee4c8b7448,2026-10-14,Update dashboard_page.dart
+M	lib/features/dashboard/dashboard_page.dart
+
+COMMIT,8d36463ddf8ad8498c2f4e47d2caf01e00e414e7,2026-10-14,merapikan file 8
+M	lib/app/app_theme.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+
+COMMIT,6336616f4398f95e42ecac6f0dacaa9c77b0f31b,2026-10-14,merapikan file 7
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/models/dashboard_insight.dart
+M	lib/features/dashboard/widget/dashboard_data_table.dart
+M	lib/features/dashboard/widget/dashboard_ranked_bar_chart.dart
+M	lib/features/home/widgets/status_banner.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/sinkronisasi/widgets/submission_photos.dart
+M	lib/features/sinkronisasi/widgets/sync_table.dart
+D	lib/shared/utils/format_number.dart
+A	lib/shared/utils/formatters.dart
+A	lib/shared/utils/ui_actions.dart
+M	lib/shared/widgets/animation.dart
+R100	lib/app/app_banner.dart	lib/shared/widgets/app_banner.dart
+M	lib/shared/widgets/detail_cards.dart
+M	lib/shared/widgets/list_filters.dart
+M	lib/shared/widgets/list_parts.dart
+
+COMMIT,74484e5a73fd4105ee2608242c5a4233a815cc76,2026-10-14,merapikan file 6
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+D	lib/features/sinkronisasi/widget/widget_sync/submission_row.dart
+D	lib/features/sinkronisasi/widget/widget_sync/sync_table.dart
+R100	lib/features/sinkronisasi/widget/submission_photos.dart	lib/features/sinkronisasi/widgets/submission_photos.dart
+R099	lib/features/sinkronisasi/widget/widget_sync/sync_summary_card.dart	lib/features/sinkronisasi/widgets/sync_summary_card.dart
+A	lib/features/sinkronisasi/widgets/sync_table.dart
+
+COMMIT,aec9e34e9ab6d0a4e54dbaa43648495c71cbf383,2026-10-14,merapikan file 5
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+A	lib/features/sinkronisasi/widget/submission_photos.dart
+D	lib/features/sinkronisasi/widget/widget_submission/detail_field.dart
+D	lib/features/sinkronisasi/widget/widget_submission/detail_header_card.dart
+D	lib/features/sinkronisasi/widget/widget_submission/detail_ota_section.dart
+D	lib/features/sinkronisasi/widget/widget_submission/detail_photo_section.dart
+D	lib/features/sinkronisasi/widget/widget_submission/field_tile.dart
+D	lib/features/sinkronisasi/widget/widget_submission/meta_tile.dart
+D	lib/features/sinkronisasi/widget/widget_submission/ota_tile.dart
+D	lib/features/sinkronisasi/widget/widget_submission/photo_viewer.dart
+M	lib/shared/widgets/detail_cards.dart
+
+COMMIT,27b01d227a7ff83d0343c8d6bb3aaa413976ff88,2026-10-14,merapikan file 4
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+M	lib/features/oss/widgets/oss_proyek_filter_chips.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+R100	lib/shared/scroll/back_to_top_mixin.dart	lib/shared/pagination/back_to_top_mixin.dart
+D	lib/shared/utils/count_up_text.dart
+R100	lib/shared/validators/form_validators.dart	lib/shared/utils/form_validators.dart
+M	lib/shared/utils/format_number.dart
+D	lib/shared/widgets/active_filter_chips.dart
+R052	lib/shared/utils/staggered_entrance.dart	lib/shared/widgets/animation.dart
+D	lib/shared/widgets/app_bar_part.dart
+A	lib/shared/widgets/detail_cards.dart
+D	lib/shared/widgets/detail_section_card.dart
+D	lib/shared/widgets/detail_status_header.dart
+D	lib/shared/widgets/distance_badge.dart
+A	lib/shared/widgets/list_filters.dart
+R063	lib/shared/widgets/list_summary_line.dart	lib/shared/widgets/list_parts.dart
+D	lib/shared/widgets/list_search_field.dart
+R100	lib/shared/utils/skeleton.dart	lib/shared/widgets/skeleton.dart
+D	lib/shared/widgets/status_filter_bar.dart
+
+COMMIT,f90d9f3ff324a78ac504ca8067b329188754e295,2026-10-13,merapikan file 3
+M	lib/app/app_banner.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+D	lib/features/sinkronisasi/widget/widget_sync/empty_state.dart
+D	lib/features/sinkronisasi/widget/widget_sync/table_loading.dart
+D	lib/shared/widgets/connection_error_state.dart
+D	lib/shared/widgets/list_states.dart
+A	lib/shared/widgets/page_states.dart
+
+COMMIT,83832cc78e8833a18cf0842a572d4d21d609a48b,2026-10-13,merapikan file 2
+A	lib/app/app_banner.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/home/widgets/status_banner.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/ota/baseline_ota_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+D	lib/shared/widgets/offline_banner.dart
+D	lib/shared/widgets/offline_notice.dart
+
+COMMIT,743d9f537339d20558c7efb426c142b29f46f1c7,2026-10-13,merapikan struktur folder
+M	lib/app/app.dart
+M	lib/core/network/network_status.dart
+M	lib/features/authentication/services/auth_service.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/notifications/notification_page.dart
+R096	lib/features/notifications/notification_settings_page.dart	lib/features/notifications/pages/notification_settings_page.dart
+R098	lib/features/oss/models/akomodasi_item_data.dart	lib/features/oss/models/oss_akomodasi_item_data.dart
+R100	lib/features/oss/models/jenis_produk_akomodasi.dart	lib/features/oss/models/oss_jenis_produk_akomodasi.dart
+M	lib/features/oss/models/oss_proyek_page_result.dart
+M	lib/features/oss/oss_proyek_page.dart
+R095	lib/features/oss/pages/akomodasi_form_page.dart	lib/features/oss/pages/oss_akomodasi_form_page.dart
+R098	lib/features/oss/pages/akomodasi_review_page.dart	lib/features/oss/pages/oss_akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+R100	lib/features/oss/pages/pilih_bidang_page.dart	lib/features/oss/pages/oss_pilih_bidang_page.dart
+R098	lib/features/oss/oss_proyek_filter_sheet.dart	lib/features/oss/pages/oss_proyek_filter_sheet.dart
+R098	lib/features/oss/services/akomodasi_service.dart	lib/features/oss/services/oss_akomodasi_service.dart
+R097	lib/features/oss/widgets/akomodasi_item_card.dart	lib/features/oss/widgets/oss_akomodasi_item_card.dart
+R100	lib/features/oss/widgets/ota_platform_selector.dart	lib/features/oss/widgets/oss_ota_platform_selector.dart
+R100	lib/features/oss/widgets/status_ketidaksesuaian_selector.dart	lib/features/oss/widgets/oss_status_ketidaksesuaian_selector.dart
+R094	lib/features/ota/pages/baseline_ota_page.dart	lib/features/ota/baseline_ota_page.dart
+M	lib/features/ota/models/baseline_ota_page_result.dart
+M	lib/features/ota/widgets/baseline_ota_filter_sheet.dart
+M	lib/features/profile/pages/password_page.dart
+M	lib/features/profile/profile_page.dart
+R100	lib/features/profile/services/profile_services.dart	lib/features/profile/services/profile_service.dart
+M	lib/features/settings/settings_page.dart
+R099	lib/features/sinkronisasi/pages/submission_detail_page.dart	lib/features/sinkronisasi/pages/sync_submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/shared/gps/gps_capture_mixin.dart
+R100	lib/features/non_oss/models/location_fetch_status.dart	lib/shared/gps/location_fetch_status.dart
+R075	lib/features/non_oss/services/location_service.dart	lib/shared/gps/location_service.dart
+R100	lib/features/non_oss/offline/wilayah_local_database.dart	lib/shared/region/data/wilayah_local_database.dart
+R100	lib/features/non_oss/models/region_option.dart	lib/shared/region/models/region_option.dart
+R100	lib/features/non_oss/models/wilayah_akses.dart	lib/shared/region/models/wilayah_akses.dart
+R095	lib/features/non_oss/services/region_service.dart	lib/shared/region/services/region_service.dart
+R100	lib/features/non_oss/services/wilayah_akses_service.dart	lib/shared/region/services/wilayah_akses_service.dart
+R100	lib/features/non_oss/widgets/form_section.dart	lib/shared/widgets/form/form_section.dart
+R099	lib/features/non_oss/widgets/location_picker.dart	lib/shared/widgets/form/location_picker.dart
+R100	lib/features/non_oss/widgets/photo_picker.dart	lib/shared/widgets/form/photo_picker.dart
+
+COMMIT,8fe58bd2ab19c6a98435b0e1987e50bfcdcacab0,2026-10-13,optimalisasi kode halaman riwayat
+M	lib/features/riwayat/models/riwayat_filter.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+M	lib/shared/utils/skeleton.dart
+M	lib/shared/widgets/list_summary_line.dart
+
+COMMIT,6f5134b2c4b8c3fc56d910de2737339757d8b1aa,2026-10-13,merapikan kode oss dan ota
+M	lib/core/api/api_exception.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/widgets/oss_proyek_filter_chips.dart
+M	lib/features/ota/models/baseline_ota_page_result.dart
+A	lib/features/ota/models/baseline_ota_ringkasan.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/shared/pagination/paginated_list_controller.dart
+A	lib/shared/scroll/back_to_top_mixin.dart
+A	lib/shared/widgets/active_filter_chips.dart
+A	lib/shared/widgets/app_bar_part.dart
+A	lib/shared/widgets/list_search_field.dart
+A	lib/shared/widgets/list_summary_line.dart
+A	lib/shared/widgets/status_filter_bar.dart
+
+COMMIT,31a17fc0212470ee66fc720f32cdc376ae78ee0c,2026-10-13,Update settings_page.dart
+M	lib/features/settings/settings_page.dart
+
+COMMIT,f1d892355e0b9e1a5572b74a1b3da84ac5fc7378,2026-10-13,pesan kbli
+M	lib/shared/ocr/models/ocr_result.dart
+
+COMMIT,380704fae54c0744f2be66d221d688489c0df876,2026-10-13,memperbaiki ocr daftar kbli yang diizinkan
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/shared/ocr/flows/ocr_paste_flow.dart
+M	lib/shared/ocr/parsing/ocr_paste_cleaner.dart
+
+COMMIT,cef531268c8dc5c76c9b27a87788fd5e7c9f459d,2026-10-13,optimalisasi ocr
+M	android/app/build.gradle.kts
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/oss/widgets/akomodasi_item_card.dart
+R090	lib/shared/ocr/ocr_paste_flow.dart	lib/shared/ocr/flows/ocr_paste_flow.dart
+A	lib/shared/ocr/flows/ocr_scan_flow.dart
+R100	lib/shared/ocr/ocr_field_type.dart	lib/shared/ocr/models/ocr_field_type.dart
+A	lib/shared/ocr/models/ocr_recognition.dart
+R100	lib/shared/ocr/ocr_result.dart	lib/shared/ocr/models/ocr_result.dart
+A	lib/shared/ocr/ocr.dart
+M	lib/shared/ocr/ocr_debug_page.dart
+D	lib/shared/ocr/ocr_scan_flow.dart
+A	lib/shared/ocr/pages/ocr_image_picker_page.dart
+A	lib/shared/ocr/pages/ocr_live_camera_page.dart
+A	lib/shared/ocr/parsing/ocr_line_cleaner.dart
+R099	lib/shared/ocr/ocr_parser.dart	lib/shared/ocr/parsing/ocr_parser.dart
+R096	lib/shared/ocr/ocr_paste_cleaner.dart	lib/shared/ocr/parsing/ocr_paste_cleaner.dart
+A	lib/shared/ocr/parsing/ocr_stability_tracker.dart
+A	lib/shared/ocr/services/ocr_frame_converter.dart
+R061	lib/shared/ocr/ocr_service.dart	lib/shared/ocr/services/ocr_service.dart
+A	lib/shared/ocr/services/ocr_visual_rows.dart
+R100	lib/shared/widgets/ocr_field_actions.dart	lib/shared/ocr/widgets/ocr_field_actions.dart
+R079	lib/shared/ocr/ocr_result_sheet.dart	lib/shared/ocr/widgets/ocr_result_sheet.dart
+R100	lib/shared/widgets/ocr_scan_button.dart	lib/shared/ocr/widgets/ocr_scan_button.dart
+M	lib/shared/widgets/offline_banner.dart
+M	lib/shared/widgets/offline_notice.dart
+M	pubspec.lock
+M	pubspec.yaml
+M	test/shared/ocr/ocr_parser_test.dart
+M	test/shared/ocr/ocr_paste_cleaner_test.dart
+
+COMMIT,b58c9b9809407dbfe4a4865d03d41787e0a06747,2026-10-12,pola ocr baru
+M	lib/shared/ocr/ocr_field_type.dart
+M	lib/shared/ocr/ocr_parser.dart
+M	lib/shared/ocr/ocr_result_sheet.dart
+
+COMMIT,8719556507bb6e3ffafae4a9803b8bd2a1d814ad,2026-10-12,data cache offline
+M	lib/core/api/api_client.dart
+A	lib/core/cache/api_cache.dart
+A	lib/core/cache/cache_preferences.dart
+A	lib/core/cache/cache_status.dart
+A	lib/core/network/network_status.dart
+M	lib/core/storage/secure_storage.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/akomodasi_form_page.dart
+M	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/oss/widgets/akomodasi_item_card.dart
+M	lib/features/oss/widgets/oss_proyek_card.dart
+M	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+A	lib/features/settings/pages/data_offline_page.dart
+M	lib/features/settings/settings_page.dart
+M	lib/main.dart
+A	lib/shared/widgets/offline_banner.dart
+A	lib/shared/widgets/offline_notice.dart
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,e90ebf3bd269c9357592897718039e8251c38553,2026-10-12,memperbaiki filter provinsi dashboard
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/services/dashboard_service.dart
+
+COMMIT,d16b1b9dfeb84c1ef5dc8570a68b55be5c664b28,2026-10-12,paginasi berbagi
+M	lib/features/ota/pages/baseline_ota_page.dart
+A	lib/shared/pagination/paginated_list_controller.dart
+
+COMMIT,2c94daae5fb28435c0c323e19026058003d68958,2026-10-12,perbaiki icon copy petugas profile
+M	lib/features/profile/profile_page.dart
+
+COMMIT,255dfdbf6b35fb9759e985cb24f64bbdd084d375,2026-10-12,merapikan kode skeleton agar dipakai bersama
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/shared/utils/skeleton.dart
+A	lib/shared/widgets/list_states.dart
+
+COMMIT,5654846a409830851b02925fe8a0a0dc439c3f7b,2026-10-12,fix flutter analyze
+M	lib/app/app.dart
+M	lib/core/api/api_client.dart
+M	lib/features/dashboard/widget/dashboard_chart_table_card.dart
+M	lib/features/home/widgets/status_banner.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/non_oss/widgets/form_section.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+M	lib/features/notifications/models/notification_item.dart
+M	lib/features/notifications/notification_page.dart
+M	lib/features/oss/models/akomodasi_item_data.dart
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/oss_proyek_filter_sheet.dart
+M	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/oss/pages/pilih_bidang_page.dart
+M	lib/features/oss/services/akomodasi_service.dart
+D	lib/features/oss/widgets/oss_proyek_skeleton.dart
+M	lib/features/oss/widgets/ota_platform_selector.dart
+M	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+D	lib/features/ota/widgets/baseline_ota_skeleton.dart
+M	lib/features/profile/pages/password_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/services/riwayat_service.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/widget/widget_submission/detail_photo_section.dart
+M	lib/features/splash/splash_page.dart
+M	lib/shared/ocr/ocr_parser.dart
+D	lib/shared/ocr/ocr_scan_button.dart
+M	lib/shared/screenshot/screenshot_fab.dart
+M	lib/shared/widgets/detail_section_card.dart
+M	lib/shared/widgets/detail_status_header.dart
+M	lib/shared/widgets/ocr_scan_button.dart
+M	pubspec.yaml
+
+COMMIT,9eb566f4ee27fd507c7a487e3daaf03ff6861950,2026-10-09,memperbaiki ui oss proyek page
+M	lib/features/oss/models/oss_proyek_filter.dart
+M	lib/features/oss/models/oss_proyek_page_result.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/widgets/oss_proyek_card.dart
+A	lib/features/oss/widgets/oss_proyek_filter_chips.dart
+A	lib/features/oss/widgets/oss_proyek_skeleton.dart
+
+COMMIT,46d34da2dbf9813895723a010e10ff3a8a85309e,2026-10-08,update ui dashboard 2
+M	lib/app/app_theme.dart
+D	lib/features/dashboard/dashboard_colors.dart
+M	lib/features/dashboard/dashboard_page.dart
+A	lib/features/dashboard/models/dashboard_insight.dart
+M	lib/features/dashboard/models/dashboard_map_model.dart
+M	lib/features/dashboard/widget/dashboard_chart_table_card.dart
+M	lib/features/dashboard/widget/dashboard_data_table.dart
+A	lib/features/dashboard/widget/dashboard_ranked_bar_chart.dart
+M	lib/features/oss/pages/oss_form_page.dart
+A	lib/shared/utils/count_up_text.dart
+A	lib/shared/utils/format_number.dart
+A	lib/shared/utils/skeleton.dart
+A	lib/shared/utils/staggered_entrance.dart
+
+COMMIT,23f058e4539cce34ceda275acc667418867e74b5,2026-10-08,update ui dashboard 1
+A	lib/features/dashboard/dashboard_colors.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/models/dashboard_map_model.dart
+M	lib/features/dashboard/widget/dashboard_bar_chart.dart
+A	lib/features/dashboard/widget/dashboard_chart_table_card.dart
+M	lib/features/dashboard/widget/dashboard_data_table.dart
+M	lib/features/dashboard/widget/dashboard_filter_panel.dart
+
+COMMIT,dd1734a7801174b617feb961deefcf7b54c374d9,2026-10-08,mengubah tampilan ubah password
+M	lib/features/profile/pages/password_page.dart
+
+COMMIT,b03bb2372e784cd87524be8e91d0c52a38abdfca,2026-10-08,memperbaiki ui halaman profil
+M	lib/features/profile/profile_page.dart
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,680fa9644742e47c02e119b5ff533c913ba90e5b,2026-10-08,fallback jika tidak ada isian gps
+M	lib/features/ota/widgets/baseline_ota_card.dart
+
+COMMIT,741ab844a2ae120a93083933384fce85029a19b1,2026-10-08,menambah fitur dekat saya - baru di halaman ota
+M	lib/features/ota/models/baseline_ota_filter.dart
+M	lib/features/ota/models/baseline_ota_item.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+A	lib/shared/widgets/distance_badge.dart
+
+COMMIT,7112bbaf690e00451652bf72ac1c3338aa35fdb8,2026-10-08,perbaikan ui baseline ota 2
+A	lib/features/ota/pages/baseline_ota_detail_page.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+
+COMMIT,abf062e9230cd26f4bd8d3cdfbdc2ec8deb062e3,2026-10-08,perubahan ui baseline ota
+M	lib/features/ota/models/baseline_ota_item.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/ota/widgets/baseline_ota_card.dart
+M	lib/features/ota/widgets/baseline_ota_filter_sheet.dart
+A	lib/features/ota/widgets/baseline_ota_skeleton.dart
+
+COMMIT,e8153883483b172f1eb232d8aa2b26e86744b717,2026-10-08,perubahan halaman home v2
+M	lib/features/home/home_page.dart
+M	lib/features/home/widgets/menu_card.dart
+A	lib/features/home/widgets/menu_icon_box.dart
+M	lib/features/home/widgets/menu_list_tile.dart
+M	lib/features/home/widgets/welcome_card.dart
+
+COMMIT,6410715f219e23cad874285b07563f52aa7fedc9,2026-10-08,perubahan splash screen
+M	lib/features/splash/splash_page.dart
+
+COMMIT,7bfdcaf3732bb6a8a97c11d7bb4e1ed13acca5c8,2026-10-08,perubahan halaman home v1
+M	lib/features/home/home_page.dart
+A	lib/features/home/widgets/count_badge.dart
+M	lib/features/home/widgets/menu_card.dart
+M	lib/features/home/widgets/menu_list_tile.dart
+A	lib/features/home/widgets/status_banner.dart
+
+COMMIT,980297212d6f5daef0bf345627e9a7f585f37975,2026-10-08,merapikan kode 2
+M	lib/features/oss/pages/akomodasi_form_page.dart
+M	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/widgets/akomodasi_item_card.dart
+
+COMMIT,b43266c5ada9b934a909b190a51ac7b8841c7d50,2026-10-08,merapikan kode
+M	lib/features/dashboard/services/dashboard_service.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+A	lib/shared/validators/form_validators.dart
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+
+COMMIT,10c28ec5010fda39e92f75dbb718f06b9e949ce6,2026-10-08,overlay screenshot
+M	lib/app/app.dart
+M	lib/features/settings/settings_page.dart
+M	lib/main.dart
+A	lib/shared/screenshot/screenshot_button_controller.dart
+A	lib/shared/screenshot/screenshot_fab.dart
+A	lib/shared/screenshot/screenshot_service.dart
+M	pubspec.lock
+M	pubspec.yaml
+M	windows/flutter/generated_plugin_registrant.cc
+M	windows/flutter/generated_plugins.cmake
+
+COMMIT,8f224a8476a69505e741e1bec2b000dd03c4a3fb,2026-10-07,menambah tampilan status  pengawasan di halaman sinkronisasi
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+
+COMMIT,114d6e0beeaadddc8d70475350ce227b575f06ea,2026-10-07,menambahkan keterangan jenis produk
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/services/non_oss_service.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+
+COMMIT,88acc92fee3149232d7a0d959849cb36d60931c3,2026-10-07,memperbaiki daftar kbli di ocr
+M	lib/core/constants/kbli_constants.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/oss/pages/pilih_bidang_page.dart
+M	lib/shared/ocr/ocr_parser.dart
+M	lib/shared/ocr/ocr_result_sheet.dart
+M	lib/shared/ocr/ocr_scan_flow.dart
+M	lib/shared/ocr/ocr_service.dart
+
+COMMIT,25bdd10daa389b2e9d33f8f5569674e250b0639a,2026-10-05,memperbaiki flag validasi dan dropdown jenis produk
+M	lib/app/app_theme.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/pilih_bidang_page.dart
+M	lib/features/oss/services/oss_service.dart
+
+COMMIT,d9b6bdabaaf85a2850d0ba4e99936e0c7062cd03,2026-10-05,pemisahan usaha 13 bagian di dashboard dan riwayat 1
+A	lib/core/constants/bidang_usaha_constants.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/services/dashboard_service.dart
+M	lib/features/dashboard/widget/dashboard_filter_panel.dart
+M	lib/features/riwayat/models/riwayat_filter.dart
+M	lib/features/riwayat/models/riwayat_item.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+M	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+
+COMMIT,eaabee667def3bc5955cf74585f6494543f2b650,2026-10-05,percobaan pemisahan 13 bagian usaha 1
+M	lib/core/api/api_endpoints.dart
+M	lib/features/home/home_page.dart
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/models/oss_validasi_result.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+A	lib/features/oss/pages/pilih_bidang_page.dart
+M	lib/features/oss/services/akomodasi_service.dart
+M	lib/features/oss/services/oss_proyek_service.dart
+M	lib/features/oss/services/oss_service.dart
+
+COMMIT,75e71e9dc80b6a8646d92b5b6eebea2a4a853ad8,2026-09-29,percobaan ocr google 1
+M	android/app/build.gradle.kts
+A	android/app/proguard-rules.pro
+M	android/build/reports/problems/problems-report.html
+A	lib/core/constants/kbli_constants.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+A	lib/shared/ocr/ocr_debug_page.dart
+A	lib/shared/ocr/ocr_field_type.dart
+A	lib/shared/ocr/ocr_parser.dart
+A	lib/shared/ocr/ocr_paste_cleaner.dart
+A	lib/shared/ocr/ocr_paste_flow.dart
+A	lib/shared/ocr/ocr_result.dart
+A	lib/shared/ocr/ocr_result_sheet.dart
+A	lib/shared/ocr/ocr_scan_button.dart
+A	lib/shared/ocr/ocr_scan_flow.dart
+A	lib/shared/ocr/ocr_service.dart
+A	lib/shared/widgets/ocr_field_actions.dart
+A	lib/shared/widgets/ocr_scan_button.dart
+M	pubspec.lock
+M	pubspec.yaml
+A	test/shared/ocr/ocr_parser_test.dart
+A	test/shared/ocr/ocr_paste_cleaner_test.dart
+
+COMMIT,5f56ab9d6ed846f0792684e38537f0a4fb0a2196,2026-09-29,pindah folder
+M	lib/app/app.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/offline/sync_service.dart
+R100	lib/notifications/models/notification_item.dart	lib/features/notifications/models/notification_item.dart
+R099	lib/notifications/notification_page.dart	lib/features/notifications/notification_page.dart
+R098	lib/notifications/notification_settings_page.dart	lib/features/notifications/notification_settings_page.dart
+R100	lib/notifications/services/notification_category_preferences.dart	lib/features/notifications/services/notification_category_preferences.dart
+R100	lib/notifications/services/notification_local_service.dart	lib/features/notifications/services/notification_local_service.dart
+R100	lib/notifications/services/notification_retention_controller.dart	lib/features/notifications/services/notification_retention_controller.dart
+R094	lib/notifications/services/notification_service.dart	lib/features/notifications/services/notification_service.dart
+R100	lib/notifications/services/notification_statusbar_controller.dart	lib/features/notifications/services/notification_statusbar_controller.dart
+R094	lib/notifications/services/notification_triggers.dart	lib/features/notifications/services/notification_triggers.dart
+M	lib/features/settings/settings_page.dart
+M	lib/main.dart
+
+COMMIT,06f7877d4e57e315bef6a0058940b45d409e64e3,2026-09-29,percobaan notifikasi lokal 1
+M	android/app/build.gradle.kts
+M	android/app/src/main/AndroidManifest.xml
+M	lib/app/app.dart
+M	lib/features/authentication/services/auth_service.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/sync_service.dart
+M	lib/features/settings/settings_page.dart
+M	lib/main.dart
+A	lib/notifications/models/notification_item.dart
+A	lib/notifications/notification_page.dart
+A	lib/notifications/notification_settings_page.dart
+A	lib/notifications/services/notification_category_preferences.dart
+A	lib/notifications/services/notification_local_service.dart
+A	lib/notifications/services/notification_retention_controller.dart
+A	lib/notifications/services/notification_service.dart
+A	lib/notifications/services/notification_statusbar_controller.dart
+A	lib/notifications/services/notification_triggers.dart
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+M	pubspec.lock
+M	pubspec.yaml
+M	windows/flutter/generated_plugins.cmake
+
+COMMIT,4050402ff073cbfc628150029ad6dff1204898fc,2026-09-28,memperbaiki filter
+M	lib/features/oss/models/oss_proyek_filter.dart
+
+COMMIT,7c99583d0ddcf7308f916ec799398395320f49e7,2026-09-28,memperbaiki appbar agar konsisten
+M	lib/app/app_theme.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/akomodasi_form_page.dart
+M	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/ota/pages/baseline_ota_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+
+COMMIT,2e16099805a3b391d4fc93b29f9dca7c4213c268,2026-09-28,menambah filter di halaman validasi oss
+M	lib/features/oss/models/oss_proyek_filter.dart
+M	lib/features/oss/oss_proyek_filter_sheet.dart
+M	lib/features/oss/oss_proyek_page.dart
+
+COMMIT,e789c9fc4e9f877f6776f4ad36dcc63c4dbfe268,2026-09-28,baseline ota 1
+M	lib/core/api/api_endpoints.dart
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/offline/draft_completeness.dart
+M	lib/features/oss/models/akomodasi_item_data.dart
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/models/oss_validasi_result.dart
+M	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/oss/services/akomodasi_service.dart
+M	lib/features/oss/widgets/akomodasi_item_card.dart
+A	lib/features/ota/models/baseline_ota_filter.dart
+A	lib/features/ota/models/baseline_ota_item.dart
+A	lib/features/ota/models/baseline_ota_page_result.dart
+A	lib/features/ota/pages/baseline_ota_page.dart
+A	lib/features/ota/services/baseline_ota_service.dart
+A	lib/features/ota/widgets/baseline_ota_card.dart
+A	lib/features/ota/widgets/baseline_ota_filter_sheet.dart
+
+COMMIT,cfe48228a49c6d8727b2b0b473232c008536a722,2026-09-25,kasus kbli 55900 dan 55901 - 2
+M	lib/core/api/api_endpoints.dart
+A	lib/features/oss/models/akomodasi_item_data.dart
+A	lib/features/oss/models/jenis_produk_akomodasi.dart
+A	lib/features/oss/pages/akomodasi_form_page.dart
+A	lib/features/oss/pages/akomodasi_review_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/pages/oss_validasi_page.dart
+A	lib/features/oss/services/akomodasi_service.dart
+A	lib/features/oss/widgets/akomodasi_item_card.dart
+
+COMMIT,4ca2acb365299f3bafa58ec248d81a3cb69a30f5,2026-09-22,menyamakan status pengawasan mobile dengan web
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/status_ketidaksesuaian_selector.dart
+
+COMMIT,701b027dd918f05a8a7bd5e70fbc9f391b9d26d7,2026-09-22,mengunci wilayah akun
+M	lib/features/authentication/services/auth_service.dart
+M	lib/features/non_oss/services/wilayah_akses_service.dart
+
+COMMIT,0b3bbc0d8886532db2f2ab241fd69c11af4f1359,2026-09-22,mengubah status ketidaksesuaian non oss
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/oss/widgets/status_ketidaksesuaian_selector.dart
+
+COMMIT,61d8b144ff8db2674bbbff82e1a481564009a438,2026-09-22,menambah 55901
+M	lib/features/oss/pages/oss_validasi_page.dart
+
+COMMIT,883be53b7b62252d18776a21b2485156a731630f,2026-09-22,membuat penguncian wilayah akses
+M	lib/core/api/api_endpoints.dart
+M	lib/features/home/home_page.dart
+A	lib/features/non_oss/models/wilayah_akses.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/services/region_service.dart
+A	lib/features/non_oss/services/wilayah_akses_service.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/settings/settings_page.dart
+
+COMMIT,27f613461d0a10553c43074ab047bb44daf9a276,2026-09-21,perbaiki pop up keluar dari akun blank di build release
+M	lib/features/profile/profile_page.dart
+M	lib/features/settings/settings_page.dart
+
+COMMIT,5231b87e3d4bc30a98ba6e6a771039bf342c740c,2026-09-21,merapikan penggunaan gps 2
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/oss/pages/oss_form_page.dart
+M	lib/shared/gps/gps_capture_mixin.dart
+
+COMMIT,3ec7efa6b5e3769fb4a2ab70b7f99fd45a36b4fc,2026-09-21,merapikan penggunaan gps 1
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/oss/oss_proyek_page.dart
+R098	lib/features/oss/oss_form_page.dart	lib/features/oss/pages/oss_form_page.dart
+R099	lib/features/oss/oss_validasi_page.dart	lib/features/oss/pages/oss_validasi_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+A	lib/shared/gps/gps_capture_mixin.dart
+R100	lib/features/shared_widgets/connection_error_state.dart	lib/shared/widgets/connection_error_state.dart
+R100	lib/features/shared_widgets/detail_section_card.dart	lib/shared/widgets/detail_section_card.dart
+R100	lib/features/shared_widgets/detail_status_header.dart	lib/shared/widgets/detail_status_header.dart
+
+COMMIT,e8f99ba44bfb52df76928a11684a432d49d1dbf6,2026-09-21,menambah pengaman pesan eror
+M	lib/features/oss/oss_form_page.dart
+
+COMMIT,bfae1ad0ea53b36004bc21dc7f06575880429bfb,2026-09-21,menambah form oss bagian tabel
+M	lib/features/home/home_page.dart
+A	lib/features/oss/models/oss_proyek_filter.dart
+A	lib/features/oss/models/oss_proyek_item.dart
+A	lib/features/oss/models/oss_proyek_page_result.dart
+M	lib/features/oss/models/oss_validasi_result.dart
+M	lib/features/oss/oss_form_page.dart
+A	lib/features/oss/oss_proyek_filter_sheet.dart
+A	lib/features/oss/oss_proyek_page.dart
+M	lib/features/oss/oss_validasi_page.dart
+A	lib/features/oss/services/oss_proyek_service.dart
+M	lib/features/oss/services/oss_service.dart
+A	lib/features/oss/widgets/oss_proyek_card.dart
+M	lib/features/riwayat/models/riwayat_detail.dart
+M	lib/features/riwayat/models/riwayat_item.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/widgets/riwayat_card.dart
+
+COMMIT,bbdfbad2761ea34745f5d8b06d55310f67c2d587,2026-09-18,tambah validasi oss 1
+M	lib/core/api/api_endpoints.dart
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/oss_form_page.dart
+M	lib/features/oss/oss_validasi_page.dart
+A	lib/features/oss/services/oss_service.dart
+M	lib/features/settings/settings_page.dart
+
+COMMIT,a5bd1e54399a750cb39be4052077d863cc9efaaa,2026-09-16,menghapus sinkronisasi di dashboard
+M	lib/features/dashboard/dashboard_page.dart
+
+COMMIT,73b0a53852e78bc8a082ec37a9e6b08b43c767c0,2026-09-16,menambah ikon awan agar menghitung data offline
+M	lib/features/home/home_page.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/sinkronisasi/widget/widget_sync/sync_summary_card.dart
+
+COMMIT,852eb8c4721ef6a03099f13610be1221ed6fcd72,2026-09-16,checklist draft menambah keterangan data yang perlu dilengkapi
+A	lib/features/non_oss/offline/draft_completeness.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/widget/widget_sync/submission_row.dart
+
+COMMIT,3958004cfe48f7b5f5c60fb4c20e1fe9ea0874c5,2026-09-16,memperbaiki pengelompokkan ajuan draftting
+M	lib/features/non_oss/offline/sync_service.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+
+COMMIT,ec2a93e4854ce83e9efb2fa01fbd5498e14e0ac0,2026-09-16,perbaiki warna font
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+
+COMMIT,6122ba1595524f5d9324f074979280b9b9e283cc,2026-09-16,memperbaiki fitur gps
+M	lib/features/non_oss/models/location_fetch_status.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/services/location_service.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+
+COMMIT,f7d5fda313d9ff815c546245dcaf7d07fdcc5197,2026-09-16,perubahan tanda -
+M	lib/app/app.dart
+M	lib/core/api/api_client.dart
+M	lib/core/api/api_endpoints.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/non_oss/offline/auto_sync_controller.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/permanent_photo_storage.dart
+M	lib/features/oss/models/oss_form_data.dart
+M	lib/features/oss/oss_form_page.dart
+M	lib/features/oss/oss_validasi_page.dart
+M	lib/features/oss/widgets/ota_platform_selector.dart
+M	lib/features/oss/widgets/status_ketidaksesuaian_selector.dart
+M	lib/features/profile/pages/password_page.dart
+M	lib/features/riwayat/models/riwayat_detail.dart
+M	lib/features/riwayat/models/riwayat_filter.dart
+M	lib/features/riwayat/services/riwayat_service.dart
+M	lib/features/shared_widgets/connection_error_state.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/splash/splash_page.dart
+
+COMMIT,76d57c876710cc04ce22915176b594999625f73e,2026-09-16,memperbaiki gps
+M	lib/features/non_oss/models/location_fetch_status.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/services/location_service.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+M	lib/features/oss/oss_form_page.dart
+
+COMMIT,43726f42ecd0817cdbd7cf344dc33467ed137849,2026-09-16,untuk build release
+M	android/app/build.gradle.kts
+M	pubspec.yaml
+
+COMMIT,c53cc4f17be4a0e677f7004dc334547c393ca473,2026-09-16,memperbaiki pop up hapus draft/ajuan
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+
+COMMIT,b91b0934cb25980599f78e286e9eeebe1cf0db14,2026-09-10,benerin warna text
+M	lib/features/profile/profile_page.dart
+
+COMMIT,cb30e38b37bf3035406217ee3698b2288f83e836,2026-09-09,perbaikan penampilan tabel dan add url endpoint
+M	lib/core/api/api_endpoints.dart
+M	lib/features/dashboard/dashboard_page.dart
+
+COMMIT,4dd0c938bd6aba5fb4cd6ed35e4c41c1187e3447,2026-09-09,mengubah ikon
+M	android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+M	android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,f41256aa69068857f6025164105cea91a2161e4b,2026-09-09,mencegah lokal backup
+M	android/app/src/main/AndroidManifest.xml
+
+COMMIT,a5dae73d7dea24d560fae69520aa52ec663d0c20,2026-09-08,membuat halaman validasi oss
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+A	lib/features/oss/models/oss_form_data.dart
+A	lib/features/oss/models/oss_validasi_result.dart
+A	lib/features/oss/oss_form_page.dart
+A	lib/features/oss/oss_validasi_page.dart
+A	lib/features/oss/widgets/ota_platform_selector.dart
+A	lib/features/oss/widgets/status_ketidaksesuaian_selector.dart
+R095	lib/features/settings/pages/settings_page.dart	lib/features/settings/settings_page.dart
+
+COMMIT,f8d6c0937f94acddbceedff59f43be72937a13f9,2026-09-08,membuat halaman tidak tersambung dengan server konsisten
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/home/pages/feature_placeholder_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/riwayat/riwayat_page.dart
+A	lib/features/shared_widgets/connection_error_state.dart
+R100	lib/shared/widgets/detail_section_card.dart	lib/features/shared_widgets/detail_section_card.dart
+R100	lib/shared/widgets/detail_status_header.dart	lib/features/shared_widgets/detail_status_header.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+
+COMMIT,5faf85bf9ced45e2ebed62d8fa20bc932fbabd39,2026-09-04,membuat sistem draft saat pengajuan form
+M	android/app/src/main/AndroidManifest.xml
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/offline/non_oss_local_data.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/sync_status.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/features/sinkronisasi/widget/widget_sync/submission_row.dart
+
+COMMIT,ef8b08566634938c80b1da4022c2de805063c6ee,2026-09-03,memperbaiki warna button
+M	lib/features/non_oss/widgets/photo_picker.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/settings/pages/settings_page.dart
+
+COMMIT,3688633fbb5c0b38d461d5b3df6b7e03f87dc10f,2026-09-03,Memperbaiki visual riwayat detail dan sinkronisasi detail
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/widget/widget_submission/detail_photo_section.dart
+A	lib/shared/widgets/detail_section_card.dart
+A	lib/shared/widgets/detail_status_header.dart
+
+COMMIT,c502ac4a9b126e2c16af4bcf7b44c825938a425f,2026-09-03,membuat setting toggle auto-manual sinkronisasi data
+M	lib/app/app.dart
+M	lib/features/non_oss/models/non_oss_form_data.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+A	lib/features/non_oss/offline/auto_sync_controller.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/permanent_photo_storage.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+M	lib/features/settings/pages/settings_page.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+M	lib/main.dart
+
+COMMIT,85921520bb81c8d2b141540cbfd98b1dfd4fc3f6,2026-09-03,memperbaiki pengambilan lokasi secara offline
+A	lib/features/non_oss/models/location_fetch_status.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/services/location_service.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+
+COMMIT,c38c760272ee3af06c2c026037eb99c1f2a6d07d,2026-09-03,memperbaiki halaman riwayat detail
+M	android/app/src/main/AndroidManifest.xml
+M	lib/core/api/api_endpoints.dart
+M	lib/features/riwayat/models/riwayat_detail.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+
+COMMIT,9cfa83a2d2039d20b7b6756559fede4f40803969,2026-09-02,memisahkan kode sinkronisasi ke widget
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/home/home_page.dart
+M	lib/features/riwayat/pages/riwayat_detail_page.dart
+M	lib/features/sinkronisasi/pages/submission_detail_page.dart
+M	lib/features/sinkronisasi/sync_page.dart
+A	lib/features/sinkronisasi/widget/widget_submission/detail_field.dart
+A	lib/features/sinkronisasi/widget/widget_submission/detail_header_card.dart
+A	lib/features/sinkronisasi/widget/widget_submission/detail_ota_section.dart
+A	lib/features/sinkronisasi/widget/widget_submission/detail_photo_section.dart
+A	lib/features/sinkronisasi/widget/widget_submission/field_tile.dart
+A	lib/features/sinkronisasi/widget/widget_submission/meta_tile.dart
+A	lib/features/sinkronisasi/widget/widget_submission/ota_tile.dart
+A	lib/features/sinkronisasi/widget/widget_submission/photo_viewer.dart
+A	lib/features/sinkronisasi/widget/widget_sync/empty_state.dart
+A	lib/features/sinkronisasi/widget/widget_sync/submission_row.dart
+A	lib/features/sinkronisasi/widget/widget_sync/sync_summary_card.dart
+A	lib/features/sinkronisasi/widget/widget_sync/sync_table.dart
+A	lib/features/sinkronisasi/widget/widget_sync/table_loading.dart
+
+COMMIT,dd1477cb748920e08f1d146fb1743460d0172764,2026-09-02,membuat halaman riwayat 2
+M	lib/features/home/home_page.dart
+A	lib/features/riwayat/models/riwayat_detail.dart
+A	lib/features/riwayat/pages/riwayat_detail_page.dart
+R071	lib/features/riwayat/pages/riwayat_page.dart	lib/features/riwayat/riwayat_page.dart
+M	lib/features/riwayat/services/riwayat_service.dart
+
+COMMIT,276f91794e83a29a672847cbbcb5cfa4dc62cc8d,2026-09-02,membuat halaman riwayat 1
+M	README.md
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+A	lib/features/riwayat/models/riwayat_filter.dart
+A	lib/features/riwayat/models/riwayat_item.dart
+A	lib/features/riwayat/models/riwayat_page_result.dart
+A	lib/features/riwayat/pages/riwayat_page.dart
+A	lib/features/riwayat/services/riwayat_service.dart
+A	lib/features/riwayat/widgets/riwayat_card.dart
+A	lib/features/riwayat/widgets/riwayat_filter_sheet.dart
+
+COMMIT,37e817643733b59d8246e06ade4d1d90f481939d,2026-09-01,membuat halaman sinkronisasi
+M	lib/features/home/home_page.dart
+M	lib/features/non_oss/offline/offline_database.dart
+M	lib/features/non_oss/offline/offline_queue_service.dart
+M	lib/features/non_oss/offline/wilayah_local_database.dart
+A	lib/features/sinkronisasi/pages/submission_detail_page.dart
+A	lib/features/sinkronisasi/sync_page.dart
+M	linux/flutter/generated_plugin_registrant.cc
+M	linux/flutter/generated_plugins.cmake
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+M	pubspec.lock
+M	pubspec.yaml
+M	windows/flutter/generated_plugin_registrant.cc
+M	windows/flutter/generated_plugins.cmake
+
+COMMIT,0217eb7d634370ab4faaf858194912e461279013,2026-09-01,perbaiki offline mode 1
+M	lib/app/app.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+
+COMMIT,e3bf639bac489f902e6cd0f853da7a87ae8ca34b,2026-09-01,percobaan dark mode 2
+M	lib/app/app_theme.dart
+M	lib/features/dashboard/dashboard_page.dart
+M	lib/features/dashboard/models/dashboard_map_model.dart
+M	lib/features/dashboard/widget/dashboard_bar_chart.dart
+M	lib/features/dashboard/widget/dashboard_data_table.dart
+M	lib/features/dashboard/widget/dashboard_filter_panel.dart
+M	lib/features/dashboard/widget/dashboard_horizontal_bar_chart.dart
+M	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/home/home_page.dart
+M	lib/features/home/pages/feature_placeholder_page.dart
+M	lib/features/home/widgets/menu_card.dart
+M	lib/features/home/widgets/menu_list_tile.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/non_oss/widgets/form_section.dart
+M	lib/features/non_oss/widgets/location_picker.dart
+M	lib/features/non_oss/widgets/ota_selector.dart
+M	lib/features/non_oss/widgets/photo_picker.dart
+M	lib/features/profile/pages/password_page.dart
+M	lib/features/profile/profile_page.dart
+M	lib/features/settings/pages/settings_page.dart
+M	lib/features/splash/splash_page.dart
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+M	pubspec.lock
+M	pubspec.yaml
+M	windows/flutter/generated_plugin_registrant.cc
+M	windows/flutter/generated_plugins.cmake
+
+COMMIT,cfdd5ff6f3b9e7aff65322856b8fff9b5bf5dea2,2026-08-31,percobaan dark mode - 1
+M	lib/app/app.dart
+M	lib/app/app_theme.dart
+M	lib/features/settings/pages/settings_page.dart
+M	lib/main.dart
+M	macos/Flutter/GeneratedPluginRegistrant.swift
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,9550d4770efb66732dbc4d56286286e1ea44dbdc,2026-08-29,perbaikan dashboard
+M	lib/core/api/api_endpoints.dart
+M	lib/features/dashboard/dashboard_page.dart
+
+COMMIT,1adafad81c02eb5a8abf803c82c5379436b0b464,2026-08-29,perbaikan home-dashboard-setting-profil
+A	android/build/reports/problems/problems-report.html
+M	lib/app/app.dart
+M	lib/app/app_theme.dart
+M	lib/core/api/api_endpoints.dart
+M	lib/features/dashboard/dashboard_page.dart
+A	lib/features/dashboard/models/chart_series.dart
+M	lib/features/dashboard/models/dashboard_data.dart
+A	lib/features/dashboard/models/dashboard_map_model.dart
+A	lib/features/dashboard/widget/dashboard_bar_chart.dart
+A	lib/features/dashboard/widget/dashboard_data_table.dart
+A	lib/features/dashboard/widget/dashboard_filter_panel.dart
+A	lib/features/dashboard/widget/dashboard_horizontal_bar_chart.dart
+A	lib/features/dashboard/widget/dashboard_map_section.dart
+M	lib/features/home/home_page.dart
+M	lib/features/home/widgets/menu_card.dart
+A	lib/features/home/widgets/menu_list_tile.dart
+M	lib/features/home/widgets/welcome_card.dart
+M	lib/features/non_oss/non_oss_form_page.dart
+M	lib/features/non_oss/widgets/form_section.dart
+M	lib/features/non_oss/widgets/ota_selector.dart
+A	lib/features/profile/pages/password_page.dart
+A	lib/features/profile/profile_page.dart
+A	lib/features/profile/services/profile_services.dart
+A	lib/features/settings/pages/settings_page.dart
+A	lib/features/settings/widgets/profile_preview_card.dart
+M	lib/features/splash/splash_page.dart
+M	pubspec.lock
+M	pubspec.yaml
+
+COMMIT,42a7b4e18a871d527af957ae5d8ceec7a265f0d1,2026-08-11,Initial commit aplikasi IPAR Dashboard
+A	.gitignore
+A	.metadata
+A	README.md
+A	analysis_options.yaml
+A	android/.gitignore
+A	android/app/build.gradle.kts
+A	android/app/src/debug/AndroidManifest.xml
+A	android/app/src/main/AndroidManifest.xml
+A	android/app/src/main/kotlin/com/example/ipardasbor/MainActivity.kt
+A	android/app/src/main/res/drawable-v21/launch_background.xml
+A	android/app/src/main/res/drawable/launch_background.xml
+A	android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+A	android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+A	android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+A	android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+A	android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+A	android/app/src/main/res/values-night/styles.xml
+A	android/app/src/main/res/values/styles.xml
+A	android/app/src/profile/AndroidManifest.xml
+A	android/build.gradle.kts
+A	android/gradle.properties
+A	android/gradle/wrapper/gradle-wrapper.properties
+A	android/settings.gradle.kts
+A	assets/database/wilayah_indonesia.db
+A	assets/images/logo-kemenpar.png
+A	ios/.gitignore
+A	ios/Flutter/AppFrameworkInfo.plist
+A	ios/Flutter/Debug.xcconfig
+A	ios/Flutter/Release.xcconfig
+A	ios/Runner.xcodeproj/project.pbxproj
+A	ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+A	ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+A	ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+A	ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+A	ios/Runner.xcworkspace/contents.xcworkspacedata
+A	ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+A	ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+A	ios/Runner/AppDelegate.swift
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png
+A	ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png
+A	ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+A	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png
+A	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png
+A	ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png
+A	ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md
+A	ios/Runner/Base.lproj/LaunchScreen.storyboard
+A	ios/Runner/Base.lproj/Main.storyboard
+A	ios/Runner/Info.plist
+A	ios/Runner/Runner-Bridging-Header.h
+A	ios/Runner/SceneDelegate.swift
+A	ios/RunnerTests/RunnerTests.swift
+A	lib/app/app.dart
+A	lib/app/app_navigator.dart
+A	lib/app/app_theme.dart
+A	lib/core/api/api_client.dart
+A	lib/core/api/api_endpoints.dart
+A	lib/core/api/api_exception.dart
+A	lib/core/storage/secure_storage.dart
+A	lib/features/authentication/login_page.dart
+A	lib/features/authentication/models/auth_user.dart
+A	lib/features/authentication/services/auth_service.dart
+A	lib/features/dashboard/dashboard_page.dart
+A	lib/features/dashboard/models/dashboard_data.dart
+A	lib/features/dashboard/services/dashboard_service.dart
+A	lib/features/home/home_page.dart
+A	lib/features/home/models/menu_data.dart
+A	lib/features/home/pages/feature_placeholder_page.dart
+A	lib/features/home/widgets/menu_card.dart
+A	lib/features/home/widgets/welcome_card.dart
+A	lib/features/non_oss/models/non_oss_form_data.dart
+A	lib/features/non_oss/models/region_option.dart
+A	lib/features/non_oss/non_oss_form_page.dart
+A	lib/features/non_oss/offline/local_submission.dart
+A	lib/features/non_oss/offline/non_oss_local_data.dart
+A	lib/features/non_oss/offline/offline_database.dart
+A	lib/features/non_oss/offline/offline_queue_service.dart
+A	lib/features/non_oss/offline/permanent_photo_storage.dart
+A	lib/features/non_oss/offline/sync_service.dart
+A	lib/features/non_oss/offline/sync_status.dart
+A	lib/features/non_oss/offline/wilayah_local_database.dart
+A	lib/features/non_oss/services/location_service.dart
+A	lib/features/non_oss/services/non_oss_service.dart
+A	lib/features/non_oss/services/region_service.dart
+A	lib/features/non_oss/widgets/form_section.dart
+A	lib/features/non_oss/widgets/location_picker.dart
+A	lib/features/non_oss/widgets/ota_selector.dart
+A	lib/features/non_oss/widgets/photo_picker.dart
+A	lib/features/splash/splash_page.dart
+A	lib/main.dart
+A	linux/.gitignore
+A	linux/CMakeLists.txt
+A	linux/flutter/CMakeLists.txt
+A	linux/flutter/generated_plugin_registrant.cc
+A	linux/flutter/generated_plugin_registrant.h
+A	linux/flutter/generated_plugins.cmake
+A	linux/runner/CMakeLists.txt
+A	linux/runner/main.cc
+A	linux/runner/my_application.cc
+A	linux/runner/my_application.h
+A	macos/.gitignore
+A	macos/Flutter/Flutter-Debug.xcconfig
+A	macos/Flutter/Flutter-Release.xcconfig
+A	macos/Flutter/GeneratedPluginRegistrant.swift
+A	macos/Runner.xcodeproj/project.pbxproj
+A	macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+A	macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+A	macos/Runner.xcworkspace/contents.xcworkspacedata
+A	macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+A	macos/Runner/AppDelegate.swift
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png
+A	macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png
+A	macos/Runner/Base.lproj/MainMenu.xib
+A	macos/Runner/Configs/AppInfo.xcconfig
+A	macos/Runner/Configs/Debug.xcconfig
+A	macos/Runner/Configs/Release.xcconfig
+A	macos/Runner/Configs/Warnings.xcconfig
+A	macos/Runner/DebugProfile.entitlements
+A	macos/Runner/Info.plist
+A	macos/Runner/MainFlutterWindow.swift
+A	macos/Runner/Release.entitlements
+A	macos/RunnerTests/RunnerTests.swift
+A	pubspec.lock
+A	pubspec.yaml
+A	test/widget_test.dart
+A	web/favicon.png
+A	web/icons/Icon-192.png
+A	web/icons/Icon-512.png
+A	web/icons/Icon-maskable-192.png
+A	web/icons/Icon-maskable-512.png
+A	web/index.html
+A	web/manifest.json
+A	windows/.gitignore
+A	windows/CMakeLists.txt
+A	windows/flutter/CMakeLists.txt
+A	windows/flutter/generated_plugin_registrant.cc
+A	windows/flutter/generated_plugin_registrant.h
+A	windows/flutter/generated_plugins.cmake
+A	windows/runner/CMakeLists.txt
+A	windows/runner/Runner.rc
+A	windows/runner/flutter_window.cpp
+A	windows/runner/flutter_window.h
+A	windows/runner/main.cpp
+A	windows/runner/resource.h
+A	windows/runner/resources/app_icon.ico
+A	windows/runner/runner.exe.manifest
+A	windows/runner/utils.cpp
+A	windows/runner/utils.h
+A	windows/runner/win32_window.cpp
+A	windows/runner/win32_window.h

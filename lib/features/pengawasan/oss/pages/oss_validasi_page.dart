@@ -6,6 +6,7 @@ import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/constants/kbli_constants.dart';
 import 'package:ipardasbor/shared/ocr/ocr.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 import '../../../../core/api/api_client.dart';
@@ -324,7 +325,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           SizedBox(height: 4),
@@ -357,7 +358,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                       Text(
                         widget.namaUsaha!,
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppTheme.textColor(context),
                         ),
                       ),
@@ -466,7 +467,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                             const Text(
                               'Jasa Manajemen Hotel',
                               style: TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 13,
                               ),
                             ),
@@ -496,23 +497,15 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
-                  initialValue: _kbliDesc,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    hintText: 'Pilih jenis usaha penyediaan akomodasi lainnya',
-                    prefixIcon: Icon(Icons.apartment_outlined, size: 20),
-                  ),
-                  items: _daftarJenisUsaha55900
-                      .map(
-                        (e) => DropdownMenuItem(
-                          value: e,
-                          child: Text(e, overflow: TextOverflow.ellipsis),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (v) => setState(() => _kbliDesc = v),
-                  validator: (v) => v == null ? 'Wajib dipilih.' : null,
+                PickerFormField<String>(
+                  label: 'Jenis usaha akomodasi lainnya *',
+                  icon: Icons.apartment_outlined,
+                  value: _kbliDesc,
+                  options: <(String, String)>[
+                    for (final String e in _daftarJenisUsaha55900) (e, e),
+                  ],
+                  onChanged: (String? v) => setState(() => _kbliDesc = v),
+                  wajib: true,
                 ),
               ],
               if (_submitting)
@@ -541,7 +534,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                           Text(
                             '$_detik dtk',
                             style: TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: AppTheme.primaryColor,
                             ),
                           ),
@@ -598,7 +591,7 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
                                 ? 'Perlu koneksi internet'
                                 : 'Cek Validasi'),
                       style: const TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: Colors.white,
                       ),

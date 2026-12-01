@@ -89,7 +89,7 @@ class SyncDraftCard extends StatelessWidget {
                             style: TextStyle(
                               color: AppTheme.textColor(context),
                               fontSize: AppTheme.fontJudulKartu,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -197,7 +197,7 @@ class _DraftBody extends StatelessWidget {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: AppTheme.fontIsiKecil,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -248,7 +248,7 @@ class _DraftBody extends StatelessWidget {
             style: TextStyle(
               color: AppTheme.textSecondary(context),
               fontSize: AppTheme.fontKeterangan,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               letterSpacing: 0.3,
             ),
           ),
@@ -289,7 +289,7 @@ class _DraftBody extends StatelessWidget {
               icon: const Icon(Icons.edit_rounded, size: 18),
               label: const Text(
                 'Lanjutkan Isi Formulir',
-                style: TextStyle(fontWeight: FontWeight.w800),
+                style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -370,7 +370,7 @@ class _ModuleRow extends StatelessWidget {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: AppTheme.fontIsiKecil,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),

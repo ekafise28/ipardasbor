@@ -172,7 +172,7 @@ class _BarRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: aktif ? FontWeight.w800 : FontWeight.w600,
+                        fontWeight: aktif ? FontWeight.w700 : FontWeight.w600,
                         color: AppTheme.textColor(context),
                       ),
                     ),
@@ -182,7 +182,7 @@ class _BarRow extends StatelessWidget {
                     formatNumber(value),
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: aktif ? AppTheme.primaryColor : AppTheme.textColor(context),
                     ),
                   ),

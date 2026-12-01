@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/foto_auth.dart';
-
-const Color _tealAksi = Color(0xFF087F8C);
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 
 class PhotoPicker extends StatefulWidget {
   const PhotoPicker({
@@ -62,19 +61,16 @@ class _PhotoPickerState extends State<PhotoPicker> {
       url,
       headers: FotoAuth.header(url, _token),
       fit: BoxFit.cover,
-      errorBuilder: (BuildContext c, Object e, StackTrace? s) =>
-          const ColoredBox(
-            color: Color(0x11000000),
-            child: Icon(Icons.broken_image_outlined),
-          ),
+      errorBuilder: (BuildContext c, Object e, StackTrace? s) => ColoredBox(
+        color: AppTheme.surfaceMuted(context),
+        child: Icon(Icons.broken_image_outlined),
+      ),
     );
   }
 
   Future<void> _pick(ImageSource source) async {
     if (_total >= 5) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Maksimal 5 foto dokumentasi.')),
-      );
+      tampilkanPesan(context, 'Maksimal 5 foto dokumentasi.');
       return;
     }
 
@@ -100,7 +96,6 @@ class _PhotoPickerState extends State<PhotoPicker> {
               child: _PhotoButton(
                 icon: Icons.camera_alt_rounded,
                 label: 'Kamera',
-                textColor: Colors.white,
                 filled: true,
                 onPressed: () => _pick(ImageSource.camera),
               ),
@@ -160,14 +155,14 @@ class _PhotoPickerState extends State<PhotoPicker> {
                 fit: StackFit.expand,
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(13),
+                    borderRadius: BorderRadius.circular(12),
                     child: gambar,
                   ),
                   Positioned(
                     right: 5,
                     top: 5,
                     child: Material(
-                      color: const Color(0xCC172B3A),
+                      color: const Color(0xA6000000),
                       shape: const CircleBorder(),
                       child: InkWell(
                         customBorder: const CircleBorder(),
@@ -207,54 +202,29 @@ class _PhotoButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.filled = false,
-    this.textColor,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
   final bool filled;
-  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
-    final Color warnaEfektif = textColor ?? (filled ? Colors.white : _tealAksi);
-
-    final child = Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(icon, size: 20, color: warnaEfektif),
+    final Widget isi = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Icon(icon, size: 20),
         const SizedBox(width: 8),
-        Text(
-          label,
-          style: TextStyle(fontWeight: FontWeight.w700, color: warnaEfektif),
-        ),
+        Text(label),
       ],
     );
 
     return SizedBox(
       height: 48,
       child: filled
-          ? FilledButton(
-              onPressed: onPressed,
-              style: FilledButton.styleFrom(
-                backgroundColor: _tealAksi,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(13),
-                ),
-              ),
-              child: child,
-            )
-          : OutlinedButton(
-              onPressed: onPressed,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: _tealAksi,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(13),
-                ),
-              ),
-              child: child,
-            ),
+          ? FilledButton(onPressed: onPressed, child: isi)
+          : OutlinedButton(onPressed: onPressed, child: isi),
     );
   }
 }

@@ -5,100 +5,95 @@ import '../models/menu_data.dart';
 import 'count_badge.dart';
 import 'menu_icon_box.dart';
 
+/// Satu baris menu gaya iOS: ikon solid, judul, keterangan, lalu [trailing]
+/// (mis. Switch) atau tanda panah bila [onTap] diisi. Tidak punya kartu
+/// sendiri: letakkan di dalam `InsetGroup`.
 class MenuListTile extends StatelessWidget {
   const MenuListTile({
     super.key,
     required this.menu,
-    required this.onTap,
+    this.onTap,
     this.badgeCount = 0,
+    this.trailing,
+    this.maxBarisKeterangan = 2,
   });
 
   final MenuData menu;
-  final VoidCallback onTap;
+
+  /// Null = baris tidak bisa ditekan (mis. baris berisi Switch).
+  final VoidCallback? onTap;
 
   /// Jumlah yang ditampilkan di pojok ikon. 0 = tidak ada badge.
   final int badgeCount;
 
+  /// Pengganti tanda panah di ujung kanan (Switch, nilai terpilih, dsb).
+  final Widget? trailing;
+
+  final int maxBarisKeterangan;
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppTheme.surface(context),
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        splashColor: menu.color.withValues(alpha: 0.10),
-        highlightColor: menu.color.withValues(alpha: 0.05),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: AppTheme.surface(context),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.border(context)),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.textColor(context).withValues(alpha: 0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    MenuIconBox(menu: menu, size: 46),
-                    if (badgeCount > 0)
-                      Positioned(
-                        top: -5,
-                        right: -7,
-                        child: IgnorePointer(
-                          child: CountBadge(count: badgeCount),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(width: 13),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        menu.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.textColor(context),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.1,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        menu.description,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.textSecondary(context),
-                          fontSize: 12,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
+    final Widget? ujung =
+        trailing ??
+        (onTap == null
+            ? null
+            : const Icon(
+                Icons.chevron_right_rounded,
+                color: AppTheme.textMuted,
+                size: 22,
+              ));
+
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Row(
+          children: <Widget>[
+            Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                MenuIconBox(menu: menu, size: 30),
+                if (badgeCount > 0)
+                  Positioned(
+                    top: -5,
+                    right: -7,
+                    child: IgnorePointer(child: CountBadge(count: badgeCount)),
                   ),
-                ),
-                const SizedBox(width: 8),
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppTheme.textMuted,
-                  size: 22,
-                ),
               ],
             ),
-          ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    menu.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppTheme.textColor(context),
+                      fontSize: AppTheme.fontJudulKartu,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (menu.description.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 2),
+                    Text(
+                      menu.description,
+                      maxLines: maxBarisKeterangan,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textSecondary(context),
+                        fontSize: AppTheme.fontKeterangan,
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (ujung != null) ...<Widget>[const SizedBox(width: 8), ujung],
+          ],
         ),
       ),
     );

@@ -173,7 +173,7 @@ class _DashboardMapSectionState extends State<DashboardMapSection> {
                     style: TextStyle(
                       color: AppTheme.textColor(context),
                       fontSize: AppTheme.fontJudulKartu,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -274,7 +274,7 @@ class _ClusterBubble extends StatelessWidget {
         '$count',
         style: TextStyle(
           color: AppTheme.textColor(context),
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           fontSize: AppTheme.fontIsi,
         ),
       ),
@@ -391,7 +391,7 @@ List<Widget> _isiDetailTitik(BuildContext context, MapPoint point) {
             style: TextStyle(
               color: point.type.color,
               fontSize: AppTheme.fontKeterangan,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -402,7 +402,7 @@ List<Widget> _isiDetailTitik(BuildContext context, MapPoint point) {
       point.title.isEmpty ? '(Tanpa nama)' : point.title,
       style: TextStyle(
         fontSize: AppTheme.fontJudulHalaman,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: AppTheme.textColor(context),
       ),
     ),

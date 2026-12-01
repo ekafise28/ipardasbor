@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/features/home/widgets/count_badge.dart';
 
 import '../../../core/storage/secure_storage.dart';
 import '../../../app/app_theme.dart';
@@ -11,8 +12,9 @@ import '../../../app/app_theme.dart';
 /// synced) - enum ini soal bisa/tidaknya SERVER dijangkau sekarang,
 /// dicek lewat ping (NonOssService.isServerAvailable), bukan cuma status
 /// jaringan device.
-/// 
+///
 enum ServerConnectionStatus { checking, online, offline }
+
 const Color _kuningLembut = Color(0xFFFFD166);
 
 class WelcomeCard extends StatefulWidget {
@@ -22,7 +24,6 @@ class WelcomeCard extends StatefulWidget {
     this.offlineCount = 0,
     this.onTapSyncStatus,
   });
-  
 
   final ServerConnectionStatus serverStatus;
   final int offlineCount;
@@ -40,7 +41,6 @@ class _WelcomeCardState extends State<WelcomeCard>
     with SingleTickerProviderStateMixin {
   String _userName = 'Petugas Pengawasan';
   String _userRole = '';
-  
 
   // Denyut tunggal untuk ring radar di latar + animasi ikon status.
   late final AnimationController _pulse;
@@ -134,7 +134,7 @@ class _WelcomeCardState extends State<WelcomeCard>
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
         // Biru brand -> teal, senada dengan splash.
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
@@ -146,13 +146,6 @@ class _WelcomeCardState extends State<WelcomeCard>
           ],
           stops: [0.0, 0.62, 1.0],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.primaryColor.withValues(alpha: 0.25),
-            blurRadius: 22,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
       child: Stack(
         children: [
@@ -242,7 +235,7 @@ class _WelcomeCardState extends State<WelcomeCard>
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,
                         ),
                       ),
@@ -418,30 +411,9 @@ class _SyncStatusChip extends StatelessWidget {
                 top: -5,
                 right: -5,
                 child: IgnorePointer(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 5,
-                      vertical: 2,
-                    ),
-                    constraints: const BoxConstraints(minWidth: 18),
-                    decoration: BoxDecoration(
-                      color: AppTheme.danger,
-                      borderRadius: BorderRadius.circular(9),
-                      border: Border.all(
-                        color: AppTheme.primaryColor,
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Text(
-                      offlineCount > 99 ? '99+' : '$offlineCount',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                        height: 1.2,
-                      ),
-                    ),
+                  child: CountBadge(
+                    count: offlineCount,
+                    borderColor: AppTheme.primaryColor,
                   ),
                 ),
               ),

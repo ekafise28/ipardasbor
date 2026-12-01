@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/features/pengawasan/oss/oss_proyek_page.dart';
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
@@ -124,7 +125,7 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   @override
@@ -245,17 +246,13 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
 
   Future<void> _setelahTersimpan(BaselineOtaItem item) async {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            _filter.status == 'BELUM'
-                ? 'Verifikasi tersimpan. Listing ini pindah ke daftar "Terverifikasi".'
-                : 'Verifikasi tersimpan.',
-          ),
-        ),
-      );
+    tampilkanPesan(
+      context,
+      _filter.status == 'BELUM'
+          ? 'Verifikasi tersimpan. Listing ini pindah ke daftar "Terverifikasi".'
+          : 'Verifikasi tersimpan.',
+      sukses: true,
+    );
     await _ctrl.refreshItem(item);
   }
 
@@ -406,10 +403,6 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
             _ctrl.items.isNotEmpty,
       ),
       appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        titleSpacing: 4,
         title: const TwoLineTitle(
           title: 'Pengawasan OTA',
           subtitle: 'Verifikasi hasil scraping baseline OTA',
@@ -504,7 +497,7 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
                 ? const SizedBox(
                     width: 14,
                     height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                   )
                 : const Icon(Icons.near_me_rounded, size: 16),
             label: const Text('Dekat saya', style: TextStyle(fontSize: 12.5)),
@@ -527,7 +520,7 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
 
     // Error dan kosong dibungkus scrollable supaya layar tetap bisa ditarik.
     if (_ctrl.error != null) {
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: segarkan,
         child: ScrollableFill(
           child: ConnectionErrorState(
@@ -543,7 +536,7 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
 
     if (items.isEmpty) {
       final bool adaFilter = _filter.isActive || _filter.urutJarak;
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: segarkan,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -568,12 +561,12 @@ class _BaselineOtaPageState extends State<BaselineOtaPage>
       );
     }
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: segarkan,
       child: ListView.builder(
         controller: scroll,
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: const EdgeInsets.only(top: 4, bottom: 24),
         itemCount: items.length,
         itemBuilder: (context, index) {
           final BaselineOtaItem item = items[index];

@@ -86,14 +86,15 @@ class _OtaPlatformSelectorState extends State<OtaPlatformSelector> {
           key: ValueKey<String>(entry.key),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CheckboxListTile(
+            CheckboxListTile.adaptive(
+              activeColor: AppTheme.primaryColor,
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(
                 entry.value,
                 style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
+                  fontSize: AppTheme.fontIsi,
+                  fontWeight: FontWeight.w600,
                   color: AppTheme.textColor(context),
                 ),
               ),

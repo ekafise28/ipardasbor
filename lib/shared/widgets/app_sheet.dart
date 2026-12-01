@@ -12,6 +12,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:flutter/cupertino.dart'
+    show
+        CupertinoActionSheet,
+        CupertinoActionSheetAction,
+        CupertinoAlertDialog,
+        CupertinoDialogAction,
+        showCupertinoDialog,
+        showCupertinoModalPopup;
 
 // ======================================================================
 // Dasar
@@ -36,15 +44,62 @@ Future<T?> showAppSheet<T>(
     showDragHandle: showDragHandle,
     isDismissible: dismissible,
     enableDrag: dismissible,
-    backgroundColor: transparan
-        ? Colors.transparent
-        : AppTheme.surface(context),
-    shape: transparan
-        ? null
-        : const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-          ),
+    backgroundColor: transparan ? Colors.transparent : null,
     builder: builder,
+  );
+}
+
+/// Satu tombol pada [showAppAlert].
+class AlertAksi<T> {
+  const AlertAksi({
+    required this.label,
+    this.value,
+    this.destruktif = false,
+    this.utama = false,
+  });
+
+  final String label;
+
+  /// Nilai yang dikembalikan saat tombol ditekan (null untuk "OK" biasa).
+  final T? value;
+
+  /// Teks merah (hapus, keluar, buang).
+  final bool destruktif;
+
+  /// Teks tebal: pilihan yang dianjurkan.
+  final bool utama;
+}
+
+/// Dialog peringatan gaya iOS. Dua tombol tampil berdampingan, tiga atau
+/// lebih bertumpuk. Mengembalikan [AlertAksi.value] tombol yang ditekan,
+/// atau null bila ditutup lewat latar ([dismissible] true).
+///
+/// Satu-satunya dialog alert di aplikasi. Jangan memakai showDialog +
+/// AlertDialog lagi.
+Future<T?> showAppAlert<T>(
+  BuildContext context, {
+  required String title,
+  required List<AlertAksi<T>> aksi,
+  String? message,
+  Widget? content,
+  bool dismissible = false,
+}) {
+  return showCupertinoDialog<T>(
+    context: context,
+    barrierDismissible: dismissible,
+    builder: (BuildContext dialog) => CupertinoAlertDialog(
+      title: Text(title),
+      content: content ?? (message == null ? null : Text(message)),
+      actions: <Widget>[
+        for (final AlertAksi<T> a in aksi)
+          CupertinoDialogAction(
+            isDefaultAction: a.utama,
+            isDestructiveAction: a.destruktif,
+            onPressed: () => Navigator.of(dialog).pop(a.value),
+            child: Text(a.label),
+          ),
+      ],
+    ),
   );
 }
 
@@ -109,153 +164,88 @@ class OpsiSheet<T> {
   final IconData? icon;
 }
 
-/// Sheet pilih-satu untuk 2-4 opsi (mis. sumber gambar). Ketuk baris
-/// langsung menutup sheet dengan nilainya; null bila ditutup tanpa memilih.
-/// Untuk daftar panjang pakai [showMultiSelectSheet] dengan single: true.
+/// Action sheet gaya iOS untuk 2-6 opsi (mis. sumber gambar, jumlah per
+/// halaman). Ketuk baris langsung menutup sheet dengan nilainya; null bila
+/// dibatalkan. Opsi [selected] ditebalkan. Untuk daftar panjang pakai
+/// [showMultiSelectSheet] dengan single: true.
 Future<T?> showOptionSheet<T>(
   BuildContext context, {
   required List<OpsiSheet<T>> opsi,
   String? title,
   T? selected,
 }) {
-  return showAppSheet<T>(
-    context,
-    showDragHandle: true,
-    builder: (BuildContext sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          if (title != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                title,
-                style: TextStyle(
-                  color: AppTheme.textColor(sheet),
-                  fontSize: AppTheme.fontJudulHalaman,
-                  fontWeight: FontWeight.w800,
+  return showCupertinoModalPopup<T>(
+    context: context,
+    builder: (BuildContext sheet) => CupertinoActionSheet(
+      title: title == null ? null : Text(title),
+      actions: <Widget>[
+        for (final OpsiSheet<T> o in opsi)
+          CupertinoActionSheetAction(
+            isDefaultAction: o.value == selected,
+            onPressed: () => Navigator.of(sheet).pop(o.value),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                if (o.icon != null) ...<Widget>[
+                  Icon(o.icon, size: 20),
+                  const SizedBox(width: 8),
+                ],
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(o.label),
+                      if (o.subtitle != null)
+                        Text(
+                          o.subtitle!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: AppTheme.fontKeterangan,
+                            color: AppTheme.textSecondary(sheet),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
-          for (final OpsiSheet<T> o in opsi)
-            ListTile(
-              leading: o.icon == null ? null : Icon(o.icon),
-              title: Text(o.label),
-              subtitle: o.subtitle == null ? null : Text(o.subtitle!),
-              trailing: o.value == selected
-                  ? const Icon(
-                      Icons.check_rounded,
-                      color: AppTheme.primaryColor,
-                    )
-                  : null,
-              onTap: () => Navigator.of(sheet).pop(o.value),
-            ),
-          const SizedBox(height: 8),
-        ],
+          ),
+      ],
+      cancelButton: CupertinoActionSheetAction(
+        onPressed: () => Navigator.of(sheet).pop(),
+        child: const Text('Batal'),
       ),
     ),
   );
 }
 
-/// Sheet konfirmasi ya/tidak. Mengembalikan true hanya bila [confirmLabel]
+/// Konfirmasi ya/tidak. Mengembalikan true hanya bila [confirmLabel]
 /// ditekan; ditutup tanpa memilih dihitung false. [message] boleh berisi
-/// bagian tebal lewat Text.rich; gayanya diwarisi (13, warna sekunder).
+/// bagian tebal lewat Text.rich. Tombol konfirmasi merah bila [destruktif].
 Future<bool> showConfirmSheet(
   BuildContext context, {
   required String title,
   required Widget message,
   String confirmLabel = 'Ya',
   String cancelLabel = 'Batal',
-  IconData icon = Icons.warning_amber_rounded,
-  Color color = AppTheme.errorStrong,
+  bool destruktif = true,
+  @Deprecated('Tidak dipakai lagi; hapus dari pemanggil.') IconData? icon,
+  @Deprecated('Gunakan destruktif; hapus dari pemanggil.') Color? color,
 }) async {
-  final bool? hasil = await showAppSheet<bool>(
+  final bool? hasil = await showAppAlert<bool>(
     context,
-    showDragHandle: true,
-    builder: (BuildContext sheet) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, color: color),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: AppTheme.fontJudulHalaman,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.textColor(sheet),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      DefaultTextStyle(
-                        style: TextStyle(
-                          fontSize: AppTheme.fontIsi,
-                          height: 1.4,
-                          color: AppTheme.textSecondary(sheet),
-                        ),
-                        child: message,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: AppTheme.surfaceMuted(sheet),
-                      foregroundColor: AppTheme.textColor(sheet),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () => Navigator.of(sheet).pop(false),
-                    child: Text(cancelLabel),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: color,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () => Navigator.of(sheet).pop(true),
-                    child: Text(confirmLabel),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+    title: title,
+    content: message,
+    dismissible: true,
+    aksi: <AlertAksi<bool>>[
+      AlertAksi<bool>(label: cancelLabel, value: false),
+      AlertAksi<bool>(
+        label: confirmLabel,
+        value: true,
+        destruktif: destruktif,
+        utama: !destruktif,
       ),
-    ),
+    ],
   );
   return hasil == true;
 }
@@ -268,25 +258,15 @@ Future<T?> showTitledSheet<T>(
   required WidgetBuilder builder,
 }) {
   return showAppSheet<T>(
+    showDragHandle: true,
     context,
     builder: (BuildContext sheet) => SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Center(
-              child: Container(
-                width: 48,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppTheme.border(sheet),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
             Row(
               children: <Widget>[
                 Expanded(
@@ -295,7 +275,7 @@ Future<T?> showTitledSheet<T>(
                     style: TextStyle(
                       color: AppTheme.textColor(sheet),
                       fontSize: AppTheme.fontJudulHalaman,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -533,7 +513,7 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
 
   Widget _isi(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(strokeWidth: 2));
+      return const Center(child: CircularProgressIndicator.adaptive());
     }
 
     if (_error != null) {
@@ -577,7 +557,10 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
           return ListTile(
             key: kunci,
             dense: true,
-            title: Text(o.label, style: const TextStyle(fontSize: AppTheme.fontIsi)),
+            title: Text(
+              o.label,
+              style: const TextStyle(fontSize: AppTheme.fontIsi),
+            ),
             trailing: aktif
                 ? const Icon(Icons.check_rounded, color: AppTheme.primaryColor)
                 : null,
@@ -585,13 +568,15 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
           );
         }
 
-        return CheckboxListTile(
+        return CheckboxListTile.adaptive(
           key: kunci,
           dense: true,
           controlAffinity: ListTileControlAffinity.leading,
-          activeColor: AppTheme.primaryColor,
           value: aktif,
-          title: Text(o.label, style: const TextStyle(fontSize: AppTheme.fontIsi)),
+          title: Text(
+            o.label,
+            style: const TextStyle(fontSize: AppTheme.fontIsi),
+          ),
           onChanged: (bool? c) => _toggle(o, c),
         );
       },
@@ -619,7 +604,7 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: AppTheme.fontJudulHalaman,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -638,9 +623,6 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                   hintText: widget.hintCari,
                   isDense: true,
                   prefixIcon: const Icon(Icons.search_rounded),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
               ),
             ),
@@ -792,7 +774,7 @@ class FilterLabel extends StatelessWidget {
               text.toUpperCase(),
               style: TextStyle(
                 fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 letterSpacing: 0.6,
                 color: AppTheme.textSecondary(context),
               ),
@@ -890,7 +872,7 @@ class FilterSheetFrame extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: AppTheme.surface(context),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: SafeArea(
             top: false,
@@ -962,7 +944,7 @@ class FilterSheetFrame extends StatelessWidget {
                       title,
                       style: TextStyle(
                         fontSize: AppTheme.fontJudulHalaman,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
                     ),
@@ -1055,6 +1037,149 @@ class FilterSheetFrame extends StatelessWidget {
   }
 }
 
+const int _batasActionSheet = 6;
+
+/// Kolom isian bergaya iOS yang membuka sheet pilihan (pengganti
+/// DropdownButtonFormField). [wajib] = validator "Wajib dipilih.".
+/// [decoration] mengganti dekorasi bawaan (mis. di atas latar gradien).
+class PickerFormField<T> extends StatelessWidget {
+  const PickerFormField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+    this.icon,
+    this.helper,
+    this.enabled = true,
+    this.loading = false,
+    this.wajib = false,
+    this.valueStyle,
+    this.decoration,
+  });
+
+  final String label;
+  final T? value;
+  final List<(T, String)> options;
+  final ValueChanged<T?> onChanged;
+  final IconData? icon;
+  final String? helper;
+  final bool enabled;
+  final bool loading;
+  final bool wajib;
+  final TextStyle? valueStyle;
+  final InputDecoration? decoration;
+
+  Future<void> _buka(
+    BuildContext context,
+    FormFieldState<T> state,
+    T? nilai,
+  ) async {
+    final String judul = label.replaceAll(' *', '');
+    final int terpilih = options.indexWhere(((T, String) o) => o.$1 == nilai);
+    int? idx; // null = dibatalkan, -1 = hapus pilihan
+
+    if (options.length <= _batasActionSheet) {
+      idx = await showOptionSheet<int>(
+        context,
+        title: judul,
+        selected: terpilih >= 0 ? terpilih : null,
+        opsi: <OpsiSheet<int>>[
+          for (int i = 0; i < options.length; i++)
+            OpsiSheet<int>(value: i, label: options[i].$2),
+        ],
+      );
+    } else {
+      final List<String>? r = await showMultiSelectSheet(
+        context,
+        title: judul,
+        single: true,
+        selected: <String>[if (terpilih >= 0) '$terpilih'],
+        opsi: <OpsiPilihan>[
+          for (int i = 0; i < options.length; i++)
+            OpsiPilihan('$i', options[i].$2),
+        ],
+      );
+      if (r != null) idx = r.isEmpty ? -1 : int.parse(r.first);
+    }
+
+    if (idx == null || !state.mounted) return;
+    final T? hasil = idx < 0 ? null : options[idx].$1;
+    state.didChange(hasil);
+    onChanged(hasil);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Nilai hanya dipakai kalau ada di daftar (daftar bisa belum dimuat).
+    final T? nilai = options.any(((T, String) o) => o.$1 == value)
+        ? value
+        : null;
+    final String? teks = nilai == null
+        ? null
+        : options.firstWhere(((T, String) o) => o.$1 == nilai).$2;
+
+    return FormField<T>(
+      // Key ikut berubah: initialValue hanya dibaca sekali.
+      key: ValueKey<String>('$label-$nilai-${options.length}-$enabled'),
+      initialValue: nilai,
+      validator: wajib ? (T? v) => v == null ? 'Wajib dipilih.' : null : null,
+      builder: (FormFieldState<T> state) {
+        final InputDecoration dasar =
+            decoration ??
+            InputDecoration(
+              labelText: label,
+              helperText: helper,
+              helperMaxLines: 2,
+              prefixIcon: icon == null ? null : Icon(icon, size: 20),
+            );
+
+        return InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: enabled && !loading
+              ? () => _buka(context, state, nilai)
+              : null,
+          child: InputDecorator(
+            isEmpty: teks == null,
+            decoration: dasar.copyWith(
+              errorText: state.errorText,
+              enabled: enabled,
+              suffixIcon:
+                  dasar.suffixIcon ??
+                  (loading
+                      ? const Padding(
+                          padding: EdgeInsets.all(14),
+                          child: SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      : Icon(
+                          Icons.unfold_more_rounded,
+                          size: 20,
+                          color: AppTheme.textSecondary(context),
+                        )),
+            ),
+            child: Text(
+              teks ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style:
+                  valueStyle ??
+                  Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: enabled
+                        ? AppTheme.textColor(context)
+                        : AppTheme.textMuted,
+                  ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// Dropdown filter berlabel. [options] berupa pasangan (nilai, label).
 /// [semuaLabel] diisi = ada pilihan "semua" bernilai null.
 class FilterDropdown<T> extends StatelessWidget {
@@ -1087,62 +1212,30 @@ class FilterDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Nilai hanya dipakai kalau ada di daftar (hindari assertion Flutter
-    // saat daftar belum selesai dimuat).
-    final T? nilai = options.any(((T, String) o) => o.$1 == value)
-        ? value
-        : null;
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           FilterLabel(label, hint: hint),
-          DropdownButtonFormField<T?>(
-            // Key ikut berubah: initialValue hanya dibaca sekali.
-            key: ValueKey<String>('$label-$nilai-${options.length}-$enabled'),
-            initialValue: nilai,
-            isExpanded: true,
+          PickerFormField<T?>(
+            label: label,
+            value: value,
+            options: <(T?, String)>[
+              if (semuaLabel != null) (null, semuaLabel!),
+              for (final (T, String) o in options) (o.$1, o.$2),
+            ],
+            onChanged: onChanged,
+            enabled: enabled,
+            loading: loading,
             decoration: InputDecoration(
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppTheme.border(context)),
-              ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 10,
-              ),
+              hintText: semuaLabel ?? 'Pilih',
+              helperText: helper,
+              helperMaxLines: 2,
               prefixIcon: icon == null
                   ? null
                   : Icon(icon, size: 19, color: AppTheme.primaryColor),
-              helperText: helper,
-              helperMaxLines: 2,
-              suffixIcon: loading
-                  ? const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    )
-                  : null,
             ),
-            hint: Text(semuaLabel ?? 'Pilih'),
-            items: <DropdownMenuItem<T?>>[
-              if (semuaLabel != null)
-                DropdownMenuItem<T?>(value: null, child: Text(semuaLabel!)),
-              for (final (T, String) o in options)
-                DropdownMenuItem<T?>(
-                  value: o.$1,
-                  child: Text(o.$2, overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: enabled ? onChanged : null,
           ),
         ],
       ),

@@ -37,7 +37,7 @@ class BaselineOtaDetailPage extends StatelessWidget {
         foregroundColor: Colors.white,
         title: const Text(
           'Detail Listing',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
       ),
       body: ListView(
@@ -53,7 +53,7 @@ class BaselineOtaDetailPage extends StatelessWidget {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: 19,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     height: 1.25,
                   ),
                 ),

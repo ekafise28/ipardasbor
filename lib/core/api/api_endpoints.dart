@@ -2,8 +2,8 @@ class ApiEndpoints {
   ApiEndpoints._();
 
   // Base URL utama API Laravel.
-  // static const String baseUrl = 'https://dasbor.kemenpar.online/api';
-  static const String baseUrl = 'https://dasbor.kemenpar.tech/api';
+  static const String baseUrl = 'https://dasbor.kemenpar.online/api';
+  // static const String baseUrl = 'https://dasbor.kemenpar.tech/api';
   // static const String baseUrl = 'http://localhost:3000';
   // static const String baseUrl = 'http://localhost:8000/api';
 

@@ -179,7 +179,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
               _isEditing
                   ? 'Edit Tahap 2 - Akomodasi'
                   : 'Tahap 2 - Akomodasi yang Dikelola',
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
             ),
             Text(
               _isEditing
@@ -243,7 +243,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
                 label: const Text(
                   'Review & Simpan',
                   style: TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
                 ),

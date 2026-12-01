@@ -5,6 +5,7 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
 import 'package:ipardasbor/shared/utils/form_validators.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
 
 import '../../../../shared/region/models/region_option.dart';
@@ -267,7 +268,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
                 '${widget.index + 1}',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -280,7 +281,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: AppTheme.textColor(context),
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 14,
                 ),
               ),
@@ -756,24 +757,16 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
     List<RegionOption> values,
     ValueChanged<int?> onChanged,
   ) {
-    final int? nilai = values.any((r) => r.id == value) ? value : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: DropdownButtonFormField<int>(
-        key: ValueKey<String>('$label-$nilai-${values.length}'),
-        initialValue: nilai,
-        isExpanded: true,
-        decoration: InputDecoration(labelText: '$label *'),
-        items: values
-            .map(
-              (r) => DropdownMenuItem(
-                value: r.id,
-                child: Text(r.name, overflow: TextOverflow.ellipsis),
-              ),
-            )
-            .toList(),
+      child: PickerFormField<int>(
+        label: '$label *',
+        value: value,
+        options: <(int, String)>[
+          for (final RegionOption r in values) (r.id, r.name),
+        ],
         onChanged: onChanged,
-        validator: (v) => v == null ? 'Wajib dipilih.' : null,
+        wajib: true,
       ),
     );
   }

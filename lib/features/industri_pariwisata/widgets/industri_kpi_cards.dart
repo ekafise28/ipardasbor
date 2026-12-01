@@ -142,7 +142,7 @@ class _KpiCard extends StatelessWidget {
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 28,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       height: 1.15,
                     ),
                   ),

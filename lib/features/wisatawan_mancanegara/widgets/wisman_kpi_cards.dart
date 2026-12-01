@@ -132,7 +132,7 @@ class _KpiCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
                     fontSize: 10.5,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -144,7 +144,7 @@ class _KpiCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: compactValue ? 16 : 24,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     height: 1.2,
                   ),
                 ),

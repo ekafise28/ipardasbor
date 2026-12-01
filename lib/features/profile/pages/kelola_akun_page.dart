@@ -442,7 +442,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         isEdit ? 'Edit Akun Pengguna' : 'Tambah Akun Baru',
                         style: TextStyle(
                           fontSize: AppTheme.fontJudulHalaman,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppTheme.textColor(modalCtx),
                         ),
                       ),
@@ -583,18 +583,16 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      DropdownButtonFormField<String>(
-                        initialValue: selectedRole,
-                        decoration: const InputDecoration(
-                          labelText: 'Role / Peran',
-                          border: OutlineInputBorder(),
-                        ),
-                        items: ['Admin', 'Operator', 'Dinas', 'Industri']
-                            .map(
-                              (r) => DropdownMenuItem(value: r, child: Text(r)),
-                            )
-                            .toList(),
-                        onChanged: (val) {
+                      PickerFormField<String>(
+                        label: 'Role / Peran',
+                        value: selectedRole,
+                        options: const <(String, String)>[
+                          ('Admin', 'Admin'),
+                          ('Operator', 'Operator'),
+                          ('Dinas', 'Dinas'),
+                          ('Industri', 'Industri'),
+                        ],
+                        onChanged: (String? val) {
                           if (val != null) {
                             setModalState(() => selectedRole = val);
                           }
@@ -732,7 +730,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                 ],
               ),
             )
-          : RefreshIndicator(
+          : RefreshIndicator.adaptive(
               onRefresh: _fetchUsers,
               child: Column(
                 children: [
@@ -910,7 +908,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
               '${_countFor(label)}',
               style: TextStyle(
                 fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: aktif ? Colors.white : AppTheme.textSecondary(context),
               ),
             ),
@@ -950,7 +948,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
               '${list.length}',
               style: TextStyle(
                 fontSize: AppTheme.fontJudulKartu,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppTheme.textColor(context),
               ),
             ),
@@ -1044,7 +1042,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                   p.nama.isNotEmpty ? p.nama[0].toUpperCase() : 'U',
                   style: const TextStyle(
                     color: AppTheme.primaryColor,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: AppTheme.fontJudulKartu,
                   ),
                 ),
@@ -1063,7 +1061,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: AppTheme.fontJudulKartu,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: AppTheme.textColor(context),
                             ),
                           ),
@@ -1082,7 +1080,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                             p.role.toUpperCase(),
                             style: TextStyle(
                               fontSize: AppTheme.fontKeterangan,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               color: roleFg,
                             ),
                           ),

@@ -49,7 +49,7 @@ class WismanChartSection extends StatelessWidget {
           style: TextStyle(
             color: AppTheme.textColor(context),
             fontSize: AppTheme.fontJudulHalaman,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 3),
@@ -312,7 +312,7 @@ class _ChartCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppTheme.primaryColor,
                         fontSize: AppTheme.fontSumbu,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -322,7 +322,7 @@ class _ChartCard extends StatelessWidget {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -370,7 +370,7 @@ class _ChartCard extends StatelessWidget {
                         style: TextStyle(
                           color: AppTheme.textColor(context),
                           fontSize: AppTheme.fontIsiKecil,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -620,7 +620,7 @@ class _RankView extends StatelessWidget {
                       style: const TextStyle(
                         color: AppTheme.chartBar,
                         fontSize: AppTheme.fontKeterangan,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -701,7 +701,7 @@ class _GridTable extends StatelessWidget {
     final TextStyle styleHeader = TextStyle(
       color: AppTheme.textSecondary(context),
       fontSize: AppTheme.fontMikro,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w700,
     );
     final TextStyle styleIsi = TextStyle(
       color: AppTheme.textColor(context),
@@ -844,7 +844,7 @@ class _CopyButtonState extends State<_CopyButton> {
               style: TextStyle(
                 color: warnaTeks,
                 fontSize: AppTheme.fontSumbu,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

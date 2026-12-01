@@ -63,7 +63,7 @@ class EmptyListState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),
@@ -110,7 +110,7 @@ class LoadMoreFooter extends StatelessWidget {
     if (!gagal) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 20),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
 
@@ -177,8 +177,8 @@ class ConnectionErrorState extends StatelessWidget {
             Container(
               width: 82,
               height: 82,
-              decoration: const BoxDecoration(
-                color: AppTheme.dangerBackground,
+              decoration: BoxDecoration(
+                color: AppTheme.danger.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: AppTheme.danger, size: 39),
@@ -190,7 +190,7 @@ class ConnectionErrorState extends StatelessWidget {
               style: TextStyle(
                 color: AppTheme.textColor(context),
                 fontSize: 19,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 8),
@@ -206,19 +206,6 @@ class ConnectionErrorState extends StatelessWidget {
             const SizedBox(height: 22),
             FilledButton.icon(
               onPressed: isRetrying ? null : onRetry,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
-                foregroundColor: Colors.white,
-                disabledBackgroundColor: AppTheme.surfaceMuted(context),
-                disabledForegroundColor: AppTheme.textMuted,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 13,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(13),
-                ),
-              ),
               icon: isRetrying
                   ? const SizedBox(
                       width: 18,
@@ -229,10 +216,7 @@ class ConnectionErrorState extends StatelessWidget {
                       ),
                     )
                   : const Icon(Icons.refresh_rounded),
-              label: Text(
-                isRetrying ? 'Memuat...' : 'Coba Lagi',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
+              label: Text(isRetrying ? 'Memuat...' : 'Coba Lagi'),
             ),
           ],
         ),

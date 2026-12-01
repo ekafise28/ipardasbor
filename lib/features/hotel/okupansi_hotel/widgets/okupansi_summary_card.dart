@@ -78,7 +78,7 @@ class _Kpi extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: kecil ? 13 : 19,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.primaryColor,
             ),
           ),

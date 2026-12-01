@@ -96,7 +96,7 @@ class PilihBidangPage extends StatelessWidget {
               tujuan == TujuanBidang.oss
                   ? 'Validasi OSS'
                   : 'Pengawasan Non-OSS',
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
             ),
             Text(
               tujuan == TujuanBidang.oss
@@ -145,7 +145,7 @@ class PilihBidangPage extends StatelessWidget {
                           Text(
                             b.nama,
                             style: TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               fontSize: 14,
                               color: AppTheme.textColor(context),
                             ),

@@ -29,19 +29,12 @@ class FormSection extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
-        color: hasError ? Colors.red.withValues(alpha:0.05) : surface,
-        borderRadius: BorderRadius.circular(16),
+        color: hasError ? AppTheme.danger.withValues(alpha: 0.06) : surface,
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
         border: Border.all(
-          color: hasError ? Colors.red : border,
-          width: hasError ? 1.5 : 1,
+          color: hasError ? AppTheme.danger : border,
+          width: hasError ? 1.5 : 0.5,
         ),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowForm,
-            blurRadius: 14,
-            offset: Offset(0, 5),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +45,7 @@ class FormSection extends StatelessWidget {
             decoration: BoxDecoration(
               color: headerBg,
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(15),
+                top: Radius.circular(AppTheme.radiusKartu),
               ),
             ),
             child: Row(
@@ -62,14 +55,14 @@ class FormSection extends StatelessWidget {
                   height: 32,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: hasError ? Colors.red : primary,
-                    borderRadius: BorderRadius.circular(9),
+                    color: hasError ? AppTheme.danger : primary,
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     '$number',
                     style: const TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -79,11 +72,11 @@ class FormSection extends StatelessWidget {
                   height: 32,
                   decoration: BoxDecoration(
                     color: surface,
-                    borderRadius: const BorderRadius.all(Radius.circular(9)),
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
                   ),
                   child: Icon(
                     icon,
-                    color: hasError ? Colors.red : primary,
+                    color: hasError ? AppTheme.danger : primary,
                     size: 19,
                   ),
                 ),
@@ -99,15 +92,15 @@ class FormSection extends StatelessWidget {
                               title,
                               style: TextStyle(
                                 color: AppTheme.textColor(context),
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w800,
+                                fontSize: AppTheme.fontJudulKartu,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),
                           if (hasError)
                             const Icon(
                               Icons.error_rounded,
-                              color: Colors.red,
+                              color: AppTheme.danger,
                               size: 17,
                             ),
                         ],
@@ -118,7 +111,7 @@ class FormSection extends StatelessWidget {
                           subtitle!,
                           style: TextStyle(
                             color: AppTheme.textSecondary(context),
-                            fontSize: 11.5,
+                            fontSize: AppTheme.fontKeterangan,
                             height: 1.3,
                           ),
                         ),

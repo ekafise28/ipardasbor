@@ -543,7 +543,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
       children: <Widget>[
         _barLompat(context, detail),
         Expanded(
-          child: RefreshIndicator(
+          child: RefreshIndicator.adaptive(
             onRefresh: () => _muat(senyap: true),
             child: isi,
           ),
@@ -684,7 +684,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
           'Bagikan ringkasan',
           style: TextStyle(
             fontSize: 17,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: AppTheme.textColor(sheet),
           ),
         ),
@@ -830,7 +830,7 @@ class _BannerTidakValid extends StatelessWidget {
                   'Data OSS tidak valid',
                   style: TextStyle(
                     fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppTheme.textColor(context),
                   ),
                 ),

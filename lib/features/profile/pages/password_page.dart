@@ -137,7 +137,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: AppTheme.fontJudulHalaman,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
           ),
@@ -409,7 +409,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           ),
           title: const Text(
             'Ubah Password',
-            style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w800),
+            style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w700),
           ),
         ),
         bottomNavigationBar: Container(
@@ -680,7 +680,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: AppTheme.fontIsi,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -696,7 +696,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   style: TextStyle(
                     color: AppTheme.textColor(context),
                     fontSize: AppTheme.fontIsi,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 if (widget.user.kodeUser != null &&

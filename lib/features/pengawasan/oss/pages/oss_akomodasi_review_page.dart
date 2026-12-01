@@ -266,7 +266,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
         foregroundColor: Colors.white,
         title: Text(
           _isEditing ? 'Review Perubahan' : 'Review Sebelum Simpan',
-          style: const TextStyle(fontWeight: FontWeight.w800),
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: _loadingWilayah
@@ -381,7 +381,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                                         ? 'Simpan Perubahan'
                                         : 'Simpan Manajemen Akomodasi')),
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 15,
                           color: Colors.white,
                         ),
@@ -612,7 +612,7 @@ class _ReviewSectionState extends State<_ReviewSection> {
                       style: TextStyle(
                         color: AppTheme.textColor(context),
                         fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),

@@ -1,27 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ipardasbor/shared/utils/pref_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppTheme {
   AppTheme._();
 
-  // ---- Warna dasar terang/gelap (dipakai helper dan ThemeData) ----
-  static const Color _scaffoldTerang = Color(0xFFF4F7FC);
-  static const Color _scaffoldGelap = Color(0xFF121212);
-  static const Color _teksTerang = Color(0xFF152238);
-  static const Color _surfaceGelap = Color(0xFF1E1E1E);
-  static const Color _borderTerang = Color(0xFFDCE4EF);
-  static const Color _borderGelap = Color(0xFF3A3F4B);
+  // Ganti ke 'Inter' setelah aset font didaftarkan di pubspec.yaml.
+  static const String _fontFamily = 'Roboto';
+
+  // ---- Warna dasar terang/gelap (token gaya iOS) ----
+  static const Color _scaffoldTerang = Color(0xFFF2F2F7);
+  static const Color _scaffoldGelap = Color(0xFF000000);
+  static const Color _surfaceGelap = Color(0xFF1C1C1E);
+  static const Color _teksTerang = Color(0xFF000000);
+  static const Color _teks2Terang = Color(0xFF6C6C70);
+  static const Color _teks2Gelap = Color(0xFF98989F);
+  static const Color _mutedTerang = Color(0xFFEFEFF4);
+  static const Color _mutedGelap = Color(0xFF2C2C2E);
+  static const Color _borderTerang = Color(0xFFD1D1D6);
+  static const Color _borderGelap = Color(0xFF38383A);
+  static const Color _switchOnIos = Color(0xFF34C759);
+
+  /// Radius standar kartu/grup (iOS memakai 10-12).
+  static const double radiusKartu = 12;
 
   // ---- Brand ----
   static const Color primaryColor = Color(0xFF1565C0);
   static const Color primaryDark = Color(0xFF0D47A1);
   static const Color primaryLight = Color(0xFF2384DA);
   static const Color secondaryColor = Color(0xFF00A6A6);
-  static Color scaffoldColorDynamic(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? _scaffoldGelap : _scaffoldTerang;
-  }
+
+  /// Satu-satunya cara memeriksa mode gelap. Jangan hitung ulang di halaman.
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+
+  static Color scaffoldColorDynamic(BuildContext context) =>
+      isDark(context) ? _scaffoldGelap : _scaffoldTerang;
 
   static const LinearGradient brandGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -30,17 +45,13 @@ class AppTheme {
   );
 
   // ---- Text ----
-  static Color textColor(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? Colors.white : _teksTerang;
-  } // heading
+  static Color textColor(BuildContext context) =>
+      isDark(context) ? Colors.white : _teksTerang; // heading
 
-  static Color textSecondary(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? const Color(0xFFB0B8C4) : const Color(0xFF748197);
-  } // body text, secondary icons
+  static Color textSecondary(BuildContext context) =>
+      isDark(context) ? _teks2Gelap : _teks2Terang; // body text, ikon sekunder
 
-  static const Color textMuted = Color(0xFFA1ACBC); // captions, muted icons
+  static const Color textMuted = Color(0xFF8E8E93); // caption, ikon redup
   static const Color textOnBrand = Colors.white;
   static const Color textOnBrandMuted = Color(
     0xFFDCEBFF,
@@ -59,20 +70,14 @@ class AppTheme {
   static const double fontMikro = 9; // header tabel/label rapat di grafik
 
   // ---- Surfaces ----
-  static Color surface(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? _surfaceGelap : Colors.white;
-  } // cards, dialogs, bottom sheets, etc.
+  static Color surface(BuildContext context) =>
+      isDark(context) ? _surfaceGelap : Colors.white; // kartu, dialog, sheet
 
-  static Color surfaceMuted(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF0F4F9);
-  } // icon-button backgrounds
+  static Color surfaceMuted(BuildContext context) =>
+      isDark(context) ? _mutedGelap : _mutedTerang;
 
-  static Color border(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? _borderTerang : _borderTerang;
-  }
+  static Color border(BuildContext context) =>
+      isDark(context) ? _borderGelap : _borderTerang;
 
   /// Latar kotak ikon berwarna: pastel [lightBackground] di mode terang,
   /// warna [color] transparan di mode gelap (supaya tidak ada kotak pastel
@@ -82,8 +87,17 @@ class AppTheme {
     Color color,
     Color lightBackground,
   ) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? color.withValues(alpha: 0.18) : lightBackground;
+    return isDark(context) ? color.withValues(alpha: 0.18) : lightBackground;
+  }
+
+  /// Warna teks di atas latar tint tipis dari [warna]: digelapkan (terang)
+  /// atau diterangkan (gelap) supaya kontrasnya terbaca.
+  static Color tintForeground(BuildContext context, Color warna) {
+    return Color.lerp(
+      warna,
+      isDark(context) ? Colors.white : Colors.black,
+      0.35,
+    )!;
   }
 
   // ---- Semantic ----
@@ -96,20 +110,14 @@ class AppTheme {
   static const Color dangerDark = Color(0xFF8E1B1B);
 
   // ---- Semantic (dynamic) ----
-  static Color warningSurface(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? const Color(0xFF3A2A17) : warningBackground;
-  }
+  static Color warningSurface(BuildContext context) =>
+      isDark(context) ? const Color(0xFF3A2A17) : warningBackground;
 
-  static Color warningTitle(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? const Color(0xFFFFCC80) : const Color(0xFF5D4037);
-  }
+  static Color warningTitle(BuildContext context) =>
+      isDark(context) ? const Color(0xFFFFCC80) : const Color(0xFF5D4037);
 
-  static Color warningBody(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return isDark ? const Color(0xFFD7B98E) : const Color(0xFF795548);
-  }
+  static Color warningBody(BuildContext context) =>
+      isDark(context) ? const Color(0xFFD7B98E) : const Color(0xFF795548);
 
   // ---- Setting ----
   static const Color menuTampilan = Color(0xFF5C6BC0);
@@ -329,118 +337,205 @@ class AppTheme {
   static const Color warningStrong = Color(0xFFC2410C);
   static const Color neutralGrey = Color(0xFF6B7280);
 
-  static ThemeData get lightTheme {
+  // ======================================================================
+  // ThemeData
+  // ======================================================================
+
+  static ThemeData get lightTheme => _build(Brightness.light);
+  static ThemeData get darkTheme => _build(Brightness.dark);
+
+  /// Satu pembangun untuk kedua mode. `platform: iOS` memberi transisi dan
+  /// swipe-back iOS, bounce scroll, handle teks iOS, dan varian `.adaptive`
+  /// gaya Cupertino, walau aplikasi berjalan di Android.
+  static ThemeData _build(Brightness brightness) {
+    final bool dark = brightness == Brightness.dark;
+
+    final Color scaffold = dark ? _scaffoldGelap : _scaffoldTerang;
+    final Color surface = dark ? _surfaceGelap : Colors.white;
+    final Color teks = dark ? Colors.white : _teksTerang;
+    final Color teks2 = dark ? _teks2Gelap : _teks2Terang;
+    final Color garis = dark ? _borderGelap : _borderTerang;
+    final Color aksen = dark ? primaryLight : primaryColor;
+
+    final ColorScheme scheme = ColorScheme.fromSeed(
+      seedColor: primaryColor,
+      brightness: brightness,
+      primary: aksen,
+      secondary: secondaryColor,
+      surface: surface,
+    );
+
+    final BorderRadius r10 = BorderRadius.circular(10);
+    final BorderRadius rKartu = BorderRadius.circular(radiusKartu);
+
+    OutlineInputBorder garisInput(Color warna, [double lebar = 0.8]) =>
+        OutlineInputBorder(
+          borderRadius: r10,
+          borderSide: BorderSide(color: warna, width: lebar),
+        );
+
     return ThemeData(
       useMaterial3: true,
-      scaffoldBackgroundColor: _scaffoldTerang,
-      fontFamily: 'Roboto',
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryColor,
-        primary: primaryColor,
-        secondary: secondaryColor,
+      brightness: brightness,
+      platform: TargetPlatform.iOS,
+      fontFamily: _fontFamily,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scaffold,
+      dividerColor: garis,
+      // Tanpa riak Material; umpan balik sentuh mengikuti highlight halus.
+      splashFactory: NoSplash.splashFactory,
+      splashColor: Colors.transparent,
+      highlightColor: teks.withValues(alpha: 0.06),
+      dividerTheme: DividerThemeData(color: garis, thickness: 0.5, space: 1),
+      appBarTheme: AppBarTheme(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: teks,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        titleTextStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          color: teks,
+        ),
+        shape: Border(bottom: BorderSide(color: garis, width: 0.5)),
+        systemOverlayStyle: dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        foregroundColor: _teksTerang,
+      cardTheme: CardThemeData(
+        elevation: 0,
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: rKartu,
+          side: BorderSide(color: garis, width: 0.5),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        titleTextStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          color: teks,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontSize: fontIsi,
+          color: teks2,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface,
+        modalBackgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        dragHandleColor: garis,
+        dragHandleSize: const Size(36, 5),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: dark ? _mutedGelap : const Color(0xFF1C1C1E),
+        contentTextStyle: const TextStyle(color: Colors.white, fontSize: 13.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         elevation: 0,
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 17,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: _borderTerang),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: _borderTerang),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: primaryColor, width: 1.5),
-        ),
-      ),
-    );
-  }
-
-  static ThemeData get darkTheme {
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      scaffoldBackgroundColor: _scaffoldGelap,
-      fontFamily: 'Roboto',
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryColor,
-        brightness: Brightness.dark,
-        primary: primaryLight,
-        secondary: secondaryColor,
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: _surfaceGelap,
-        surfaceTintColor: _surfaceGelap,
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primaryColor,
         foregroundColor: Colors.white,
-        elevation: 0,
+        elevation: 1,
+        highlightElevation: 2,
+        shape: CircleBorder(),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: _surfaceGelap,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 17,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: _borderGelap),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: _borderGelap),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: primaryLight, width: 1.5),
-        ),
-      ),
-    );
-  }
-
-  /// Tema untuk halaman form (OSS, Non-OSS, validasi): warna utama dan gaya
-  /// kolom isian tanpa latar terisi. Dipakai lewat
-  /// `Theme(data: AppTheme.formTheme(context), child: ...)`.
-  static ThemeData formTheme(BuildContext context) {
-    final ThemeData base = Theme.of(context);
-    final OutlineInputBorder garis = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(13),
-      borderSide: BorderSide(color: border(context)),
-    );
-
-    return base.copyWith(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryColor,
-        primary: primaryColor,
-        brightness: base.brightness,
-        surface: surface(context),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
+        fillColor: surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,
-          vertical: 16,
+          vertical: 15,
         ),
-        labelStyle: TextStyle(color: textSecondary(context)),
-        border: garis,
-        enabledBorder: garis,
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(13),
-          borderSide: const BorderSide(color: primaryColor, width: 1.5),
+        labelStyle: TextStyle(color: teks2),
+        hintStyle: const TextStyle(color: textMuted),
+        border: garisInput(garis),
+        enabledBorder: garisInput(garis),
+        disabledBorder: garisInput(garis),
+        focusedBorder: garisInput(aksen, 1.5),
+        errorBorder: garisInput(danger),
+        focusedErrorBorder: garisInput(danger, 1.5),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: surface,
+        side: BorderSide(color: garis, width: 0.8),
+        shape: const StadiumBorder(),
+        labelStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontSize: fontIsiKecil,
+          fontWeight: FontWeight.w600,
+          color: teks,
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: const WidgetStatePropertyAll<Color>(Colors.white),
+        trackColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> s) => s.contains(WidgetState.selected)
+              ? _switchOnIos
+              : (dark ? const Color(0xFF39393D) : const Color(0xFFE9E9EA)),
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll<Color>(
+          Colors.transparent,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+        side: BorderSide(color: teks2, width: 1.2),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: rKartu),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: aksen),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: rKartu),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: rKartu),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          side: BorderSide(color: garis),
+          shape: RoundedRectangleBorder(borderRadius: rKartu),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
     );
   }
+
+  /// Dipertahankan agar pemanggil lama (`Theme(data: AppTheme.formTheme(...))`)
+  /// tetap jalan. Tema utama sudah memuat gaya kolom isian, jadi ini cukup
+  /// mengembalikan tema aktif. Hapus bersama pemanggilnya di Batch 6b.
+  static ThemeData formTheme(BuildContext context) => Theme.of(context);
 }
 
 /// Mengelola status mode gelap aplikasi dan menyimpannya secara lokal

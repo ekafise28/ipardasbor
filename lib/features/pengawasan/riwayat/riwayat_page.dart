@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
@@ -118,7 +119,7 @@ class _RiwayatPageState extends State<RiwayatPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   /// Mengganti filter lalu memuat ulang dari halaman pertama.
@@ -305,8 +306,6 @@ class _RiwayatPageState extends State<RiwayatPage>
             _ctrl.items.isNotEmpty,
       ),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Riwayat',
           subtitle: 'Data Pengawasan yang Telah Dilakukan',
@@ -367,7 +366,7 @@ class _RiwayatPageState extends State<RiwayatPage>
 
     // Error dan kosong dibungkus scrollable supaya layar tetap bisa ditarik.
     if (_ctrl.error != null) {
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: segarkan,
         child: ScrollableFill(
           child: ConnectionErrorState(
@@ -385,7 +384,7 @@ class _RiwayatPageState extends State<RiwayatPage>
       final bool adaFilter = _filter.hasActiveFilter;
       final bool adaCari = _filter.search.trim().isNotEmpty;
 
-      return RefreshIndicator(
+      return RefreshIndicator.adaptive(
         onRefresh: segarkan,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -414,7 +413,7 @@ class _RiwayatPageState extends State<RiwayatPage>
       );
     }
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: segarkan,
       child: ListView.builder(
         controller: scroll,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
 /// "55105 - Hotel Bintang 1". Kode KBLI selalu 5 digit. Nilai lama berupa
 /// teks (mis. "Hotel") dan label API yang sudah berformat "kode - nama"
@@ -38,29 +39,16 @@ class JenisProdukDropdown extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: DropdownButtonFormField<String>(
-        // Key ikut jumlah opsi supaya dropdown dibangun ulang saat daftar
-        // dari API selesai dimuat (initialValue hanya dibaca sekali).
-        key: ValueKey<String>('jp-${opsi.length}'),
-        initialValue: value.isEmpty ? null : value,
-        isExpanded: true,
-        decoration: InputDecoration(
-  labelText: label,
-  prefixIcon: const Icon(Icons.category_outlined, size: 20),
-),
-        items: opsi
-            .map(
-              (e) => DropdownMenuItem<String>(
-                value: e.key,
-                child: Text(
-                  labelJenisProduk(e.key, e.value),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            )
-            .toList(),
-        onChanged: (v) => onChanged(v ?? ''),
-        validator: (v) => v == null ? 'Wajib dipilih.' : null,
+      child: PickerFormField<String>(
+        label: label,
+        icon: Icons.category_outlined,
+        value: value.isEmpty ? null : value,
+        options: <(String, String)>[
+          for (final MapEntry<String, String> e in opsi)
+            (e.key, labelJenisProduk(e.key, e.value)),
+        ],
+        onChanged: (String? v) => onChanged(v ?? ''),
+        wajib: true,
       ),
     );
   }

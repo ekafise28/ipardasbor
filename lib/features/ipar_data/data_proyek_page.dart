@@ -370,7 +370,7 @@ class _DataProyekPageState extends State<DataProyekPage>
 
     final List<ProyekDataItem> items = _ctrl.items;
 
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () => _ctrl.reload(showLoading: false),
       child: ListView.builder(
         controller: scroll,

@@ -42,7 +42,7 @@ class WismanBpsSummaryCard extends StatelessWidget {
             formatNumber(hasil.total),
             style: const TextStyle(
               fontSize: 26,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppTheme.primaryColor,
             ),
           ),
@@ -118,7 +118,7 @@ class _BarisPintu extends StatelessWidget {
                       formatNumber(item.total),
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
                     ),

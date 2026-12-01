@@ -88,7 +88,7 @@ class _PetaIndustriGrafikPageState extends State<PetaIndustriGrafikPage> {
           children: [
             const Text(
               'Grafik Risiko Proyek',
-              style: TextStyle(fontSize: AppTheme.fontJudulKartu, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: AppTheme.fontJudulKartu, fontWeight: FontWeight.w700),
             ),
             Text(
               widget.provinsi,
@@ -190,7 +190,7 @@ class _PetaIndustriGrafikPageState extends State<PetaIndustriGrafikPage> {
               style: const TextStyle(
                 color: AppTheme.primaryColor,
                 fontSize: AppTheme.fontJudulHalaman,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -254,7 +254,7 @@ class _KategoriHeader extends StatelessWidget {
                 style: TextStyle(
                   color: AppTheme.textColor(context),
                   fontSize: AppTheme.fontIsi,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -341,7 +341,7 @@ class _KbliCardState extends State<_KbliCard> {
                               style: const TextStyle(
                                 color: AppTheme.primaryColor,
                                 fontSize: AppTheme.fontSumbu,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -351,7 +351,7 @@ class _KbliCardState extends State<_KbliCard> {
                               style: TextStyle(
                                 color: AppTheme.textColor(context),
                                 fontSize: AppTheme.fontIsi,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
@@ -379,7 +379,7 @@ class _KbliCardState extends State<_KbliCard> {
                                   style: TextStyle(
                                     color: AppTheme.textColor(context),
                                     fontSize: AppTheme.fontIsi,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ],

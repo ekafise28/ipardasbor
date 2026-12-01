@@ -55,7 +55,7 @@ class SyncConnectionBanner extends StatelessWidget {
                             style: TextStyle(
                               color: AppTheme.textColor(context),
                               fontSize: 12.5,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -97,7 +97,7 @@ class SyncConnectionBanner extends StatelessWidget {
                     style: TextStyle(
                       color: AppTheme.textColor(context),
                       fontSize: 12.5,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
