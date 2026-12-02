@@ -1,9 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/core/storage/secure_storage.dart';
 import 'package:ipardasbor/features/home/widgets/count_badge.dart';
-
-import '../../../core/storage/secure_storage.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 
 /// Status koneksi ke server saat ini, dipakai untuk warna & ikon awan di
@@ -176,32 +175,25 @@ class _WelcomeCardState extends State<WelcomeCard>
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 16, 18),
+            padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 57,
-                  height: 57,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.96),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: Colors.white.withValues(alpha: 0.65),
                       width: 2,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.12),
-                        blurRadius: 12,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
                   ),
                   child: Icon(
                     Icons.person_rounded,
                     color: AppTheme.primaryColor,
-                    size: 32,
+                    size: 28,
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -234,7 +226,7 @@ class _WelcomeCardState extends State<WelcomeCard>
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: AppTheme.fontJudulHalaman,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,
                         ),
@@ -268,7 +260,7 @@ class _WelcomeCardState extends State<WelcomeCard>
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   color: AppTheme.textOnBrandBadge,
-                                  fontSize: 10.5,
+                                  fontSize: AppTheme.fontSumbu,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -305,7 +297,7 @@ class _PulseRingsPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Perkiraan titik tengah ikon status: padding kanan 16 + setengah chip 20,
     // padding atas 18 + setengah chip 20.
-    final Offset c = Offset(size.width - 36, 38);
+    final Offset c = Offset(size.width - 34, 34);
 
     for (int i = 0; i < 3; i++) {
       final double phase = (progress + i / 3) % 1.0;

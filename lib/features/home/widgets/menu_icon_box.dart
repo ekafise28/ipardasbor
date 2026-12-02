@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../models/menu_data.dart';
+import 'package:ipardasbor/features/home/models/menu_data.dart';
 
 /// Kotak ikon menu gaya iOS: persegi membulat berwarna solid dengan ikon
 /// putih. Ukuran sudut dan ikon mengikuti [size].

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ipardasbor/app/app_theme.dart';
-import '../../authentication/models/auth_user.dart';
+import 'package:ipardasbor/features/authentication/models/auth_user.dart';
 
 // Widget untuk menampilkan preview profil pengguna di halaman pengaturan.
 class ProfilePreviewCard extends StatelessWidget {

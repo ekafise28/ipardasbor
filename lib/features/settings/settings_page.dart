@@ -1,31 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/features/authentication/models/auth_user.dart';
+import 'package:ipardasbor/features/authentication/services/auth_service.dart';
+import 'package:ipardasbor/features/home/models/menu_data.dart';
+import 'package:ipardasbor/features/home/pages/feature_placeholder_page.dart';
+import 'package:ipardasbor/features/home/widgets/menu_list_tile.dart';
+import 'package:ipardasbor/features/keamanan/keamanan_page.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/offline/auto_sync_controller.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/offline/sync_service.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/services/non_oss_service.dart';
+import 'package:ipardasbor/features/profile/pages/kelola_akun_page.dart';
+import 'package:ipardasbor/features/profile/profile_page.dart' show ProfilePage;
+import 'package:ipardasbor/features/profile/services/profile_service.dart';
+import 'package:ipardasbor/features/settings/pages/data_offline_page.dart';
+import 'package:ipardasbor/features/settings/widgets/profile_preview_card.dart';
 import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
 import 'package:ipardasbor/features/notifications/pages/notification_settings_page.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot_button_controller.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-import '../keamanan/keamanan_page.dart';
-
-import '../../app/app_theme.dart';
-import '../authentication/models/auth_user.dart';
-import '../authentication/services/auth_service.dart';
-import '../profile/profile_page.dart';
-import '../profile/services/profile_service.dart';
-
-import '../home/models/menu_data.dart';
-import '../home/pages/feature_placeholder_page.dart';
-import 'pages/data_offline_page.dart';
-import '../home/widgets/menu_list_tile.dart';
-
-import 'widgets/profile_preview_card.dart';
-
-import '../pengawasan/non_oss/offline/auto_sync_controller.dart';
-import '../pengawasan/non_oss/offline/sync_service.dart';
-import '../pengawasan/non_oss/services/non_oss_service.dart';
-import '../../core/api/api_client.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -70,6 +67,14 @@ class _SettingsPageState extends State<SettingsPage> {
     icon: Icons.info_outline_rounded,
     color: AppTheme.menuTentang,
     backgroundColor: AppTheme.menuTentangBg,
+  );
+
+  static const MenuData _akunMenu = MenuData(
+    title: 'Kelola Akun',
+    description: 'Atur akun dan keamanan',
+    icon: Icons.manage_accounts_outlined,
+    color: AppTheme.menuProfil,
+    backgroundColor: AppTheme.menuProfilBg,
   );
 
   /// Satu baris pengaturan berisi Switch. Dipakai tiga pengaturan di bawah.
@@ -207,6 +212,12 @@ class _SettingsPageState extends State<SettingsPage> {
     ).push(MaterialPageRoute<void>(builder: (_) => const ProfilePage()));
   }
 
+  void _openKelolaAkun() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const KelolaAkunPage()));
+  }
+
   // Menampilkan dialog konfirmasi untuk keluar dari akun.
   Future<void> _logout(BuildContext context) async {
     // Data offline TIDAK dihapus saat logout (tersimpan per akun dan muncul
@@ -246,19 +257,15 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text('Akun')),
       body: FutureBuilder<AuthUser>(
         future: _profileFuture,
         builder: (context, snapshot) {
           return CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: <Widget>[
-              SliverAppBar.large(
-                title: const Text('Pengaturan'),
-                backgroundColor: AppTheme.scaffoldColorDynamic(context),
-                surfaceTintColor: Colors.transparent,
-              ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                 sliver: SliverList.list(
                   children: <Widget>[
                     ProfilePreviewCard(
@@ -266,6 +273,13 @@ class _SettingsPageState extends State<SettingsPage> {
                       isLoading:
                           snapshot.connectionState == ConnectionState.waiting,
                       onTap: _openProfile,
+                    ),
+                    const SectionLabel('Akun'),
+                    InsetGroup(
+                      indent: InsetGroup.indentIkon,
+                      children: <Widget>[
+                        MenuListTile(menu: _akunMenu, onTap: _openKelolaAkun),
+                      ],
                     ),
                     const SectionLabel('Preferensi'),
                     InsetGroup(

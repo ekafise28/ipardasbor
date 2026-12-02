@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons, CupertinoTabBar;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:ipardasbor/features/bps/akomodasi_bintang/okupansi_bintang_page.dart'
     show OkupansiBintangPage;
 import 'package:ipardasbor/features/bps/akomodasi_non_bintang/okupansi_non_bintang_page.dart'
@@ -8,6 +10,7 @@ import 'package:ipardasbor/features/bps/akomodasi_non_bintang/okupansi_non_binta
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/wisman_bps_page.dart';
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/wisnus_bps_page.dart';
 import 'package:ipardasbor/features/home/widgets/count_badge.dart';
+import 'package:ipardasbor/features/home/widgets/menu_icon_box.dart';
 import 'package:ipardasbor/features/hotel/data_hotel/data_hotel_page.dart'
     show DataHotelPage;
 import 'package:ipardasbor/features/ipar_data/data_proyek_page.dart';
@@ -30,12 +33,8 @@ import '../pengawasan/riwayat/riwayat_page.dart';
 
 import 'models/menu_data.dart';
 import 'pages/feature_placeholder_page.dart';
-
-import '../profile/profile_page.dart';
-import '../profile/pages/kelola_akun_page.dart';
 import '../settings/settings_page.dart';
 
-import 'widgets/menu_card.dart';
 import 'widgets/menu_list_tile.dart';
 import 'widgets/status_banner.dart';
 import 'widgets/welcome_card.dart';
@@ -52,7 +51,13 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
-  bool _isGridView = true;
+  int _tab = 0;
+
+  /// Tab yang pernah dibuka. Tab baru dibangun saat pertama dipilih (lazy).
+  final Set<int> _dibuka = <int>{0};
+
+  /// Dinaikkan tiap masuk tab Sinkron supaya antrean dimuat ulang.
+  int _syncKunci = 0;
 
   late final ApiClient _api;
   late final NonOssService _nonOssService;
@@ -83,7 +88,6 @@ class _HomePageState extends State<HomePage>
   @override
   void dispose() {
     _entrance.dispose();
-    _api.close();
     super.dispose();
   }
 
@@ -226,175 +230,53 @@ class _HomePageState extends State<HomePage>
     backgroundColor: AppTheme.menuRiwayatBg,
   );
 
-  static const MenuData _mSinkronisasi = MenuData(
-    title: 'Sinkronisasi',
-    description: 'Perbarui dan kirim data aplikasi',
-    icon: Icons.sync_rounded,
-    color: AppTheme.menuSinkronisasi,
-    backgroundColor: AppTheme.menuSinkronisasiBg,
-  );
-
-  static const MenuData _mProfil = MenuData(
-    title: 'Profil Petugas',
-    description: 'Informasi akun dan profil petugas',
-    icon: Icons.account_circle_outlined,
-    color: AppTheme.menuProfil,
-    backgroundColor: AppTheme.menuProfilBg,
-  );
-
-  static const MenuData _mKelolaAkun = MenuData(
-    title: 'Kelola Akun',
-    description: 'Atur akun dan keamanan',
-    icon: Icons.manage_accounts_outlined,
-    color: AppTheme.menuProfil,
-    backgroundColor: AppTheme.menuProfilBg,
-  );
-
-  // 4 + 8 menu: pas mengisi grid 4 kolom tanpa baris yang timpang.
-  static const List<_MenuGroup> _groups = [
-    _MenuGroup('Pengawasan', [_mOss, _mNonOss, _mOta, _mRiwayat]),
-    _MenuGroup('Data & Akun', [
-      _mDashboard,
-      _mPetaIndustri,
-      _mDataProyek,
-      _mDataHotel,
-      _mOkupansiHotel,
-      _mSinkronisasi,
-      _mProfil,
-      _mKelolaAkun,
-    ]),
-    _MenuGroup('BPS', [
-      _mOkupansiBintang,
-      _mOkupansiNonBintang,
-      _mWismanBps,
-      _mWisnusBps,
-    ]),
+  static const List<MenuData> _pengawasan = <MenuData>[
+    _mOss,
+    _mNonOss,
+    _mOta,
+    _mRiwayat,
   ];
 
-  /// Angka badge per menu. Saat ini hanya Sinkronisasi (data belum terkirim).
-  int _badgeFor(MenuData menu) {
-    if (menu.title == 'Sinkronisasi') return _offlineCount;
-    return 0;
-  }
+  /// Tujuan tiap menu. Judul menu yang tidak terdaftar membuka placeholder.
+  static final Map<String, WidgetBuilder> _tujuan = <String, WidgetBuilder>{
+    'Dashboard': (_) => const DashboardHubPage(),
+    'Peta Industri': (_) => const PetaIndustriPage(),
+    'IPAR DATA': (_) => const DataProyekPage(),
+    'Data Hotel': (_) => const DataHotelPage(),
+    'Okupansi Hotel': (_) => const OkupansiHotelPage(),
+    'Okupansi Bintang': (_) => const OkupansiBintangPage(),
+    'Okupansi Non-Bintang': (_) => const OkupansiNonBintangPage(),
+    'Wisatawan Mancanegara': (_) => const WismanBpsPage(),
+    'Wisatawan Nusantara': (_) => const WisnusBpsPage(),
+    'Validasi OSS': (_) => const PilihBidangPage(),
+    'Pengawasan Non-OSS': (_) =>
+        const PilihBidangPage(tujuan: TujuanBidang.nonOss),
+    'Pengawasan OTA': (_) => const BaselineOtaPage(),
+    'Riwayat': (_) => const RiwayatPage(),
+  };
 
   // Menu Fitur
   Future<void> _openMenu(BuildContext context, MenuData menu) async {
-    switch (menu.title) {
-      case 'Dashboard':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const DashboardHubPage()),
-        );
-        break;
-
-      case 'Peta Industri':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const PetaIndustriPage()),
-        );
-        break;
-
-      case 'IPAR DATA':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const DataProyekPage()));
-        break;
-
-      case 'Data Hotel':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const DataHotelPage()));
-        break;
-
-      case 'Okupansi Hotel':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const OkupansiHotelPage()),
-        );
-        break;
-
-      case 'Okupansi Bintang':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const OkupansiBintangPage()),
-        );
-        break;
-
-      case 'Okupansi Non-Bintang':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const OkupansiNonBintangPage(),
-          ),
-        );
-        break;
-
-      case 'Wisatawan Mancanegara':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const WismanBpsPage()));
-        break;
-
-      case 'Wisatawan Nusantara':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const WisnusBpsPage()));
-        break;
-
-      case 'Validasi OSS':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const PilihBidangPage()),
-        );
-        break;
-
-      case 'Pengawasan Non-OSS':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => const PilihBidangPage(tujuan: TujuanBidang.nonOss),
-          ),
-        );
-        break;
-
-      case 'Pengawasan OTA':
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const BaselineOtaPage()),
-        );
-        break;
-
-      case 'Profil Petugas':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const ProfilePage()));
-        break;
-
-      case 'Kelola Akun':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const KelolaAkunPage()));
-        break;
-
-      case 'Riwayat':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const RiwayatPage()));
-        break;
-
-      case 'Sinkronisasi':
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const SyncPage()));
-        break;
-      default:
-        await Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => FeaturePlaceholderPage(menu: menu),
-          ),
-        );
-    }
-
+    final WidgetBuilder? tujuan = _tujuan[menu.title];
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: tujuan ?? (_) => FeaturePlaceholderPage(menu: menu),
+      ),
+    );
     await _refreshSyncStatus();
   }
 
-  Future<void> _openSync() async {
-    await Navigator.of(
-      context,
-    ).push<void>(MaterialPageRoute<void>(builder: (_) => const SyncPage()));
-    await _refreshSyncStatus();
+  void _openSync() => _pilihTab(2);
+
+  void _pilihTab(int i) {
+    if (i == _tab) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _tab = i;
+      _dibuka.add(i);
+      if (i == 2) _syncKunci++;
+    });
+    _refreshSyncStatus();
   }
 
   Future<void> _openNotifications(BuildContext context) async {
@@ -404,39 +286,80 @@ class _HomePageState extends State<HomePage>
     await _refreshSyncStatus();
   }
 
-  void _toggleView() {
-    setState(() {
-      _isGridView = !_isGridView;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
+    final List<Widget> halaman = <Widget>[
+      _buildBeranda(context),
+      _DataTab(onOpen: (MenuData menu) => _openMenu(context, menu)),
+      KeyedSubtree(key: ValueKey<int>(_syncKunci), child: const SyncPage()),
+      const SettingsPage(),
+    ];
+
+    return PopScope(
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (bool didPop, Object? hasil) {
+        if (!didPop) _pilihTab(0);
+      },
+      child: Scaffold(
+        body: IndexedStack(
+          index: _tab,
+          children: <Widget>[
+            for (int i = 0; i < halaman.length; i++)
+              _dibuka.contains(i) ? halaman[i] : const SizedBox.shrink(),
+          ],
+        ),
+        bottomNavigationBar: CupertinoTabBar(
+          currentIndex: _tab,
+          onTap: _pilihTab,
+          backgroundColor: AppTheme.surface(context),
+          activeColor: Theme.of(context).colorScheme.primary,
+          inactiveColor: AppTheme.textMuted,
+          border: Border(
+            top: BorderSide(color: AppTheme.border(context), width: 0.5),
+          ),
+          items: <BottomNavigationBarItem>[
+            const BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.house),
+              activeIcon: Icon(CupertinoIcons.house_fill),
+              label: 'Beranda',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.square_grid_2x2),
+              activeIcon: Icon(CupertinoIcons.square_grid_2x2_fill),
+              label: 'Data',
+            ),
+            BottomNavigationBarItem(
+              icon: _TabIkon(CupertinoIcons.arrow_2_circlepath, _offlineCount),
+              label: 'Sinkron',
+            ),
+            const BottomNavigationBarItem(
+              icon: Icon(CupertinoIcons.person_crop_circle),
+              activeIcon: Icon(CupertinoIcons.person_crop_circle_fill),
+              label: 'Akun',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBeranda(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(context),
       body: SafeArea(
         top: false,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final int crossAxisCount;
-
-            if (constraints.maxWidth >= 1000) {
-              crossAxisCount = 6;
-            } else if (constraints.maxWidth >= 700) {
-              crossAxisCount = 5;
-            } else {
-              crossAxisCount = 4;
-            }
-
-            return RefreshIndicator.adaptive(
-              color: AppTheme.primaryColor,
-              onRefresh: _refreshSyncStatus,
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+        child: RefreshIndicator.adaptive(
+          onRefresh: _refreshSyncStatus,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     StaggeredEntrance(
                       animation: _entrance,
                       index: 0,
@@ -451,87 +374,80 @@ class _HomePageState extends State<HomePage>
                       offlineCount: _offlineCount,
                       onTap: _openSync,
                     ),
-                    const SizedBox(height: 22),
-                    _buildSectionHeader(),
-                    const SizedBox(height: 14),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
-                      child: _buildGroups(crossAxisCount),
+                    StaggeredEntrance(
+                      animation: _entrance,
+                      index: 1,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const SectionLabel('Pengawasan'),
+                          _buildPengawasan(context),
+                        ],
+                      ),
+                    ),
+                    StaggeredEntrance(
+                      animation: _entrance,
+                      index: 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const SectionLabel('Pintasan'),
+                          InsetGroup(
+                            indent: InsetGroup.indentIkon,
+                            children: <Widget>[
+                              for (final MenuData m in <MenuData>[
+                                _mDashboard,
+                                _mPetaIndustri,
+                              ])
+                                MenuListTile(
+                                  menu: m,
+                                  onTap: () => _openMenu(context, m),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );
   }
 
-  /// Menu dikelompokkan per kategori. Indeks dihitung berurutan supaya
-  /// animasi masuk berjalan satu per satu dari atas ke bawah.
-  Widget _buildGroups(int crossAxisCount) {
-    int index = 1; // 0 dipakai kartu sambutan
-    final List<Widget> children = [];
-
-    for (final _MenuGroup group in _groups) {
-      final int startIndex = index;
-
-      children.add(SectionLabel(group.title));
-
-      if (_isGridView) {
-        children.add(
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: group.items.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: crossAxisCount,
-              mainAxisExtent: 122,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 8,
-            ),
-            itemBuilder: (context, i) {
-              final MenuData menu = group.items[i];
-              return StaggeredEntrance(
-                animation: _entrance,
-                index: startIndex + i,
-                child: MenuCard(
-                  menu: menu,
-                  badgeCount: _badgeFor(menu),
-                  onTap: () => _openMenu(context, menu),
-                ),
-              );
-            },
-          ),
-        );
-      } else {
-        children.add(
-          StaggeredEntrance(
-            animation: _entrance,
-            index: startIndex,
-            child: InsetGroup(
-              indent: InsetGroup.indentIkon,
-              children: <Widget>[
-                for (final MenuData menu in group.items)
-                  MenuListTile(
-                    menu: menu,
-                    badgeCount: _badgeFor(menu),
-                    onTap: () => _openMenu(context, menu),
+  /// Kartu Pengawasan 2 kolom. Tinggi tiap baris mengikuti kartu tertinggi,
+  /// jadi aman untuk font scale besar.
+  Widget _buildPengawasan(BuildContext context) {
+    final List<Widget> baris = <Widget>[];
+    for (int i = 0; i < _pengawasan.length; i += 2) {
+      if (i > 0) baris.add(const SizedBox(height: 12));
+      baris.add(
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              for (
+                int j = i;
+                j < i + 2 && j < _pengawasan.length;
+                j++
+              ) ...<Widget>[
+                if (j > i) const SizedBox(width: 12),
+                Expanded(
+                  child: _PengawasanKartu(
+                    menu: _pengawasan[j],
+                    onTap: () => _openMenu(context, _pengawasan[j]),
                   ),
+                ),
               ],
-            ),
+            ],
           ),
-        );
-      }
-      index += group.items.length;
+        ),
+      );
     }
-
-    return Column(
-      key: ValueKey<bool>(_isGridView),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: children,
-    );
+    return Column(children: baris);
   }
 
   PreferredSizeWidget _buildAppBar(BuildContext context) {
@@ -554,7 +470,7 @@ class _HomePageState extends State<HomePage>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 18,
+                    fontSize: AppTheme.fontJudulHalaman,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
                   ),
@@ -566,7 +482,7 @@ class _HomePageState extends State<HomePage>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppTheme.textSecondary(context),
-                    fontSize: 10.5,
+                    fontSize: AppTheme.fontSumbu,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -582,70 +498,7 @@ class _HomePageState extends State<HomePage>
           badgeCount: _unreadNotifications,
           onPressed: () => _openNotifications(context),
         ),
-        _AppBarAction(
-          tooltip: 'Pengaturan',
-          icon: Icons.account_circle_outlined,
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
-        ),
         const SizedBox(width: 10),
-      ],
-    );
-  }
-
-  // Menu Utama Section
-  Widget _buildSectionHeader() {
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Menu Utama',
-                style: TextStyle(
-                  color: AppTheme.textColor(context),
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.2,
-                ),
-              ),
-              SizedBox(height: 3),
-              Text(
-                'Pilih layanan yang ingin digunakan',
-                style: TextStyle(
-                  color: AppTheme.textSecondary(context),
-                  fontSize: AppTheme.fontIsiKecil,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Material(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-          child: InkWell(
-            onTap: _toggleView,
-            borderRadius: BorderRadius.circular(10),
-            child: Padding(
-              padding: const EdgeInsets.all(6),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                transitionBuilder: (child, animation) =>
-                    ScaleTransition(scale: animation, child: child),
-                child: Icon(
-                  _isGridView
-                      ? Icons.view_list_rounded
-                      : Icons.grid_view_rounded,
-                  key: ValueKey(_isGridView),
-                  color: AppTheme.textMuted,
-                  size: 21,
-                ),
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
@@ -722,6 +575,137 @@ class _AppBarAction extends StatelessWidget {
                 child: IgnorePointer(child: CountBadge(count: badgeCount)),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DataTab extends StatelessWidget {
+  const _DataTab({required this.onOpen});
+
+  final ValueChanged<MenuData> onOpen;
+
+  static const List<_MenuGroup> _grup = <_MenuGroup>[
+    _MenuGroup('Analisis', <MenuData>[
+      _HomePageState._mDashboard,
+      _HomePageState._mPetaIndustri,
+    ]),
+    _MenuGroup('Data Usaha', <MenuData>[
+      _HomePageState._mDataProyek,
+      _HomePageState._mDataHotel,
+      _HomePageState._mOkupansiHotel,
+    ]),
+    _MenuGroup('Statistik BPS', <MenuData>[
+      _HomePageState._mOkupansiBintang,
+      _HomePageState._mOkupansiNonBintang,
+      _HomePageState._mWismanBps,
+      _HomePageState._mWisnusBps,
+    ]),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Data')),
+      body: CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: <Widget>[
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+            sliver: SliverList.list(
+              children: <Widget>[
+                for (final _MenuGroup g in _grup) ...<Widget>[
+                  SectionLabel(g.title),
+                  InsetGroup(
+                    indent: InsetGroup.indentIkon,
+                    children: <Widget>[
+                      for (final MenuData m in g.items)
+                        MenuListTile(menu: m, onTap: () => onOpen(m)),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ikon tab dengan badge angka (dipakai tab Sinkron).
+class _TabIkon extends StatelessWidget {
+  const _TabIkon(this.icon, this.badge);
+
+  final IconData icon;
+  final int badge;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        Icon(icon),
+        if (badge > 0)
+          Positioned(
+            top: -4,
+            right: -10,
+            child: IgnorePointer(child: CountBadge(count: badge)),
+          ),
+      ],
+    );
+  }
+}
+
+class _PengawasanKartu extends StatelessWidget {
+  const _PengawasanKartu({required this.menu, required this.onTap});
+
+  final MenuData menu;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.surface(context),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        side: BorderSide(color: AppTheme.border(context), width: 0.5),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              MenuIconBox(menu: menu, size: 38),
+              const SizedBox(height: 12),
+              Text(
+                menu.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontIsi,
+                  fontWeight: FontWeight.w700,
+                  height: 1.2,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                menu.description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppTheme.textSecondary(context),
+                  fontSize: AppTheme.fontKeterangan,
+                  height: 1.25,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

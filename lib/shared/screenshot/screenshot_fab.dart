@@ -33,7 +33,10 @@ class _ScreenshotOverlayState extends State<ScreenshotOverlay> {
       _dragging = true;
       _pos = Offset(
         (_pos!.dx + d.delta.dx).clamp(0.0, size.width - _s),
-        (_pos!.dy + d.delta.dy).clamp(safe.top, size.height - _s - safe.bottom),
+        (_pos!.dy + d.delta.dy).clamp(
+          safe.top,
+          size.height - _s - safe.bottom - 56,
+        ),
       );
     });
   }

@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 import 'package:ipardasbor/features/authentication/models/auth_user.dart';
-import 'package:ipardasbor/features/authentication/services/auth_service.dart';
 import 'package:ipardasbor/features/profile/pages/password_page.dart'
     show ChangePasswordPage;
 import 'package:ipardasbor/features/profile/services/profile_service.dart';
-import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart'
     show tampilkanPesan, salinKeClipboard, bukaTautan;
 import 'package:ipardasbor/shared/widgets/app_banner.dart' show OfflineBanner;
-import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showConfirmSheet;
-import 'package:ipardasbor/shared/widgets/list_parts.dart'
-    show InsetGroup, InsetActionRow;
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show InsetGroup;
 import 'package:ipardasbor/shared/widgets/page_states.dart'
     show ConnectionErrorState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show ProfileSkeleton;
@@ -64,22 +60,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
     if (success == true && context.mounted) {
       tampilkanPesan(context, 'Password berhasil diubah', sukses: true);
-    }
-  }
-
-  Future<void> _logout(BuildContext context) async {
-    final bool ya = await showConfirmSheet(
-      context,
-      title: 'Keluar dari akun?',
-      message: const Text('Anda perlu masuk kembali untuk mengakses aplikasi.'),
-      confirmLabel: 'Keluar',
-    );
-    if (!ya || !context.mounted) return;
-
-    await WilayahAksesService.instance.clear();
-    await AuthService().logout();
-    if (context.mounted) {
-      Navigator.pushNamedAndRemoveUntil(context, '/login', (r) => false);
     }
   }
 
@@ -204,22 +184,6 @@ class _ProfilePageState extends State<ProfilePage> {
                                   subtitle: 'Perbarui kata sandi akun Anda',
                                   onTap: () =>
                                       _openChangePassword(context, user),
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              _FadeSlideIn(
-                                delay: const Duration(milliseconds: 240),
-                                child: _FadeSlideIn(
-                                  delay: const Duration(milliseconds: 240),
-                                  child: InsetGroup(
-                                    children: <Widget>[
-                                      InsetActionRow(
-                                        label: 'Keluar',
-                                        destruktif: true,
-                                        onTap: () => _logout(context),
-                                      ),
-                                    ],
-                                  ),
                                 ),
                               ),
                               const _VersionFooter(),

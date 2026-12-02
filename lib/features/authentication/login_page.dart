@@ -438,7 +438,7 @@ class _LoginPageState extends State<LoginPage> {
                 return 'Password wajib diisi.';
               }
 
-              if (value.length < 4) {
+              if (value.length < 6) {
                 return 'Password minimal 6 karakter.';
               }
 
