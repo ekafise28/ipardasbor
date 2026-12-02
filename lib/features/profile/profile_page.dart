@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
-import 'package:ipardasbor/shared/widgets/page_states.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/features/authentication/models/auth_user.dart';
+import 'package:ipardasbor/features/authentication/services/auth_service.dart';
+import 'package:ipardasbor/features/profile/pages/password_page.dart'
+    show ChangePasswordPage;
+import 'package:ipardasbor/features/profile/services/profile_service.dart';
 import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
-import '../../shared/widgets/skeleton.dart';
-
-import '../../app/app_theme.dart';
-import '../authentication/models/auth_user.dart';
-
-import '../authentication/services/auth_service.dart';
-import 'services/profile_service.dart';
-
-import 'pages/password_page.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart'
+    show tampilkanPesan, salinKeClipboard, bukaTautan;
+import 'package:ipardasbor/shared/widgets/app_banner.dart' show OfflineBanner;
+import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showConfirmSheet;
+import 'package:ipardasbor/shared/widgets/list_parts.dart'
+    show InsetGroup, InsetActionRow;
+import 'package:ipardasbor/shared/widgets/page_states.dart'
+    show ConnectionErrorState;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show ProfileSkeleton;
+import 'package:package_info_plus/package_info_plus.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -61,138 +63,36 @@ class _ProfilePageState extends State<ProfilePage> {
     );
 
     if (success == true && context.mounted) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            backgroundColor: AppTheme.success,
-            duration: const Duration(seconds: 3),
-            content: const Row(
-              children: [
-                Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
-                SizedBox(width: 10),
-                Expanded(child: Text('Password berhasil diubah')),
-              ],
-            ),
-          ),
-        );
+      tampilkanPesan(context, 'Password berhasil diubah', sukses: true);
     }
   }
 
-  void _logout(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: AppTheme.surface(context),
-          surfaceTintColor: AppTheme.surface(context),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          icon: Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: AppTheme.danger.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.logout_rounded,
-              color: AppTheme.danger,
-              size: 26,
-            ),
-          ),
-          title: Text(
-            'Keluar dari akun?',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: AppTheme.fontJudulHalaman,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor(context),
-            ),
-          ),
-          content: Text(
-            'Anda perlu masuk kembali untuk mengakses aplikasi.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: AppTheme.fontIsi,
-              height: 1.4,
-              color: AppTheme.textSecondary(context),
-            ),
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-          actions: [
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(dialogContext),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.textColor(context),
-                      side: BorderSide(color: AppTheme.border(context)),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Batal'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () async {
-                      Navigator.pop(dialogContext);
-                      await WilayahAksesService.instance.clear();
-                      await AuthService().logout();
-                      if (context.mounted) {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          '/login',
-                          (route) => false,
-                        );
-                      }
-                    },
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.danger,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Keluar'),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+  Future<void> _logout(BuildContext context) async {
+    final bool ya = await showConfirmSheet(
+      context,
+      title: 'Keluar dari akun?',
+      message: const Text('Anda perlu masuk kembali untuk mengakses aplikasi.'),
+      confirmLabel: 'Keluar',
     );
+    if (!ya || !context.mounted) return;
+
+    await WilayahAksesService.instance.clear();
+    await AuthService().logout();
+    if (context.mounted) {
+      Navigator.pushNamedAndRemoveUntil(context, '/login', (r) => false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
-      appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: const Text(
-          'Profil Petugas',
-          style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: AppBar(title: const Text('Profil Petugas')),
       body: Column(
         children: [
           const OfflineBanner(),
           Expanded(
             child: RefreshIndicator.adaptive(
-              color: AppTheme.primaryColor,
               onRefresh: _refresh,
               child: FutureBuilder<AuthUser>(
                 future: _profileFuture,
@@ -309,29 +209,16 @@ class _ProfilePageState extends State<ProfilePage> {
                               const SizedBox(height: 20),
                               _FadeSlideIn(
                                 delay: const Duration(milliseconds: 240),
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  child: OutlinedButton.icon(
-                                    onPressed: () => _logout(context),
-                                    icon: const Icon(
-                                      Icons.logout_rounded,
-                                      size: 19,
-                                    ),
-                                    label: const Text('Keluar'),
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: AppTheme.danger,
-                                      side: BorderSide(
-                                        color: AppTheme.danger.withValues(
-                                          alpha: 0.6,
-                                        ),
+                                child: _FadeSlideIn(
+                                  delay: const Duration(milliseconds: 240),
+                                  child: InsetGroup(
+                                    children: <Widget>[
+                                      InsetActionRow(
+                                        label: 'Keluar',
+                                        destruktif: true,
+                                        onTap: () => _logout(context),
                                       ),
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 13,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -505,8 +392,8 @@ class _InfoSection extends StatelessWidget {
       if (i != items.length - 1) {
         rows.add(
           Divider(
-            height: 1,
-            thickness: 1,
+            height: 0.5,
+            thickness: 0.5,
             indent: 31, // sejajar dengan teks (ikon 19 + jarak 12)
             color: AppTheme.border(context).withValues(alpha: 0.6),
           ),
@@ -519,8 +406,8 @@ class _InfoSection extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -577,40 +464,17 @@ class _InfoItemState extends State<_InfoItem> {
 
   Future<void> _copy() async {
     if (!_hasValue) return;
-    await Clipboard.setData(ClipboardData(text: widget.value!.trim()));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-          content: Text('${widget.label} disalin'),
-        ),
-      );
+    await salinKeClipboard(context, widget.value!.trim(), widget.label);
   }
 
   Future<void> _launch() async {
     final Uri? uri = widget.launchUri;
     if (uri == null) return;
-
-    bool ok = false;
-    try {
-      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {
-      ok = false;
-    }
-
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            content: Text('Tidak dapat membuka ${widget.label}'),
-          ),
-        );
-    }
+    await bukaTautan(
+      context,
+      uri.toString(),
+      pesanGagal: 'Tidak dapat membuka ${widget.label}',
+    );
   }
 
   @override
@@ -675,12 +539,6 @@ class _InfoItemState extends State<_InfoItem> {
                   size: 17,
                   color: AppTheme.textMuted,
                 ),
-              )
-            else if (_hasValue)
-              Icon(
-                Icons.copy_rounded,
-                size: 15,
-                color: AppTheme.textMuted.withValues(alpha: 0.7),
               ),
           ],
         ),
@@ -704,58 +562,53 @@ class _ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppTheme.surface(context),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.border(context)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
+    return InsetGroup(
+      children: <Widget>[
+        InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryColor,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(icon, size: 18, color: Colors.white),
                 ),
-                child: Icon(icon, size: 21, color: AppTheme.primaryColor),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: AppTheme.textColor(context),
-                        fontSize: AppTheme.fontIsi,
-                        fontWeight: FontWeight.w700,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          color: AppTheme.textColor(context),
+                          fontSize: AppTheme.fontIsi,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: AppTheme.textSecondary(context),
-                        fontSize: AppTheme.fontIsiKecil,
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          color: AppTheme.textSecondary(context),
+                          fontSize: AppTheme.fontIsiKecil,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted),
-            ],
+                Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted),
+              ],
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -838,7 +691,10 @@ class _VersionFooterState extends State<_VersionFooter> {
           child: Text(
             'Versi ${info.version} (${info.buildNumber})',
             textAlign: TextAlign.center,
-            style: TextStyle(color: AppTheme.textMuted, fontSize: AppTheme.fontKeterangan),
+            style: TextStyle(
+              color: AppTheme.textMuted,
+              fontSize: AppTheme.fontKeterangan,
+            ),
           ),
         );
       },

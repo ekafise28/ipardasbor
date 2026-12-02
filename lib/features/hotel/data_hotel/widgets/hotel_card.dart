@@ -37,9 +37,21 @@ class HotelCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             child: Row(
               children: <Widget>[
-                _Stat(icon: Icons.bed_outlined, label: 'Kamar', value: formatNumber(item.kamar)),
-                _Stat(icon: Icons.meeting_room_outlined, label: 'Meeting', value: formatNumber(item.meetingMice)),
-                _Stat(icon: Icons.groups_2_outlined, label: 'Karyawan', value: formatNumber(item.totalKaryawan)),
+                _Stat(
+                  icon: Icons.bed_outlined,
+                  label: 'Kamar',
+                  value: formatNumber(item.kamar),
+                ),
+                _Stat(
+                  icon: Icons.meeting_room_outlined,
+                  label: 'Meeting',
+                  value: formatNumber(item.meetingMice),
+                ),
+                _Stat(
+                  icon: Icons.groups_2_outlined,
+                  label: 'Karyawan',
+                  value: formatNumber(item.totalKaryawan),
+                ),
               ],
             ),
           ),
@@ -47,14 +59,18 @@ class HotelCard extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: <Widget>[
-                const Icon(Icons.warning_amber_rounded, size: 15, color: AppTheme.warning),
+                const Icon(
+                  Icons.warning_amber_rounded,
+                  size: 15,
+                  color: AppTheme.warning,
+                ),
                 const SizedBox(width: 6),
                 Text(
                   '${formatNumber(item.totalTerdampak)} karyawan terdampak',
-                  style: const TextStyle(
-                    fontSize: 12.5,
+                  style: TextStyle(
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.warning,
+                    color: AppTheme.tintForeground(context, AppTheme.warning),
                   ),
                 ),
               ],
@@ -90,7 +106,10 @@ class _Stat extends StatelessWidget {
           ),
           Text(
             label,
-            style: TextStyle(fontSize: 11, color: AppTheme.textSecondary(context)),
+            style: TextStyle(
+              fontSize: AppTheme.fontKeterangan,
+              color: AppTheme.textSecondary(context),
+            ),
           ),
         ],
       ),

@@ -5,12 +5,14 @@
 // lambat atau gagal tidak menahan tabel lain dan bisa dicoba lagi sendiri.
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_charts.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
-import '../../../app/app_theme.dart';
-import '../../../shared/widgets/skeleton.dart';
-import '../models/industri_ranking.dart';
-import 'industri_charts.dart' show IndustriSectionTitle;
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show SkeletonShimmer, SkeletonBox;
 
 enum IndustriRankingStatus { loading, success, error }
 
@@ -123,15 +125,8 @@ class _RankingCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,21 +159,7 @@ class _RankingCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: const Text(
-                  'Top 20',
-                  style: TextStyle(
-                    color: AppTheme.primaryColor,
-                    fontSize: AppTheme.fontKeterangan,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+              const TintChip(label: 'Top 20', color: AppTheme.primaryColor),
             ],
           ),
           const SizedBox(height: 13),
@@ -198,9 +179,12 @@ class _RankingCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const Text(
+              Text(
                 'Data gagal dimuat.',
-                style: TextStyle(color: AppTheme.danger, fontSize: AppTheme.fontIsiKecil),
+                style: TextStyle(
+                  color: AppTheme.tintForeground(context, AppTheme.danger),
+                  fontSize: AppTheme.fontIsiKecil,
+                ),
               ),
               TextButton(onPressed: onRetry, child: const Text('Coba lagi')),
             ],
@@ -244,7 +228,7 @@ class _RankingCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppTheme.border(context)),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Center(child: child),
@@ -262,7 +246,7 @@ class _RankingCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: border),
+        border: Border.all(color: border, width: 0.5),
         borderRadius: BorderRadius.circular(12),
       ),
       clipBehavior: Clip.antiAlias,
@@ -314,7 +298,7 @@ class _RankingCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: index == state.rows.length - 1
             ? null
-            : Border(bottom: BorderSide(color: border)),
+            : Border(bottom: BorderSide(color: border, width: 0.5)),
       ),
       child: Row(
         children: <Widget>[
@@ -324,7 +308,7 @@ class _RankingCard extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: AppTheme.surfaceMuted(context),
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
               '${index + 1}',

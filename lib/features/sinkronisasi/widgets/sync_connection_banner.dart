@@ -27,7 +27,7 @@ class SyncConnectionBanner extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           decoration: BoxDecoration(
             color: AppTheme.tintBackground(context, color, lightBackground),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
             border: Border.all(color: color.withValues(alpha: 0.25)),
           ),
           child: Row(
@@ -54,7 +54,7 @@ class SyncConnectionBanner extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: AppTheme.textColor(context),
-                              fontSize: 12.5,
+                              fontSize: AppTheme.fontIsiKecil,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -74,7 +74,7 @@ class SyncConnectionBanner extends StatelessWidget {
                           : 'Siap mengirim data ke server',
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
-                        fontSize: 11.5,
+                        fontSize: AppTheme.fontKeterangan,
                       ),
                     ),
                   ],
@@ -96,7 +96,7 @@ class SyncConnectionBanner extends StatelessWidget {
                     lastSyncText,
                     style: TextStyle(
                       color: AppTheme.textColor(context),
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

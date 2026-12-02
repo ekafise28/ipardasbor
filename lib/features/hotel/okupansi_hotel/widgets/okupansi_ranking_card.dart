@@ -27,14 +27,18 @@ class _OkupansiRankingCardState extends State<OkupansiRankingCard> {
   @override
   Widget build(BuildContext context) {
     // Pertahankan warna yang sama dengan grafik: warna ikut posisi asli.
-    final List<(int, OkupansiSeries)> urut = <(int, OkupansiSeries)>[
-      for (int i = 0; i < widget.series.length; i++) (i, widget.series[i]),
-    ]..sort(((int, OkupansiSeries) a, (int, OkupansiSeries) b) =>
-        b.$2.rataRata.compareTo(a.$2.rataRata));
+    final List<(int, OkupansiSeries)> urut =
+        <(int, OkupansiSeries)>[
+          for (int i = 0; i < widget.series.length; i++) (i, widget.series[i]),
+        ]..sort(
+          ((int, OkupansiSeries) a, (int, OkupansiSeries) b) =>
+              b.$2.rataRata.compareTo(a.$2.rataRata),
+        );
 
     final bool bisaLipat = urut.length > widget.batasAwal;
-    final List<(int, OkupansiSeries)> tampil =
-        _semua || !bisaLipat ? urut : urut.take(widget.batasAwal).toList();
+    final List<(int, OkupansiSeries)> tampil = _semua || !bisaLipat
+        ? urut
+        : urut.take(widget.batasAwal).toList();
 
     return DetailCard(
       icon: Icons.leaderboard_rounded,
@@ -60,7 +64,10 @@ class _OkupansiRankingCardState extends State<OkupansiRankingCard> {
                     urutan: urut.indexOf(tampil[n]) + 1,
                     label: tampil[n].$2.label,
                     nilai: tampil[n].$2.rataRata,
-                    warna: AppTheme.warnaDeret(tampil[n].$1, nasional: tampil[n].$2.nasional),
+                    warna: AppTheme.warnaDeret(
+                      tampil[n].$1,
+                      nasional: tampil[n].$2.nasional,
+                    ),
                   ),
                 if (bisaLipat)
                   Align(
@@ -113,7 +120,7 @@ class _BarisPeringkat extends StatelessWidget {
                 child: Text(
                   '$urutan',
                   style: TextStyle(
-                    fontSize: 12.5,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.textSecondary(context),
                   ),
@@ -125,7 +132,7 @@ class _BarisPeringkat extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: AppTheme.fontIsi,
                     fontWeight: FontWeight.w600,
                     color: AppTheme.textColor(context),
                   ),
@@ -135,7 +142,7 @@ class _BarisPeringkat extends StatelessWidget {
               Text(
                 formatPersen(nilai, desimal: 2),
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTheme.fontIsi,
                   fontWeight: FontWeight.w700,
                   color: AppTheme.textColor(context),
                 ),

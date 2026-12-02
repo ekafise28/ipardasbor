@@ -34,6 +34,5 @@ List<String> asStringList(dynamic v) =>
     v is List ? v.map((dynamic e) => '$e').toList() : <String>[];
 
 /// Elemen yang tidak bisa diubah menjadi bilangan dibuang.
-List<int> asIntList(dynamic v) => v is List
-    ? v.map(asIntOrNull).whereType<int>().toList()
-    : <int>[];
+List<int> asIntList(dynamic v) =>
+    v is List ? v.map(asIntOrNull).whereType<int>().toList() : <int>[];

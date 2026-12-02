@@ -14,7 +14,10 @@ class BidangUsahaOpsi {
     BidangUsahaOpsi('informasi-pariwisata', 'Jasa Informasi Pariwisata'),
     BidangUsahaOpsi('pramuwisata', 'Jasa Pramuwisata'),
     BidangUsahaOpsi('mice-event', 'Penyelenggara MICE dan Event'),
-    BidangUsahaOpsi('hiburan-rekreasi', 'Penyelenggaraan Kegiatan Hiburan dan Rekreasi'),
+    BidangUsahaOpsi(
+      'hiburan-rekreasi',
+      'Penyelenggaraan Kegiatan Hiburan dan Rekreasi',
+    ),
     BidangUsahaOpsi('daya-tarik-wisata', 'Daya Tarik Wisata'),
     BidangUsahaOpsi('wisata-tirta', 'Wisata Tirta'),
     BidangUsahaOpsi('spa', 'SPA'),

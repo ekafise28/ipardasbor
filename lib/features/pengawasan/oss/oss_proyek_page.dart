@@ -12,7 +12,7 @@ import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../../../core/network/network_status.dart';
 
 import '../../../shared/region/models/region_option.dart';
@@ -774,7 +774,10 @@ class _KartuCekManual extends StatelessWidget {
                         ),
                       ],
                     ),
-                    style: const TextStyle(fontSize: 12.5, height: 1.3),
+                    style: const TextStyle(
+                      fontSize: AppTheme.fontIsiKecil,
+                      height: 1.3,
+                    ),
                   ),
                 ),
                 Icon(

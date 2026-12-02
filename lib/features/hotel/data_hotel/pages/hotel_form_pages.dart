@@ -169,23 +169,6 @@ class _HotelFormPageState extends State<HotelFormPage> {
     }
   }
 
-  Future<void> _pilihProvinsi() async {
-    final String sekarang = _c['provinsi']!.text.trim();
-    final List<String>? hasil = await showMultiSelectSheet(
-      context,
-      title: 'Provinsi',
-      hintCari: 'Cari provinsi...',
-      single: true,
-      selected: <String>[if (widget.provinsiSaran.contains(sekarang)) sekarang],
-      opsi: <OpsiPilihan>[
-        for (final String p in widget.provinsiSaran) OpsiPilihan(p, p),
-      ],
-    );
-    if (hasil == null) return;
-    _c['provinsi']!.text = hasil.isEmpty ? '' : hasil.first;
-    setState(() => _errServer.remove('provinsi'));
-  }
-
   /* ---------- kolom ---------- */
 
   Widget _teks(
@@ -274,13 +257,36 @@ class _HotelFormPageState extends State<HotelFormPage> {
         : 'Format email tidak valid.';
   }
 
+  Widget _provinsi() {
+    final String sekarang = _c['provinsi']!.text.trim();
+    // Provinsi hotel yang diedit bisa belum ada di daftar saran.
+    final List<String> daftar = <String>[
+      ...widget.provinsiSaran,
+      if (sekarang.isNotEmpty && !widget.provinsiSaran.contains(sekarang))
+        sekarang,
+    ];
+    if (daftar.isEmpty) return _teks('provinsi', 'Provinsi', wajib: true);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: PickerFormField<String>(
+        label: 'Provinsi *',
+        value: sekarang.isEmpty ? null : sekarang,
+        options: <(String, String)>[for (final String p in daftar) (p, p)],
+        wajib: true,
+        onChanged: (String? v) => setState(() {
+          _c['provinsi']!.text = v ?? '';
+          _errServer.remove('provinsi');
+        }),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: Text(_edit ? 'Ubah Data Hotel' : 'Tambah Data Hotel'),
       ),
       bottomNavigationBar: SafeArea(
@@ -296,7 +302,7 @@ class _HotelFormPageState extends State<HotelFormPage> {
                   child: Text(
                     _pesanUmum!,
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.danger,
                     ),
@@ -304,9 +310,6 @@ class _HotelFormPageState extends State<HotelFormPage> {
                 ),
               FilledButton.icon(
                 onPressed: _menyimpan ? null : _simpan,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
                 icon: _menyimpan
                     ? const SizedBox(
                         width: 18,
@@ -323,105 +326,99 @@ class _HotelFormPageState extends State<HotelFormPage> {
           ),
         ),
       ),
-      body: Theme(
-        data: AppTheme.formTheme(context),
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            children: <Widget>[
-              _seksi(Icons.hotel_outlined, 'Identitas Hotel', <Widget>[
-                _teks('nama_hotel', 'Nama hotel', wajib: true),
-                _teks(
-                  'provinsi',
-                  'Provinsi',
-                  wajib: true,
-                  suffix: widget.provinsiSaran.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: 'Pilih dari daftar',
-                          icon: const Icon(Icons.arrow_drop_down_rounded),
-                          onPressed: _pilihProvinsi,
-                        ),
-                ),
-                _teks('kab_kota', 'Kabupaten/Kota', wajib: true),
-                _teks('status_hotel', 'Status hotel'),
-                _teks(
-                  'alamat',
-                  'Alamat',
-                  maxLines: 3,
-                  tipe: TextInputType.multiline,
-                ),
-                _teks(
-                  'kondisi_dan_dampak',
-                  'Kondisi dan dampak',
-                  maxLines: 4,
-                  tipe: TextInputType.multiline,
-                ),
-              ]),
-              _seksi(Icons.groups_2_outlined, 'Karyawan', <Widget>[
-                for (int i = 0; i < _jenis.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: _angka(
-                            'total_karyawan_${_jenis[i]}_sebelumnya',
-                            '${_jenisLabel[i]} sebelumnya',
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _angka(
-                            'total_karyawan_${_jenis[i]}_terdampak',
-                            '${_jenisLabel[i]} terdampak',
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ]),
-              _seksi(Icons.apartment_outlined, 'Kapasitas', <Widget>[
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          children: <Widget>[
+            _seksi(Icons.hotel_outlined, 'Identitas Hotel', <Widget>[
+              _teks('nama_hotel', 'Nama hotel', wajib: true),
+              _teks(
+                'provinsi',
+                'Provinsi',
+                wajib: true,
+                suffix: widget.provinsiSaran.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Pilih dari daftar',
+                        icon: const Icon(Icons.arrow_drop_down_rounded),
+                        onPressed: _provinsi,
+                      ),
+              ),
+              _teks('kab_kota', 'Kabupaten/Kota', wajib: true),
+              _teks('status_hotel', 'Status hotel'),
+              _teks(
+                'alamat',
+                'Alamat',
+                maxLines: 3,
+                tipe: TextInputType.multiline,
+              ),
+              _teks(
+                'kondisi_dan_dampak',
+                'Kondisi dan dampak',
+                maxLines: 4,
+                tipe: TextInputType.multiline,
+              ),
+            ]),
+            _seksi(Icons.groups_2_outlined, 'Karyawan', <Widget>[
+              for (int i = 0; i < _jenis.length; i++)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Row(
                     children: <Widget>[
                       Expanded(
-                        child: _angka('kapasitas_total_kamar', 'Total kamar'),
+                        child: _angka(
+                          'total_karyawan_${_jenis[i]}_sebelumnya',
+                          '${_jenisLabel[i]} sebelumnya',
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: _angka(
-                          'kapasitas_meeting_mice',
-                          'Meeting / MICE',
+                          'total_karyawan_${_jenis[i]}_terdampak',
+                          '${_jenisLabel[i]} terdampak',
                         ),
                       ),
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _angka('kapasitas_pelayanan_dapur', 'Pelayanan dapur'),
+            ]),
+            _seksi(Icons.apartment_outlined, 'Kapasitas', <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: _angka('kapasitas_total_kamar', 'Total kamar'),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _angka('kapasitas_meeting_mice', 'Meeting / MICE'),
+                    ),
+                  ],
                 ),
-                _teks(
-                  'kapasitas_alat_transportasi',
-                  'Alat transportasi',
-                  maxLines: 2,
-                ),
-              ]),
-              _seksi(Icons.contact_phone_outlined, 'Kontak PIC', <Widget>[
-                _teks(
-                  'pic_email',
-                  'Email',
-                  tipe: TextInputType.emailAddress,
-                  validator: _cekEmail,
-                ),
-                _teks('pic_whatsapp', 'WhatsApp', tipe: TextInputType.phone),
-              ]),
-            ],
-          ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _angka('kapasitas_pelayanan_dapur', 'Pelayanan dapur'),
+              ),
+              _teks(
+                'kapasitas_alat_transportasi',
+                'Alat transportasi',
+                maxLines: 2,
+              ),
+            ]),
+            _seksi(Icons.contact_phone_outlined, 'Kontak PIC', <Widget>[
+              _teks(
+                'pic_email',
+                'Email',
+                tipe: TextInputType.emailAddress,
+                validator: _cekEmail,
+              ),
+              _teks('pic_whatsapp', 'WhatsApp', tipe: TextInputType.phone),
+            ]),
+          ],
         ),
       ),
     );

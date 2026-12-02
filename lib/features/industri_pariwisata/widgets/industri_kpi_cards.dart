@@ -3,8 +3,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import '../models/industri_dashboard_data.dart';
 
 class IndustriKpiCards extends StatelessWidget {
   const IndustriKpiCards({super.key, required this.kpi});
@@ -95,14 +95,7 @@ class _KpiCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: colors.last.withValues(alpha: 0.25),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -112,7 +105,7 @@ class _KpiCard extends StatelessWidget {
             height: 48,
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
             ),
             child: Icon(icon, color: Colors.white, size: 24),
@@ -128,7 +121,7 @@ class _KpiCard extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.80),
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -152,7 +145,7 @@ class _KpiCard extends StatelessWidget {
                   caption,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.70),
-                    fontSize: 10.5,
+                    fontSize: AppTheme.fontKeterangan,
                   ),
                 ),
               ],

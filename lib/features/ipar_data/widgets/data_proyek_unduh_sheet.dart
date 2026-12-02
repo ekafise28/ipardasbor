@@ -6,7 +6,9 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../models/proyek_data_filter.dart';
@@ -113,9 +115,7 @@ class _UnduhSheetState extends State<_UnduhSheet> {
       );
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('File tidak dapat dibagikan.')),
-      );
+      tampilkanPesan(context, 'File tidak dapat dibagikan.');
     }
   }
 
@@ -137,7 +137,7 @@ class _UnduhSheetState extends State<_UnduhSheet> {
             Text(
               'Unduh Data (CSV)',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppTheme.fontJudulKartu,
                 fontWeight: FontWeight.w700,
                 color: AppTheme.textColor(context),
               ),
@@ -147,7 +147,7 @@ class _UnduhSheetState extends State<_UnduhSheet> {
               'Mengikuti filter dan pencarian yang sedang aktif. '
               'Total ${formatNumber(widget.total)} proyek.',
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: AppTheme.fontIsiKecil,
                 color: AppTheme.textSecondary(context),
               ),
             ),
@@ -167,38 +167,36 @@ class _UnduhSheetState extends State<_UnduhSheet> {
       Text(
         'Jumlah baris maksimal',
         style: TextStyle(
-          fontSize: 12.5,
+          fontSize: AppTheme.fontIsiKecil,
           fontWeight: FontWeight.w700,
           color: AppTheme.textSecondary(context),
         ),
       ),
       const SizedBox(height: 8),
-      Wrap(
-        spacing: 8,
-        runSpacing: 4,
-        children: <Widget>[
+      FilterChoiceGroup(
+        semuaLabel: null,
+        options: <FilterChoice>[
           for (final int n in ProyekDataService.batasUnduh)
-            ChoiceChip(
-              label: Text(formatNumber(n)),
-              selected: _batas == n,
-              onSelected: (_) => setState(() => _batas = n),
-            ),
+            FilterChoice(value: '$n', label: formatNumber(n)),
         ],
+        selected: <String>['$_batas'],
+        onChanged: (List<String> v) {
+          if (v.isNotEmpty) setState(() => _batas = int.parse(v.first));
+        },
       ),
       const SizedBox(height: 10),
       Text(
         widget.total == 0
             ? 'Tidak ada data untuk diunduh.'
             : 'Akan mengunduh ${formatNumber(_target)} baris pertama.',
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+        style: const TextStyle(
+          fontSize: AppTheme.fontIsi,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       const SizedBox(height: 12),
-      Container(
+      MutedPanel(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: AppTheme.surfaceMuted(context),
-          borderRadius: BorderRadius.circular(10),
-        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -213,7 +211,7 @@ class _UnduhSheetState extends State<_UnduhSheet> {
                 'Unduhan di aplikasi dibatasi agar hemat kuota dan memori. '
                 'Untuk data yang lebih lengkap, silakan unduh melalui web.',
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   height: 1.4,
                   color: AppTheme.textSecondary(context),
                 ),
@@ -226,7 +224,10 @@ class _UnduhSheetState extends State<_UnduhSheet> {
         const SizedBox(height: 12),
         Text(
           _pesan!,
-          style: const TextStyle(fontSize: 12.5, color: AppTheme.danger),
+          style: const TextStyle(
+            fontSize: AppTheme.fontIsiKecil,
+            color: AppTheme.danger,
+          ),
         ),
       ],
       const SizedBox(height: 16),
@@ -260,7 +261,10 @@ class _UnduhSheetState extends State<_UnduhSheet> {
             ? 'Membatalkan...'
             : '${formatNumber(math.min(_baris, _target))} dari '
                   '${formatNumber(_target)} baris',
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+        style: const TextStyle(
+          fontSize: AppTheme.fontIsi,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       const SizedBox(height: 16),
       SizedBox(
@@ -282,7 +286,10 @@ class _UnduhSheetState extends State<_UnduhSheet> {
           Expanded(
             child: Text(
               '${formatNumber(_baris)} baris siap dibagikan atau disimpan.',
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: AppTheme.fontIsi,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ],

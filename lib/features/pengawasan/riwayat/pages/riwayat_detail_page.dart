@@ -216,7 +216,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 16,
+                    fontSize: AppTheme.fontJudulKartu,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
                   ),
@@ -585,7 +585,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
                   label: Text(
                     e.$1,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textColor(context),
                     ),
@@ -683,7 +683,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
         Text(
           'Bagikan ringkasan',
           style: TextStyle(
-            fontSize: 17,
+            fontSize: AppTheme.fontJudulKartu,
             fontWeight: FontWeight.w700,
             color: AppTheme.textColor(sheet),
           ),
@@ -692,7 +692,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
         Text(
           'No. HP, email, dan foto tidak ikut dibagikan.',
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: AppTheme.fontIsiKecil,
             color: AppTheme.textSecondary(sheet),
           ),
         ),
@@ -710,7 +710,7 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
               child: SelectableText(
                 teks,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTheme.fontIsi,
                   height: 1.45,
                   color: AppTheme.textColor(sheet),
                 ),
@@ -839,7 +839,7 @@ class _BannerTidakValid extends StatelessWidget {
                   Text(
                     isi,
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       height: 1.35,
                       color: AppTheme.textColor(context),
                     ),

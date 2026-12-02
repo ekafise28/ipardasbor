@@ -43,7 +43,7 @@ class PermanentPhotoStorage {
     }
   }
 
-    /// Mengganti seluruh foto milik [clientUuid] dengan [photos] yang baru.
+  /// Mengganti seluruh foto milik [clientUuid] dengan [photos] yang baru.
   ///
   /// Dipakai saat mode edit - BERBEDA dari persistAll biasa karena foto
   /// lama yang tidak diubah user pun path-nya berada di folder yang sama
@@ -51,10 +51,7 @@ class PermanentPhotoStorage {
   /// salin), foto lama bisa lenyap sebelum sempat disalin ulang. Di sini,
   /// foto disalin ke folder staging DULU, baru folder lama dihapus dan
   /// staging di-rename menjadi folder final.
-  Future<List<String>> replaceAll(
-    String clientUuid,
-    List<XFile> photos,
-  ) async {
+  Future<List<String>> replaceAll(String clientUuid, List<XFile> photos) async {
     final appDirectory = await getApplicationDocumentsDirectory();
     final baseDirectory = Directory(
       p.join(appDirectory.path, 'non_oss_photos'),
@@ -97,7 +94,8 @@ class PermanentPhotoStorage {
     // sesuaikan supaya menunjuk ke folder final setelah di-rename.
     return savedPaths
         .map(
-          (path) => path.replaceFirst(stagingDirectory.path, finalDirectory.path),
+          (path) =>
+              path.replaceFirst(stagingDirectory.path, finalDirectory.path),
         )
         .toList(growable: false);
   }

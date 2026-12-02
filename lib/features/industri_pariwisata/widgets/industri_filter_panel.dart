@@ -3,6 +3,7 @@
 // callback. Penyimpanan state ada di halaman (industri_pariwisata_page.dart).
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 
 import '/../../../app/app_theme.dart';
 import '../models/industri_filter.dart';
@@ -42,8 +43,8 @@ class IndustriFilterPanel extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +62,7 @@ class IndustriFilterPanel extends StatelessWidget {
                   'Filter Dashboard',
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 16,
+                    fontSize: AppTheme.fontJudulKartu,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -77,7 +78,7 @@ class IndustriFilterPanel extends StatelessWidget {
             'Pilih satu atau beberapa parameter untuk memperbarui seluruh data.',
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
           const SizedBox(height: 14),
@@ -120,7 +121,10 @@ class IndustriFilterPanel extends StatelessWidget {
                   ? const SizedBox(
                       width: 16,
                       height: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
                   : const Icon(Icons.filter_alt_rounded, size: 18),
               label: Text(loading ? 'Memuat data...' : 'Terapkan Filter'),
@@ -184,56 +188,28 @@ class _SelectorField extends StatelessWidget {
         runSpacing: 6,
         children: [
           for (final String value in selected.take(maxChips))
-            _Chip(text: _labelOf(value)),
+            TintChip(label: _labelOf(value), color: AppTheme.primaryColor),
           if (selected.length > maxChips)
-            _Chip(text: '+${selected.length - maxChips}'),
+            TintChip(
+              label: '+${selected.length - maxChips}',
+              color: AppTheme.primaryColor,
+            ),
         ],
       );
     }
 
     return InkWell(
       onTap: enabled ? () => _open(context) : null,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(10),
       child: InputDecorator(
         isEmpty: false, // label selalu di atas
         decoration: InputDecoration(
           labelText: label,
           enabled: enabled,
           isDense: true,
-          suffixIcon: const Icon(Icons.arrow_drop_down_rounded),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+          suffixIcon: const Icon(Icons.unfold_more_rounded),
         ),
         child: content,
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 240),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(
-          color: AppTheme.primaryColor.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(7),
-        ),
-        child: Text(
-          text,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: AppTheme.primaryColor,
-            fontSize: 11.5,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
       ),
     );
   }

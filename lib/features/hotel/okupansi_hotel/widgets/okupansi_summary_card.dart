@@ -33,10 +33,7 @@ class OkupansiSummaryCard extends StatelessWidget {
                   nilai: formatPersen(hasil.rataRata, desimal: 2),
                   label: 'Rata-rata okupansi',
                 ),
-                _Kpi(
-                  nilai: formatNumber(hasil.jumlahHotel),
-                  label: 'Hotel',
-                ),
+                _Kpi(nilai: formatNumber(hasil.jumlahHotel), label: 'Hotel'),
                 _Kpi(
                   nilai: tahun.isEmpty ? '-' : tahun.join(', '),
                   label: 'Tahun',
@@ -48,7 +45,7 @@ class OkupansiSummaryCard extends StatelessWidget {
             Text(
               provinsi,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
                 color: AppTheme.textSecondary(context),
               ),
             ),
@@ -86,7 +83,7 @@ class _Kpi extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               color: AppTheme.textSecondary(context),
             ),
           ),

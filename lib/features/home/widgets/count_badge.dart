@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 
 /// Badge angka kecil (merah) untuk ditempel di pojok ikon menu.
 class CountBadge extends StatelessWidget {

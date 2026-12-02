@@ -4,13 +4,21 @@ class OssProyekOpsi {
   const OssProyekOpsi._();
 
   static const List<String> statusPenanamanModal = <String>[
-    'PMA', 'PMDN', 'Bukan PMA/PMDN',
+    'PMA',
+    'PMDN',
+    'Bukan PMA/PMDN',
   ];
   static const List<String> skalaUsaha = <String>[
-    'Usaha Besar', 'Usaha Menengah', 'Usaha Kecil', 'Usaha Mikro',
+    'Usaha Besar',
+    'Usaha Menengah',
+    'Usaha Kecil',
+    'Usaha Mikro',
   ];
   static const List<String> risikoProyek = <String>[
-    'Rendah', 'Menengah Rendah', 'Menengah Tinggi', 'Tinggi',
+    'Rendah',
+    'Menengah Rendah',
+    'Menengah Tinggi',
+    'Tinggi',
   ];
 
   /// Nilai status verifikasi. Harus sama dengan Rule::in() 'status_verifikasi'

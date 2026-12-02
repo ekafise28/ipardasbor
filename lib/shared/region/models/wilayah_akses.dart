@@ -42,6 +42,8 @@ class WilayahAkses {
     if (fullAccess) return semua;
     if (!provinsiIds.contains(provinsiId)) return const <RegionOption>[];
     if (kabupatenIds.isEmpty) return semua;
-    return semua.where((RegionOption o) => kabupatenIds.contains(o.id)).toList();
+    return semua
+        .where((RegionOption o) => kabupatenIds.contains(o.id))
+        .toList();
   }
 }

@@ -1,14 +1,23 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
 import 'package:ipardasbor/features/profile/models/kelola_akun.dart';
+import 'package:ipardasbor/features/profile/services/profile_service.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
-import '../../../app/app_theme.dart';
-import '../../../core/api/api_exception.dart';
-import '../services/profile_service.dart';
-import '../../../shared/widgets/skeleton.dart';
-import '../../../shared/widgets/list_parts.dart';
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/widgets/form/form_section.dart'
+    show passwordKuat, PasswordStrengthBox, PasswordMatchIndicator;
+import 'package:ipardasbor/shared/widgets/list_filters.dart'
+    show StatusFilterBar, StatusFilterOption, ListSearchField;
+import 'package:ipardasbor/shared/widgets/list_parts.dart'
+    show TwoLineTitle, StripCard, TintChip;
+import 'package:ipardasbor/shared/widgets/page_states.dart'
+    show ConnectionErrorState;
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show KelolaAkunSkeleton;
 
 class KelolaAkunPage extends StatefulWidget {
   const KelolaAkunPage({super.key});
@@ -57,6 +66,12 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     _profileService.dispose();
     super.dispose();
   }
+
+  Color _warnaRole(String role) => switch (role.toLowerCase()) {
+    'admin' || 'administrator' => AppTheme.primaryColor,
+    'operator' || 'editor' => AppTheme.amber,
+    _ => AppTheme.neutralGrey,
+  };
 
   Future<void> _fetchUsers() async {
     setState(() {
@@ -114,36 +129,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     return total == 0 ? 1 : (total / _perPage).ceil();
   }
 
-  (Color, Color) _warnaRole(String role) {
-    switch (role.toLowerCase()) {
-      case 'admin':
-      case 'administrator':
-        return (AppTheme.primaryColor, Colors.white);
-      case 'operator':
-      case 'editor':
-        return (AppTheme.amber.withValues(alpha: 0.2), AppTheme.amberDark);
-      default:
-        return (
-          AppTheme.surfaceMuted(context),
-          AppTheme.textSecondary(context),
-        );
-    }
-  }
-
-  void _toast(String message, {bool isError = false}) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message, style: const TextStyle(color: Colors.white)),
-          backgroundColor: isError ? _merah : AppTheme.success,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-      );
-  }
+  void _toast(String message, {bool isError = false}) =>
+      tampilkanPesan(context, message, sukses: !isError);
 
   void _toggleSelect(KelolaAkunModel p, bool? value) {
     setState(() {
@@ -220,186 +207,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     return 'USR-$tanggal-$unik';
   }
 
-  // ---- Kekuatan password (form Tambah/Edit Akun) ----
-  List<_RuleItem> _passRules(String t) => [
-    _RuleItem('8-32 karakter', t.length >= 8 && t.length <= 32),
-    _RuleItem('1 huruf besar', RegExp(r'[A-Z]').hasMatch(t)),
-    _RuleItem('1 huruf kecil', RegExp(r'[a-z]').hasMatch(t)),
-    _RuleItem('1 angka', RegExp(r'[0-9]').hasMatch(t)),
-    _RuleItem(
-      '1 simbol',
-      RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-+=\[\];]').hasMatch(t),
-    ),
-    _RuleItem('Tanpa spasi', t.isNotEmpty && !t.contains(' ')),
-  ];
-
-  Widget _buildStrengthBox(String text) {
-    final List<_RuleItem> rules = _passRules(text);
-    final int met = rules.where((r) => r.isMet).length;
-    final bool empty = text.isEmpty;
-    final Color warna = empty
-        ? AppTheme.border(context)
-        : met <= 2
-        ? AppTheme.danger
-        : met <= 4
-        ? AppTheme.warning
-        : AppTheme.success;
-    final String label = empty
-        ? 'Belum diisi'
-        : met <= 2
-        ? 'Lemah'
-        : met <= 4
-        ? 'Sedang'
-        : 'Kuat';
-    final List<_RuleItem> belum = rules.where((r) => !r.isMet).toList();
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceMuted(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Kekuatan password',
-                style: TextStyle(
-                  color: AppTheme.textColor(context),
-                  fontSize: AppTheme.fontIsiKecil,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                label,
-                style: TextStyle(
-                  color: warna,
-                  fontSize: AppTheme.fontIsiKecil,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              for (int i = 0; i < 6; i++)
-                Expanded(
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    height: 6,
-                    margin: EdgeInsets.only(right: i == 5 ? 0 : 4),
-                    decoration: BoxDecoration(
-                      color: (!empty && i < met)
-                          ? warna
-                          : AppTheme.border(context),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (!empty && belum.isEmpty)
-            Row(
-              children: [
-                const Icon(
-                  Icons.check_circle_rounded,
-                  size: 16,
-                  color: AppTheme.success,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'Semua persyaratan terpenuhi',
-                  style: TextStyle(
-                    color: AppTheme.success,
-                    fontSize: AppTheme.fontIsiKecil,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            )
-          else
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: belum.map(_buildRuleChip).toList(),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRuleChip(_RuleItem item) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.circle_outlined, size: 12, color: AppTheme.textMuted),
-          const SizedBox(width: 5),
-          Text(
-            item.label,
-            style: TextStyle(
-              fontSize: AppTheme.fontKeterangan,
-              color: AppTheme.textSecondary(context),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMatchIndicator(String pass, String confirm) {
-    if (confirm.isEmpty) {
-      return Row(
-        children: [
-          Icon(Icons.info_outline_rounded, size: 14, color: AppTheme.textMuted),
-          const SizedBox(width: 6),
-          Text(
-            'Masukkan kembali password yang sama.',
-            style: TextStyle(
-              color: AppTheme.textMuted,
-              fontSize: AppTheme.fontKeterangan,
-            ),
-          ),
-        ],
-      );
-    }
-
-    final bool cocok = confirm == pass;
-    final Color warna = cocok ? AppTheme.success : AppTheme.danger;
-
-    return Row(
-      children: [
-        Icon(
-          cocok ? Icons.check_circle_rounded : Icons.cancel_rounded,
-          size: 14,
-          color: warna,
-        ),
-        const SizedBox(width: 6),
-        Text(
-          cocok ? 'Password cocok' : 'Password belum sama',
-          style: TextStyle(
-            color: warna,
-            fontSize: AppTheme.fontKeterangan,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-
   void _showFormModal({KelolaAkunModel? user}) {
     final isEdit = user != null;
     final formKey = GlobalKey<FormState>();
@@ -421,13 +228,14 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     bool obscureConfirm = true;
     showAppSheet<void>(
       context,
+      showDragHandle: true,
       builder: (BuildContext modalCtx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
             return Padding(
               padding: EdgeInsets.only(
                 bottom: MediaQuery.of(modalCtx).viewInsets.bottom + 16,
-                top: 16,
+                top: 0,
                 left: 16,
                 right: 16,
               ),
@@ -464,7 +272,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         controller: namaCtrl,
                         decoration: const InputDecoration(
                           labelText: 'Nama Lengkap',
-                          border: OutlineInputBorder(),
                         ),
                         validator: (v) =>
                             v == null || v.isEmpty ? 'Wajib diisi' : null,
@@ -473,10 +280,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                       TextFormField(
                         controller: emailCtrl,
                         keyboardType: TextInputType.emailAddress,
-                        decoration: const InputDecoration(
-                          labelText: 'Email',
-                          border: OutlineInputBorder(),
-                        ),
+                        decoration: const InputDecoration(labelText: 'Email'),
                         validator: (v) =>
                             v == null || v.isEmpty ? 'Wajib diisi' : null,
                       ),
@@ -493,7 +297,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                           labelText: isEdit
                               ? 'Password (Kosongkan jika tidak diubah)'
                               : 'Password',
-                          border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
                               obscurePass
@@ -509,7 +312,8 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                           if (v == null || v.isEmpty) {
                             return isEdit ? null : 'Wajib diisi';
                           }
-                          if (!_passRules(v).every((r) => r.isMet)) {
+                          // validator password:
+                          if (!passwordKuat(v)) {
                             return 'Lengkapi semua persyaratan password';
                           }
                           return null;
@@ -535,7 +339,9 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                             child: tampil
                                 ? Padding(
                                     padding: const EdgeInsets.only(top: 12),
-                                    child: _buildStrengthBox(passCtrl.text),
+                                    child: PasswordStrengthBox(
+                                      password: passCtrl.text,
+                                    ),
                                   )
                                 : const SizedBox(width: double.infinity),
                           );
@@ -552,7 +358,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         ],
                         decoration: InputDecoration(
                           labelText: 'Konfirmasi Password',
-                          border: const OutlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
                               obscureConfirm
@@ -577,9 +382,9 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                       const SizedBox(height: 6),
                       ListenableBuilder(
                         listenable: Listenable.merge([passCtrl, confirmCtrl]),
-                        builder: (_, _) => _buildMatchIndicator(
-                          passCtrl.text,
-                          confirmCtrl.text,
+                        builder: (_, _) => PasswordMatchIndicator(
+                          password: passCtrl.text,
+                          confirm: confirmCtrl.text,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -603,7 +408,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         controller: jabatanCtrl,
                         decoration: const InputDecoration(
                           labelText: 'Jabatan (Opsional)',
-                          border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -612,18 +416,13 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                         keyboardType: TextInputType.phone,
                         decoration: const InputDecoration(
                           labelText: 'No. HP (Opsional)',
-                          border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 16),
                       SizedBox(
                         width: double.infinity,
                         height: 48,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primaryColor,
-                            foregroundColor: Colors.white,
-                          ),
+                        child: FilledButton(
                           onPressed: () async {
                             if (formKey.currentState!.validate()) {
                               final payload = {
@@ -705,8 +504,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Kelola Akun',
           subtitle: 'Tambah, edit, dan hapus akun pengguna',
@@ -717,18 +514,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
           : _tanpaAkses
           ? _buildTanpaAkses()
           : _errorMessage != null
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(_errorMessage!, style: const TextStyle(color: _merah)),
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    onPressed: _fetchUsers,
-                    child: const Text('Coba Lagi'),
-                  ),
-                ],
-              ),
+          ? ConnectionErrorState(
+              title: 'Akun gagal dimuat',
+              message: _errorMessage!,
+              onRetry: _fetchUsers,
             )
           : RefreshIndicator.adaptive(
               onRefresh: _fetchUsers,
@@ -738,7 +527,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                   _buildBulkBar(list),
                   Expanded(
                     child: ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                      padding: const EdgeInsets.only(top: 4, bottom: 96),
                       children: [
                         if (list.isEmpty)
                           Padding(
@@ -761,7 +550,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                             ),
                           ),
                         const SizedBox(height: 16),
-                        _buildPagination(list.length),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          child: _buildPagination(list.length),
+                        ),
                       ],
                     ),
                   ),
@@ -772,8 +564,6 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _showFormModal(),
-              backgroundColor: AppTheme.primaryColor,
-              foregroundColor: Colors.white,
               icon: const Icon(Icons.add),
               label: const Text(
                 'Tambah Akun',
@@ -812,109 +602,43 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
   }
 
   Widget _buildControls() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Column(
-        children: [
-          TextField(
+    return Column(
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+          child: ListSearchField(
             controller: _searchCtrl,
-            onChanged: (v) => setState(() {
+            hintText: 'Cari nama, kode user, atau role...',
+            onChanged: (String v) => setState(() {
               _query = v;
               _page = 1;
             }),
-            style: TextStyle(
-              fontSize: AppTheme.fontIsi,
-              color: AppTheme.textColor(context),
-            ),
-            decoration: InputDecoration(
-              hintText: 'Cari nama, kode user, atau role...',
-              hintStyle: TextStyle(color: AppTheme.textSecondary(context)),
-              prefixIcon: Icon(
-                Icons.search,
-                color: AppTheme.textSecondary(context),
-                size: 20,
-              ),
-              suffixIcon: _query.isEmpty
-                  ? null
-                  : IconButton(
-                      icon: Icon(
-                        Icons.cancel,
-                        size: 18,
-                        color: AppTheme.textSecondary(context),
-                      ),
-                      onPressed: () {
-                        _searchCtrl.clear();
-                        setState(() {
-                          _query = '';
-                          _page = 1;
-                        });
-                      },
-                    ),
-              filled: true,
-              fillColor: AppTheme.surface(context),
-              contentPadding: EdgeInsets.zero,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: AppTheme.border(context)),
-              ),
-            ),
+            onSubmitted: (_) {},
+            onClear: () {
+              _searchCtrl.clear();
+              setState(() {
+                _query = '';
+                _page = 1;
+              });
+            },
           ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: SizedBox(
-                  height: 34,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _filters.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 6),
-                    itemBuilder: (context, i) => _buildChip(_filters[i]),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildChip(String label) {
-    final bool aktif = _filter == label;
-    return GestureDetector(
-      onTap: () => setState(() {
-        _filter = label;
-        _page = 1;
-      }),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: aktif ? AppTheme.primaryColor : AppTheme.surfaceMuted(context),
-          borderRadius: BorderRadius.circular(20),
         ),
-        child: Row(
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w600,
-                color: aktif ? Colors.white : AppTheme.textSecondary(context),
+        StatusFilterBar(
+          selected: _filter == 'Semua' ? null : _filter,
+          onChanged: (String? v) => setState(() {
+            _filter = v ?? 'Semua';
+            _page = 1;
+          }),
+          options: <StatusFilterOption>[
+            for (final String f in _filters)
+              StatusFilterOption(
+                value: f == 'Semua' ? null : f,
+                label: '$f ${_countFor(f)}',
+                color: AppTheme.primaryColor,
               ),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              '${_countFor(label)}',
-              style: TextStyle(
-                fontSize: AppTheme.fontKeterangan,
-                fontWeight: FontWeight.w700,
-                color: aktif ? Colors.white : AppTheme.textSecondary(context),
-              ),
-            ),
           ],
         ),
-      ),
+      ],
     );
   }
 
@@ -929,18 +653,17 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: AppTheme.surface(context),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppTheme.border(context)),
+          borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+          border: Border.all(color: AppTheme.border(context), width: 0.5),
         ),
         child: Row(
           children: [
             SizedBox(
               width: 24,
               height: 24,
-              child: Checkbox(
+              child: Checkbox.adaptive(
                 value: semuaDipilih,
                 onChanged: _toggleSelectAll,
-                activeColor: AppTheme.primaryColor,
               ),
             ),
             const SizedBox(width: 8),
@@ -997,16 +720,10 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
   }
 
   Widget _buildCard(KelolaAkunModel p, int nomor) {
-    final (Color roleBg, Color roleFg) = _warnaRole(p.role);
+    final Color warna = _warnaRole(p.role);
 
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
+    return StripCard(
+      stripColor: warna,
       child: Column(
         children: [
           Row(
@@ -1017,10 +734,9 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                   SizedBox(
                     width: 24,
                     height: 24,
-                    child: Checkbox(
+                    child: Checkbox.adaptive(
                       value: _selected.contains(p.kodeUser),
                       onChanged: (v) => _toggleSelect(p, v),
-                      activeColor: AppTheme.primaryColor,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -1067,24 +783,7 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: roleBg,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            p.role.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: AppTheme.fontKeterangan,
-                              fontWeight: FontWeight.w700,
-                              color: roleFg,
-                            ),
-                          ),
-                        ),
+                        TintChip(label: p.role.toUpperCase(), color: warna),
                       ],
                     ),
                     const SizedBox(height: 2),
@@ -1186,10 +885,4 @@ class _KelolaAkunPageState extends State<KelolaAkunPage> {
       ],
     );
   }
-}
-
-class _RuleItem {
-  const _RuleItem(this.label, this.isMet);
-  final String label;
-  final bool isMet;
 }

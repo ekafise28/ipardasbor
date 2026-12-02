@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/features/home/widgets/count_badge.dart';
 
 import '../../../core/storage/secure_storage.dart';
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 
 /// Status koneksi ke server saat ini, dipakai untuk warna & ikon awan di
 /// kartu sambutan Home. BERBEDA dari `SyncStatus` di
@@ -215,7 +215,7 @@ class _WelcomeCardState extends State<WelcomeCard>
                             '$_greeting,',
                             style: const TextStyle(
                               color: AppTheme.textOnBrandMuted,
-                              fontSize: 12,
+                              fontSize: AppTheme.fontIsiKecil,
                               fontWeight: FontWeight.w500,
                             ),
                           ),

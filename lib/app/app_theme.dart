@@ -6,8 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AppTheme {
   AppTheme._();
 
-  // Ganti ke 'Inter' setelah aset font didaftarkan di pubspec.yaml.
-  static const String _fontFamily = 'Roboto';
+  static const String _fontFamily = 'Inter';
 
   // ---- Warna dasar terang/gelap (token gaya iOS) ----
   static const Color _scaffoldTerang = Color(0xFFF2F2F7);
@@ -294,11 +293,7 @@ class AppTheme {
     }
   }
 
-  // ---- Bayangan ----
-  static const Color shadowCard = Color(
-    0x0D17243A,
-  ); // kartu tipis: dashboard, filter, grafik
-  static const Color shadowForm = Color(0x0A152238); // kartu form
+  // ---- Bayangan ----// kartu tipis: dashboard, filter, grafik
   static const Color shadowMap = Color(0x33000000); // kontrol di atas peta
 
   // ---- Gradien kartu KPI ----
@@ -396,7 +391,7 @@ class AppTheme {
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontFamily: _fontFamily,
-          fontSize: 17,
+          fontSize: AppTheme.fontJudulKartu,
           fontWeight: FontWeight.w600,
           color: teks,
         ),
@@ -421,7 +416,7 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         titleTextStyle: TextStyle(
           fontFamily: _fontFamily,
-          fontSize: 17,
+          fontSize: AppTheme.fontJudulKartu,
           fontWeight: FontWeight.w600,
           color: teks,
         ),
@@ -531,11 +526,6 @@ class AppTheme {
       ),
     );
   }
-
-  /// Dipertahankan agar pemanggil lama (`Theme(data: AppTheme.formTheme(...))`)
-  /// tetap jalan. Tema utama sudah memuat gaya kolom isian, jadi ini cukup
-  /// mengembalikan tema aktif. Hapus bersama pemanggilnya di Batch 6b.
-  static ThemeData formTheme(BuildContext context) => Theme.of(context);
 }
 
 /// Mengelola status mode gelap aplikasi dan menyimpannya secara lokal

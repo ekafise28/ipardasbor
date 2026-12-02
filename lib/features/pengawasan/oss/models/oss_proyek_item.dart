@@ -50,9 +50,11 @@ class OssProyekItem {
 
   /// Contoh: "Pare, Kab. Kediri". Bagian kosong dilewati.
   String get lokasiRingkas {
-    final List<String> bagian = <String>[kelurahan, kecamatan, kabupaten]
-        .where((String v) => v.isNotEmpty && v != '-')
-        .toList();
+    final List<String> bagian = <String>[
+      kelurahan,
+      kecamatan,
+      kabupaten,
+    ].where((String v) => v.isNotEmpty && v != '-').toList();
 
     return bagian.isEmpty ? '-' : bagian.join(', ');
   }

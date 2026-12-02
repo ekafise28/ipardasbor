@@ -157,7 +157,9 @@ class DraftCompletenessChecker {
       DraftModule(
         title: 'Platform OTA',
         missing: ota,
-        completeNote: terdaftarOta ? null : 'Tidak berlaku (tidak terdaftar OTA)',
+        completeNote: terdaftarOta
+            ? null
+            : 'Tidak berlaku (tidak terdaftar OTA)',
       ),
       DraftModule(title: 'Hasil Pengawasan', missing: hasil),
       DraftModule(title: 'Foto Dokumentasi', missing: foto),

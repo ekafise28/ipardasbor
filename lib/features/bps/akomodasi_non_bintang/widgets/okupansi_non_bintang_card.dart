@@ -31,14 +31,14 @@ class OkupansiNonBintangCard extends StatelessWidget {
               Text(
                 'Okupansi',
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
               Text(
                 formatPersen(item.persentase, desimal: 2),
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: AppTheme.fontJudulKartu,
                   fontWeight: FontWeight.w700,
                   color: warna,
                 ),

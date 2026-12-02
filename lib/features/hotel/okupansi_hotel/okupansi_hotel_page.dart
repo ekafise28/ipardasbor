@@ -6,6 +6,7 @@ import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
@@ -13,7 +14,7 @@ import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show DataProyekSkeleton;
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import 'models/okupansi_hotel_data.dart';
 import 'models/okupansi_hotel_filter.dart';
 import 'services/okupansi_hotel_service.dart';
@@ -112,7 +113,7 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   /* ---------- filter & pencarian ---------- */
@@ -212,8 +213,6 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
       floatingActionButton: _tabHotel ? buildBackToTopFab() : null,
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Okupansi Hotel',
           subtitle: 'Rata-rata per provinsi dan hotel',
@@ -226,9 +225,9 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
         ],
         bottom: TabBar(
           controller: _tab,
-          indicatorColor: Colors.white,
-          labelColor: Colors.white,
-          unselectedLabelColor: Colors.white70,
+          labelColor: AppTheme.primaryColor,
+          unselectedLabelColor: AppTheme.textSecondary(context),
+          indicatorColor: AppTheme.primaryColor,
           tabs: const <Widget>[
             Tab(text: 'Ringkasan'),
             Tab(text: 'Per Hotel'),

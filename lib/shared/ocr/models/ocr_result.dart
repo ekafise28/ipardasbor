@@ -33,16 +33,16 @@ class OcrResult {
   bool get isClean => warnings.isEmpty;
 
   List<String> get warningMessages => warnings.map((w) {
-        switch (w) {
-          case OcrWarning.unusualLength:
-            return 'Jumlah digit tidak biasa ($digitCount digit, '
-                'biasanya ${type.expectedLength}), periksa lagi.';
-          case OcrWarning.notInAllowedList:
-            return 'KBLI tidak ada dalam daftar yang diizinkan atau KBLI di luar bidang usaha.';
-          case OcrWarning.noLabel:
-            return 'Ditemukan tanpa label, pastikan ini benar.';
-        }
-      }).toList();
+    switch (w) {
+      case OcrWarning.unusualLength:
+        return 'Jumlah digit tidak biasa ($digitCount digit, '
+            'biasanya ${type.expectedLength}), periksa lagi.';
+      case OcrWarning.notInAllowedList:
+        return 'KBLI tidak ada dalam daftar yang diizinkan atau KBLI di luar bidang usaha.';
+      case OcrWarning.noLabel:
+        return 'Ditemukan tanpa label, pastikan ini benar.';
+    }
+  }).toList();
 
   @override
   String toString() =>

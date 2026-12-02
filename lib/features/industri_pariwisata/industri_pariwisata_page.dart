@@ -1,24 +1,24 @@
 // Halaman Dashboard Industri Pariwisata (padanan index.blade.php di web).
-// Tahap ini: header status, filter, dan 3 kartu KPI.
-// Tahap berikutnya: 4 grafik + tabel data + 4 tabel peringkat.
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_filter.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_option.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/features/industri_pariwisata/services/industri_pariwisata_service.dart';
+import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_charts.dart';
+import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_filter_panel.dart'
+    show IndustriFilterPanel;
+import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_kpi_cards.dart';
+import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_ranking_tables.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-
-import '../../app/app_theme.dart';
-import '../../shared/widgets/skeleton.dart';
-import '../../core/api/api_client.dart';
-import '../../core/api/api_exception.dart'; // untuk pesanErrorRamah()
-import 'models/industri_dashboard_data.dart';
-import 'models/industri_filter.dart';
-import 'models/industri_option.dart';
-import 'services/industri_pariwisata_service.dart';
-import 'widgets/industri_filter_panel.dart';
-import 'widgets/industri_kpi_cards.dart';
-import 'models/industri_ranking.dart';
-import 'widgets/industri_charts.dart';
-import 'widgets/industri_ranking_tables.dart';
-import '../../../shared/widgets/list_parts.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show IndustriKpiSkeleton;
 
 class IndustriPariwisataPage extends StatefulWidget {
   const IndustriPariwisataPage({super.key});
@@ -59,12 +59,6 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
     // Seperti di web: opsi filter dan data dashboard dimuat bersamaan.
     _loadFilterOptions();
     _loadDashboard();
-  }
-
-  @override
-  void dispose() {
-    _api.close(); // menutup koneksi HTTP agar tidak bocor
-    super.dispose();
   }
 
   // ---------------------------------------------------------------
@@ -204,18 +198,8 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
     _loadDashboard();
   }
 
-  void _showError(String message) {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: AppTheme.danger,
-        ),
-      );
-  }
+  void _showError(String message) =>
+      tampilkanPesan(context, message, sukses: false);
 
   // ---------------------------------------------------------------
   // Tampilan
@@ -239,8 +223,6 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Industri Pariwisata',
           subtitle: 'Executive Dashboard',
@@ -254,7 +236,6 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
             if (_loading) const LinearProgressIndicator(minHeight: 3),
             Expanded(
               child: RefreshIndicator.adaptive(
-                color: AppTheme.primaryColor,
                 onRefresh: _refresh,
                 child: ListView(
                   // AlwaysScrollable: tarik-refresh tetap bisa walau isi pendek
@@ -316,7 +297,7 @@ class _HeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -325,7 +306,7 @@ class _HeroCard extends StatelessWidget {
             'Dashboard Usaha Pariwisata Nasional',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 17,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -335,7 +316,7 @@ class _HeroCard extends StatelessWidget {
             'usaha pariwisata Indonesia.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.85),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
           const SizedBox(height: 12),
@@ -355,7 +336,7 @@ class _HeroCard extends StatelessWidget {
                   status,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

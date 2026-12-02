@@ -3,11 +3,9 @@ import '../data/wilayah_local_database.dart';
 import 'wilayah_akses_service.dart';
 
 class RegionService {
-  RegionService({
-    WilayahLocalDatabase? database,
-    WilayahAksesService? akses,
-  }) : _database = database ?? WilayahLocalDatabase.instance,
-       _akses = akses ?? WilayahAksesService.instance;
+  RegionService({WilayahLocalDatabase? database, WilayahAksesService? akses})
+    : _database = database ?? WilayahLocalDatabase.instance,
+      _akses = akses ?? WilayahAksesService.instance;
 
   final WilayahLocalDatabase _database;
   final WilayahAksesService _akses;

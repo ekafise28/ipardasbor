@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/features/authentication/services/auth_service.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 
-import '../../core/api/api_exception.dart';
 // import '../keamanan/services/biometric_service.dart';
 // import '../keamanan/services/face_login_store.dart';
-import 'services/auth_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -159,35 +160,8 @@ class _LoginPageState extends State<LoginPage> {
   // }
 
   void _showError(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.error_outline_rounded, color: Colors.white),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  message,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          backgroundColor: AppTheme.errorStrong,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.all(18),
-          elevation: 8,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-      );
+    if (!mounted) return;
+    tampilkanPesan(context, message, sukses: false);
   }
 
   InputDecoration _inputDecoration({
@@ -199,7 +173,7 @@ class _LoginPageState extends State<LoginPage> {
       hintText: hint,
       hintStyle: const TextStyle(
         color: Color(0xFFD9E2F0),
-        fontSize: 14,
+        fontSize: AppTheme.fontIsi,
         fontWeight: FontWeight.w400,
       ),
       prefixIcon: Icon(icon, color: _ikonPutihBiru, size: 21),
@@ -208,28 +182,28 @@ class _LoginPageState extends State<LoginPage> {
       fillColor: _inputColor,
       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
-        borderSide: const BorderSide(color: _cyanColor, width: 1.8),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: _cyanColor, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppTheme.errorOnDark, width: 1.5),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppTheme.errorOnDark, width: 1.8),
       ),
       errorStyle: const TextStyle(
         color: Color(0xFFFFCDD2),
-        fontSize: 12,
+        fontSize: AppTheme.fontIsiKecil,
         height: 1.2,
       ),
     );
@@ -302,15 +276,8 @@ class _LoginPageState extends State<LoginPage> {
             color: Colors.white.withValues(alpha: 0.04),
             border: Border.all(
               color: _goldColor.withValues(alpha: 0.38),
-              width: 1,
+              width: 0.5,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.20),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
           ),
           child: Image.asset(
             'assets/images/logo-kemenpar.png',
@@ -330,7 +297,7 @@ class _LoginPageState extends State<LoginPage> {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: _goldColor,
-            fontSize: 12,
+            fontSize: AppTheme.fontIsiKecil,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.5,
           ),
@@ -341,7 +308,7 @@ class _LoginPageState extends State<LoginPage> {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
-            fontSize: 14,
+            fontSize: AppTheme.fontIsi,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.4,
           ),
@@ -355,18 +322,11 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.fromLTRB(24, 27, 24, 25),
       decoration: BoxDecoration(
         color: _cardColor.withValues(alpha: 0.94),
-        borderRadius: BorderRadius.circular(23),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.28),
-          width: 1,
+          width: 0.5,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.24),
-            blurRadius: 30,
-            offset: const Offset(0, 15),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -385,7 +345,7 @@ class _LoginPageState extends State<LoginPage> {
           const Text(
             'Industri Pariwisata',
             textAlign: TextAlign.center,
-            style: TextStyle(color: _teksBiruMuda, fontSize: 13),
+            style: TextStyle(color: _teksBiruMuda, fontSize: AppTheme.fontIsi),
           ),
           const SizedBox(height: 28),
 
@@ -394,7 +354,7 @@ class _LoginPageState extends State<LoginPage> {
             'Email',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: AppTheme.fontIsi,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -407,7 +367,7 @@ class _LoginPageState extends State<LoginPage> {
             autofillHints: const [AutofillHints.username, AutofillHints.email],
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w500,
             ),
             cursorColor: Colors.white,
@@ -430,7 +390,7 @@ class _LoginPageState extends State<LoginPage> {
             'Password',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 13,
+              fontSize: AppTheme.fontIsi,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -445,7 +405,7 @@ class _LoginPageState extends State<LoginPage> {
             autocorrect: false,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 15,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w500,
             ),
             cursorColor: Colors.white,
@@ -489,18 +449,13 @@ class _LoginPageState extends State<LoginPage> {
 
           // TOMBOL LOGIN
           SizedBox(
-            height: 55,
+            height: 48,
             child: FilledButton(
               onPressed: _isLoading ? null : _login,
               style: FilledButton.styleFrom(
                 backgroundColor: _cyanColor,
                 disabledBackgroundColor: _cyanColor.withValues(alpha: 0.55),
                 foregroundColor: Colors.white,
-                elevation: 8,
-                shadowColor: _cyanColor.withValues(alpha: 0.46),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(13),
-                ),
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
@@ -512,16 +467,15 @@ class _LoginPageState extends State<LoginPage> {
                           SizedBox(
                             width: 21,
                             height: 21,
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2.4,
+                            child: CircularProgressIndicator.adaptive(
+                              backgroundColor: Colors.white,
                             ),
                           ),
                           SizedBox(width: 12),
                           Text(
                             'Memproses...',
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: AppTheme.fontJudulKartu,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -536,7 +490,7 @@ class _LoginPageState extends State<LoginPage> {
                           Text(
                             'Login',
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: AppTheme.fontJudulKartu,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -562,7 +516,7 @@ class _LoginPageState extends State<LoginPage> {
           //         foregroundColor: Colors.white,
           //         side: BorderSide(color: Colors.white.withValues(alpha: 0.6)),
           //         shape: RoundedRectangleBorder(
-          //           borderRadius: BorderRadius.circular(13),
+          //           borderRadius: BorderRadius.circular(10),
           //         ),
           //       ),
           //     ),
@@ -582,7 +536,10 @@ class _LoginPageState extends State<LoginPage> {
                 child: Text(
                   'Gunakan akun yang terdaftar pada sistem I-PAR',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: _teksBiruMuda, fontSize: 11.5),
+                  style: TextStyle(
+                    color: _teksBiruMuda,
+                    fontSize: AppTheme.fontKeterangan,
+                  ),
                 ),
               ),
             ],
@@ -598,7 +555,10 @@ class _LoginPageState extends State<LoginPage> {
         Text(
           'Hak Cipta © 2025 – 2030',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _teksBiruPucat, fontSize: 12),
+          style: TextStyle(
+            color: _teksBiruPucat,
+            fontSize: AppTheme.fontIsiKecil,
+          ),
         ),
         SizedBox(height: 6),
         Text(
@@ -606,7 +566,7 @@ class _LoginPageState extends State<LoginPage> {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Colors.white,
-            fontSize: 12,
+            fontSize: AppTheme.fontIsiKecil,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -614,7 +574,10 @@ class _LoginPageState extends State<LoginPage> {
         Text(
           'Seluruh Hak Cipta Dilindungi',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _teksBiruPucat, fontSize: 11),
+          style: TextStyle(
+            color: _teksBiruPucat,
+            fontSize: AppTheme.fontKeterangan,
+          ),
         ),
       ],
     );

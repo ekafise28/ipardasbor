@@ -11,6 +11,7 @@ import 'package:ipardasbor/shared/ocr/parsing/ocr_parser.dart';
 import 'package:ipardasbor/shared/ocr/parsing/ocr_stability_tracker.dart';
 import 'package:ipardasbor/shared/ocr/services/ocr_frame_converter.dart';
 import 'package:ipardasbor/shared/ocr/services/ocr_visual_rows.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:permission_handler/permission_handler.dart';
 
 /// Buka kamera langsung dengan bingkai pemandu dan deteksi otomatis.
@@ -41,11 +42,7 @@ Future<String?> showOcrLiveCamera(
 /// alur OCR biasa. Tombol ambil foto selalu berfungsi, dengan atau tanpa
 /// deteksi.
 class OcrLiveCameraPage extends StatefulWidget {
-  const OcrLiveCameraPage({
-    super.key,
-    this.targets,
-    this.bidang = 'akomodasi',
-  });
+  const OcrLiveCameraPage({super.key, this.targets, this.bidang = 'akomodasi'});
 
   final Set<OcrFieldType>? targets;
   final String bidang;
@@ -361,9 +358,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
     } on CameraException catch (e) {
       debugPrint('OCR senter gagal: ${e.code} ${e.description}');
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Senter tidak tersedia.')));
+      tampilkanPesan(context, 'Senter tidak tersedia.', sukses: false);
     }
   }
 
@@ -407,9 +402,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
       debugPrint('OCR gagal mengambil foto: ${e.code} ${e.description}');
       if (!mounted) return;
       setState(() => _capturing = false);
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Gagal mengambil foto.')));
+      tampilkanPesan(context, 'Gagal mengambil foto.', sukses: false);
     }
   }
 
@@ -573,7 +566,10 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
                     child: Text(
                       _hint(hasStable),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: AppTheme.fontIsi,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -635,7 +631,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
             type.displayName,
             style: const TextStyle(
               color: Colors.white70,
-              fontSize: 11,
+              fontSize: AppTheme.fontKeterangan,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -644,7 +640,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
             r.value,
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 14,
+              fontSize: AppTheme.fontIsi,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
             ),
@@ -702,7 +698,10 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
               Text(
                 _error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 15),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: AppTheme.fontJudulKartu,
+                ),
               ),
               const SizedBox(height: 20),
               if (_permissionIssue)
@@ -711,10 +710,7 @@ class _OcrLiveCameraPageState extends State<OcrLiveCameraPage>
                   child: const Text('Buka pengaturan'),
                 )
               else
-                FilledButton(
-                  onPressed: _init,
-                  child: const Text('Coba lagi'),
-                ),
+                FilledButton(onPressed: _init, child: const Text('Coba lagi')),
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),

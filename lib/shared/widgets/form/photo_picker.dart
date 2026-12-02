@@ -123,7 +123,7 @@ class _PhotoPickerState extends State<PhotoPicker> {
               '$_total/5 foto dipilih · minimal 1 foto',
               style: TextStyle(
                 color: AppTheme.textSecondary(context),
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
               ),
             ),
           ],

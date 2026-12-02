@@ -13,9 +13,11 @@ import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/utils/csv_export.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart'
     show tampilkanPesan, bukaTautan, salinKeClipboard;
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart'
     show ListSearchField;
-import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
+import 'package:ipardasbor/shared/widgets/list_parts.dart'
+    show TintChip, TwoLineTitle, StripCard;
 import 'package:ipardasbor/shared/widgets/page_states.dart'
     show ConnectionErrorState, EmptyListState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
@@ -201,34 +203,24 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
   }
 
   Future<bool> _konfirmasiBatas() async {
-    final bool? hasil = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Data melebihi batasan'),
-        content: Text(
+    final String? h = await showAppAlert<String>(
+      context,
+      title: 'Data melebihi batasan',
+      message:
           'Data baris melebihi batasan yaitu ${_angka.format(_maksBaris)}. '
           'Untuk mengunduh lebih dari batasan, silakan unduh dari web.',
+      aksi: <AlertAksi<String>>[
+        AlertAksi<String>(
+          label: 'Unduh ${_angka.format(_maksBaris)} baris',
+          value: 'unduh',
+          utama: true,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(ctx).pop(false);
-              bukaTautan(context, _urlWeb().toString());
-            },
-            child: const Text('Buka web'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text('Unduh ${_angka.format(_maksBaris)} baris'),
-          ),
-        ],
-      ),
+        const AlertAksi<String>(label: 'Buka web', value: 'web'),
+        const AlertAksi<String>(label: 'Batal', value: 'batal'),
+      ],
     );
-    return hasil ?? false;
+    if (h == 'web' && mounted) bukaTautan(context, _urlWeb().toString());
+    return h == 'unduh';
   }
 
   Future<PageChunk<PetaPerusahaanItem>> _ambil(int page) async {
@@ -286,22 +278,9 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Daftar Perusahaan',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              '${widget.provinsi} • ${widget.item.kbli}',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: AppTheme.textSecondary(context),
-              ),
-            ),
-          ],
+        title: TwoLineTitle(
+          title: 'Daftar Perusahaan',
+          subtitle: '${widget.provinsi} • ${widget.item.kbli}',
         ),
         actions: [
           if (_mengekspor)
@@ -314,13 +293,13 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
                     const SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       _angka.format(_terunduh),
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: AppTheme.fontIsiKecil,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -397,7 +376,7 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppTheme.textColor(context),
-                fontSize: 13,
+                fontSize: AppTheme.fontIsi,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -437,10 +416,14 @@ class _PetaIndustriPerusahaanPageState extends State<PetaIndustriPerusahaanPage>
 
     return ListView.builder(
       controller: scroll,
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: const EdgeInsets.only(top: 4, bottom: 24),
       itemCount: items.length,
-      itemBuilder: (context, i) =>
-          _PerusahaanCard(item: items[i], angka: _angka, rupiah: _rupiah),
+      itemBuilder: (context, i) => _PerusahaanCard(
+        item: items[i],
+        angka: _angka,
+        rupiah: _rupiah,
+        warna: AppTheme.warnaRisiko(widget.item.risiko),
+      ),
     );
   }
 }
@@ -450,22 +433,18 @@ class _PerusahaanCard extends StatelessWidget {
     required this.item,
     required this.angka,
     required this.rupiah,
+    required this.warna,
   });
 
   final PetaPerusahaanItem item;
   final NumberFormat angka;
   final NumberFormat rupiah;
+  final Color warna;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
+    return StripCard(
+      stripColor: warna,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -493,7 +472,7 @@ class _PerusahaanCard extends StatelessWidget {
                   item.alamat,
                   style: TextStyle(
                     color: AppTheme.textSecondary(context),
-                    fontSize: 12.5,
+                    fontSize: AppTheme.fontIsiKecil,
                     height: 1.35,
                   ),
                 ),
@@ -578,7 +557,10 @@ class _AksiKecil extends StatelessWidget {
       style: TextButton.styleFrom(
         visualDensity: VisualDensity.compact,
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+        textStyle: const TextStyle(
+          fontSize: AppTheme.fontIsiKecil,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

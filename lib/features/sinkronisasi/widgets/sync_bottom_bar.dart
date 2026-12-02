@@ -24,7 +24,9 @@ class SyncBottomBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        border: Border(top: BorderSide(color: AppTheme.border(context))),
+        border: Border(
+          top: BorderSide(color: AppTheme.border(context), width: 0.5),
+        ),
       ),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: SafeArea(
@@ -34,17 +36,12 @@ class SyncBottomBar extends StatelessWidget {
           children: <Widget>[
             SizedBox(
               width: double.infinity,
-              height: 50,
+              height: 48,
               child: FilledButton.icon(
                 onPressed: isSyncing || readyCount == 0 ? null : onSyncAll,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                  foregroundColor: Colors.white,
                   disabledBackgroundColor: AppTheme.surfaceMuted(context),
                   disabledForegroundColor: AppTheme.textMuted,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
                 ),
                 icon: isSyncing
                     ? const SizedBox(
@@ -61,7 +58,7 @@ class SyncBottomBar extends StatelessWidget {
                       ? 'Mengirim data...'
                       : 'Sinkronkan Semua Data Siap ($readyCount)',
                   style: const TextStyle(
-                    fontSize: 14.5,
+                    fontSize: AppTheme.fontIsi,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -73,7 +70,7 @@ class SyncBottomBar extends StatelessWidget {
                 '$draftCount draft belum lengkap tidak ikut dikirim.',
                 style: TextStyle(
                   color: AppTheme.textSecondary(context),
-                  fontSize: 11,
+                  fontSize: AppTheme.fontKeterangan,
                 ),
               ),
             ],

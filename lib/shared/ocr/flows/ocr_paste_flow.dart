@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
+import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
+import 'package:ipardasbor/shared/ocr/parsing/ocr_paste_cleaner.dart';
 import 'package:ipardasbor/shared/ocr/widgets/ocr_result_sheet.dart';
-
-import '../models/ocr_field_type.dart';
-import '../parsing/ocr_paste_cleaner.dart';
-import '../models/ocr_result.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 
 /// Tempel dari clipboard ke satu field, dengan pembersihan otomatis.
 ///
@@ -29,9 +29,16 @@ Future<String?> runPaste(
     return null;
   }
 
-  final List<OcrResult> cands = OcrPasteCleaner.clean(text, type, bidang: bidang);
+  final List<OcrResult> cands = OcrPasteCleaner.clean(
+    text,
+    type,
+    bidang: bidang,
+  );
   if (cands.isEmpty) {
-    _snack(context, 'Tidak ada ${type.displayName} yang ditemukan di clipboard.');
+    _snack(
+      context,
+      'Tidak ada ${type.displayName} yang ditemukan di clipboard.',
+    );
     return null;
   }
 
@@ -58,5 +65,5 @@ Future<String?> runPaste(
 }
 
 void _snack(BuildContext context, String message) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  tampilkanPesan(context, message);
 }

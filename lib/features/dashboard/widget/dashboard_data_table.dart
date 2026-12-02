@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 
 /// Tabel rekap dengan:
 ///  - header yang bisa diketuk untuk mengurutkan (naik/turun),
@@ -141,23 +142,10 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
     return colors[column];
   }
 
-  Widget _rowCountBadge(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceMuted(context),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        '${widget.rows.length} baris',
-        style: TextStyle(
-          color: AppTheme.textSecondary(context),
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
+  Widget _rowCountBadge(BuildContext context) => TintChip(
+    label: '${widget.rows.length} baris',
+    color: AppTheme.textSecondary(context),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -192,8 +180,8 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +193,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
                   widget.title,
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 16,
+                    fontSize: AppTheme.fontJudulKartu,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -266,11 +254,11 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
     );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          border: Border.all(color: borderColor),
-          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: borderColor, width: 0.5),
+          borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,9 +294,9 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
             color: AppTheme.surfaceMuted(context),
             border: Border(
               right: showRightBorder
-                  ? BorderSide(color: AppTheme.border(context))
+                  ? BorderSide(color: AppTheme.border(context), width: 0.5)
                   : BorderSide.none,
-              bottom: BorderSide(color: AppTheme.border(context)),
+              bottom: BorderSide(color: AppTheme.border(context), width: 0.5),
             ),
           ),
           child: Row(
@@ -320,7 +308,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     height: 1.2,
                     color: active
                         ? AppTheme.primaryColor
@@ -357,8 +345,8 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         border: Border(
-          right: BorderSide(color: AppTheme.border(context)),
-          bottom: BorderSide(color: AppTheme.border(context)),
+          right: BorderSide(color: AppTheme.border(context), width: 0.5),
+          bottom: BorderSide(color: AppTheme.border(context), width: 0.5),
         ),
       ),
       child: Text(
@@ -366,7 +354,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 12,
+          fontSize: AppTheme.fontIsiKecil,
           height: 1.25,
           fontWeight: FontWeight.w600,
           color: AppTheme.textColor(context),
@@ -394,7 +382,9 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
       height: _rowHeight,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppTheme.border(context))),
+        border: Border(
+          bottom: BorderSide(color: AppTheme.border(context), width: 0.5),
+        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -403,7 +393,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
           Text(
             display,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
@@ -445,7 +435,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
             'Menampilkan $start-$end dari ${widget.rows.length}',
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
         ),
@@ -459,7 +449,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
           'Hal ${_page + 1} / $_totalPages',
           style: TextStyle(
             color: AppTheme.textColor(context),
-            fontSize: 12.5,
+            fontSize: AppTheme.fontIsiKecil,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -491,10 +481,10 @@ class _PagerButton extends StatelessWidget {
       color: enabled
           ? AppTheme.primaryColor.withValues(alpha: 0.10)
           : AppTheme.surfaceMuted(context),
-      borderRadius: BorderRadius.circular(9),
+      borderRadius: BorderRadius.circular(8),
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(8),
         child: Padding(
           padding: const EdgeInsets.all(6),
           child: Icon(

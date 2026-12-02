@@ -69,7 +69,6 @@ class AuthService {
     // Muat wilayah kewenangan akun yang baru login.
     await WilayahAksesService.instance.refresh(apiClient: _apiClient);
 
-
     // Mengaktifkan kembali handler sesi untuk login yang baru.
     AppNavigator.resetSessionRedirect();
 

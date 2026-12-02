@@ -76,6 +76,7 @@ class _SelBulan extends StatelessWidget {
               color: kosong
                   ? AppTheme.border(context)
                   : AppTheme.primaryColor.withValues(alpha: 0.25),
+              width: 0.5,
             ),
           ),
           child: Column(
@@ -83,7 +84,7 @@ class _SelBulan extends StatelessWidget {
               Text(
                 nama,
                 style: TextStyle(
-                  fontSize: 10.5,
+                  fontSize: AppTheme.fontSumbu,
                   fontWeight: FontWeight.w600,
                   color: AppTheme.textSecondary(context),
                 ),
@@ -92,7 +93,7 @@ class _SelBulan extends StatelessWidget {
               Text(
                 kosong ? '-' : formatRingkas(n.toDouble()),
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   fontWeight: FontWeight.w700,
                   color: kosong
                       ? AppTheme.textMuted

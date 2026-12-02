@@ -1,6 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:ipardasbor/features/pengawasan/oss/models/oss_validasi_result.dart';
+import 'package:ipardasbor/features/pengawasan/oss/pages/oss_form_page.dart'
+    show OssFormPage;
+import 'package:ipardasbor/features/pengawasan/oss/services/oss_service.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/app/app_theme.dart';
@@ -8,12 +14,6 @@ import 'package:ipardasbor/core/constants/kbli_constants.dart';
 import 'package:ipardasbor/shared/ocr/ocr.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-
-import '../../../../core/api/api_client.dart';
-import '../../../../core/network/network_status.dart';
-import '../models/oss_validasi_result.dart';
-import 'oss_form_page.dart';
-import '../services/oss_service.dart';
 
 /// Tahap 1: validasi NIB, KBLI, dan NKU sebelum masuk ke form lanjutan.
 ///
@@ -281,315 +281,313 @@ class _OssValidasiPageState extends State<OssValidasiPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppTheme.scaffoldColorDynamic(context),
-        appBar: AppBar(
-          title: const TwoLineTitle(
-            title: 'Validasi Data OSS',
-            subtitle: 'Periksa NIB, KBLI, dan NKU usaha',
-          ),
+      backgroundColor: AppTheme.scaffoldColorDynamic(context),
+      appBar: AppBar(
+        title: const TwoLineTitle(
+          title: 'Validasi Data OSS',
+          subtitle: 'Periksa NIB, KBLI, dan NKU usaha',
         ),
-        body: Form(
-          key: _key,
-          child: ListView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
-            children: [
-              const OfflineNotice(),
-              Container(
-                padding: const EdgeInsets.all(16),
-                margin: const EdgeInsets.only(bottom: 16),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: AppTheme.formHeaderGradient,
-                  ),
-                  borderRadius: BorderRadius.circular(16),
+      ),
+      body: Form(
+        key: _key,
+        child: ListView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(16, 18, 16, 30),
+          children: [
+            const OfflineNotice(),
+            Container(
+              padding: const EdgeInsets.all(16),
+              margin: const EdgeInsets.only(bottom: 16),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: AppTheme.formHeaderGradient,
                 ),
-                child: const Row(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.shield_outlined, color: Colors.white, size: 34),
+                  SizedBox(width: 13),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Cek NIB, KBLI, dan NKU',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: AppTheme.fontJudulKartu,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Pastikan data sesuai sebelum lanjut ke form pengawasan.',
+                          style: TextStyle(
+                            color: AppTheme.formHeaderText,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (_dariDaftar && widget.namaUsaha != null)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(bottom: 14),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceMuted(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.border(context)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.shield_outlined, color: Colors.white, size: 34),
-                    SizedBox(width: 13),
+                    Text(
+                      widget.namaUsaha!,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.textColor(context),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'NIB, KBLI, dan NKU diisi otomatis dari daftar. Tekan "Cek Validasi" untuk melanjutkan.',
+                      style: TextStyle(
+                        fontSize: AppTheme.fontIsiKecil,
+                        color: AppTheme.textSecondary(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            // OCR: tombol utama (scan semua field). Disembunyikan saat
+            // dibuka dari daftar karena datanya sudah terisi otomatis.
+            if (!_dariDaftar)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: OcrScanMainButton(
+                  onPressed: _submitting
+                      ? null
+                      : () => _scanOcr(OcrFieldType.values.toSet()),
+                ),
+              ),
+            TextFormField(
+              controller: _nkuCtrl,
+              decoration: InputDecoration(
+                labelText: 'NKU *',
+                hintText: 'Contoh: 202210051139546023359',
+                prefixIcon: const Icon(Icons.key_outlined, size: 20),
+                suffixIcon: _ocrSuffix(OcrFieldType.nku),
+              ),
+              keyboardType: TextInputType.number,
+              validator: _requiredValidator,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _nibCtrl,
+              // readOnly: _dariDaftar,
+              decoration: InputDecoration(
+                labelText: 'NIB *',
+                hintText: 'Masukkan NIB',
+                prefixIcon: const Icon(Icons.credit_card_outlined, size: 20),
+                // OCR: ikon scan per field
+                suffixIcon: _ocrSuffix(OcrFieldType.nib),
+              ),
+              keyboardType: TextInputType.number,
+              validator: _requiredValidator,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _kbliCtrl,
+              // readOnly: _dariDaftar,
+              decoration: InputDecoration(
+                labelText: 'KBLI *',
+                hintText: 'Masukkan 5 digit KBLI',
+                prefixIcon: const Icon(Icons.category_outlined, size: 20),
+                // Petunjuk non-blokir: KBLI tetap diterima, hanya memberi tahu petugas.
+                helperText: _kbliDiLuarDaftar
+                    ? 'KBLI di luar daftar bidang ini, akan berstatus tidak valid.'
+                    : null,
+                helperMaxLines: 2,
+                // OCR: ikon scan per field
+                suffixIcon: _ocrSuffix(OcrFieldType.kbli),
+              ),
+              keyboardType: TextInputType.number,
+              maxLength: 5,
+              validator: _kbliValidator,
+              // OCR: logika dipindah ke _syncKbliState
+              onChanged: (_) => _syncKbliState(),
+            ),
+            if (_isKbli55901) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Jenis Usaha KBLI 55901',
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontIsiKecil,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppTheme.scaffoldColorDynamic(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppTheme.primaryColor.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.check_circle_rounded,
+                      color: AppTheme.primaryColor,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Cek NIB, KBLI, dan NKU',
+                          const Text(
+                            'Jasa Manajemen Hotel',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
                               fontWeight: FontWeight.w700,
+                              fontSize: AppTheme.fontIsi,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 2),
                           Text(
-                            'Pastikan data sesuai sebelum lanjut ke form pengawasan.',
+                            'KBLI 55901 otomatis diproses sebagai Manajemen Akomodasi.',
                             style: TextStyle(
-                              color: AppTheme.formHeaderText,
-                              height: 1.35,
+                              color: AppTheme.textSecondary(context),
+                              fontSize: AppTheme.fontKeterangan,
                             ),
                           ),
                         ],
                       ),
                     ),
                   ],
-                ),
-              ),
-              if (_dariDaftar && widget.namaUsaha != null)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  margin: const EdgeInsets.only(bottom: 14),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceMuted(context),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppTheme.border(context)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.namaUsaha!,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textColor(context),
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'NIB, KBLI, dan NKU diisi otomatis dari daftar. Tekan "Cek Validasi" untuk melanjutkan.',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppTheme.textSecondary(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              // OCR: tombol utama (scan semua field). Disembunyikan saat
-              // dibuka dari daftar karena datanya sudah terisi otomatis.
-              if (!_dariDaftar)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: OcrScanMainButton(
-                    onPressed: _submitting
-                        ? null
-                        : () => _scanOcr(OcrFieldType.values.toSet()),
-                  ),
-                ),
-              TextFormField(
-                controller: _nkuCtrl,
-                decoration: InputDecoration(
-                  labelText: 'NKU *',
-                  hintText: 'Contoh: 202210051139546023359',
-                  prefixIcon: const Icon(Icons.key_outlined, size: 20),
-                  suffixIcon: _ocrSuffix(OcrFieldType.nku),
-                ),
-                keyboardType: TextInputType.number,
-                validator: _requiredValidator,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _nibCtrl,
-                // readOnly: _dariDaftar,
-                decoration: InputDecoration(
-                  labelText: 'NIB *',
-                  hintText: 'Masukkan NIB',
-                  prefixIcon: const Icon(Icons.credit_card_outlined, size: 20),
-                  // OCR: ikon scan per field
-                  suffixIcon: _ocrSuffix(OcrFieldType.nib),
-                ),
-                keyboardType: TextInputType.number,
-                validator: _requiredValidator,
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: _kbliCtrl,
-                // readOnly: _dariDaftar,
-                decoration: InputDecoration(
-                  labelText: 'KBLI *',
-                  hintText: 'Masukkan 5 digit KBLI',
-                  prefixIcon: const Icon(Icons.category_outlined, size: 20),
-                  // Petunjuk non-blokir: KBLI tetap diterima, hanya memberi tahu petugas.
-                  helperText: _kbliDiLuarDaftar
-                      ? 'KBLI di luar daftar bidang ini, akan berstatus tidak valid.'
-                      : null,
-                  helperMaxLines: 2,
-                  // OCR: ikon scan per field
-                  suffixIcon: _ocrSuffix(OcrFieldType.kbli),
-                ),
-                keyboardType: TextInputType.number,
-                maxLength: 5,
-                validator: _kbliValidator,
-                // OCR: logika dipindah ke _syncKbliState
-                onChanged: (_) => _syncKbliState(),
-              ),
-              if (_isKbli55901) ...[
-                const SizedBox(height: 4),
-                Text(
-                  'Jenis Usaha KBLI 55901',
-                  style: TextStyle(
-                    color: AppTheme.textColor(context),
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppTheme.scaffoldColorDynamic(context),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppTheme.primaryColor.withValues(alpha: 0.4),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.check_circle_rounded,
-                        color: AppTheme.primaryColor,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Jasa Manajemen Hotel',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'KBLI 55901 otomatis diproses sebagai Manajemen Akomodasi.',
-                              style: TextStyle(
-                                color: AppTheme.textSecondary(context),
-                                fontSize: 11.5,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              if (_isKbli55900) ...[
-                const SizedBox(height: 4),
-                Text(
-                  'Jenis Usaha KBLI 55900 *',
-                  style: TextStyle(
-                    color: AppTheme.textColor(context),
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                PickerFormField<String>(
-                  label: 'Jenis usaha akomodasi lainnya *',
-                  icon: Icons.apartment_outlined,
-                  value: _kbliDesc,
-                  options: <(String, String)>[
-                    for (final String e in _daftarJenisUsaha55900) (e, e),
-                  ],
-                  onChanged: (String? v) => setState(() => _kbliDesc = v),
-                  wajib: true,
-                ),
-              ],
-              if (_submitting)
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surfaceMuted(context),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppTheme.border(context)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              _teksTahap,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.textColor(context),
-                              ),
-                            ),
-                          ),
-                          Text(
-                            '$_detik dtk',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppTheme.primaryColor,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: const LinearProgressIndicator(minHeight: 5),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Proses bisa memakan waktu hingga 30 detik. Jangan tutup halaman ini.',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: AppTheme.textSecondary(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 20),
-              ValueListenableBuilder<bool>(
-                valueListenable: NetworkStatus.instance,
-                builder: (context, offline, _) => SizedBox(
-                  height: 54,
-                  child: FilledButton.icon(
-                    onPressed: (_submitting || offline) ? null : _submit,                    
-                    icon: _submitting
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Icon(
-                            offline
-                                ? Icons.cloud_off_rounded
-                                : Icons.shield_outlined,
-                            color: Colors.white,
-                          ),
-                    label: Text(
-                      _submitting
-                          ? 'Memeriksa... ${_detik}s'
-                          : (offline
-                                ? 'Perlu koneksi internet'
-                                : 'Cek Validasi'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
                 ),
               ),
             ],
-          ),
+            if (_isKbli55900) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Jenis Usaha KBLI 55900 *',
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontIsiKecil,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 8),
+              PickerFormField<String>(
+                label: 'Jenis usaha akomodasi lainnya *',
+                icon: Icons.apartment_outlined,
+                value: _kbliDesc,
+                options: <(String, String)>[
+                  for (final String e in _daftarJenisUsaha55900) (e, e),
+                ],
+                onChanged: (String? v) => setState(() => _kbliDesc = v),
+                wajib: true,
+              ),
+            ],
+            if (_submitting)
+              Container(
+                margin: const EdgeInsets.only(top: 16),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceMuted(context),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppTheme.border(context)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _teksTahap,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.textColor(context),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '$_detik dtk',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: const LinearProgressIndicator(minHeight: 5),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Proses bisa memakan waktu hingga 30 detik. Jangan tutup halaman ini.',
+                      style: TextStyle(
+                        fontSize: AppTheme.fontKeterangan,
+                        color: AppTheme.textSecondary(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 20),
+            ValueListenableBuilder<bool>(
+              valueListenable: NetworkStatus.instance,
+              builder: (context, offline, _) => SizedBox(
+                height: 54,
+                child: FilledButton.icon(
+                  onPressed: (_submitting || offline) ? null : _submit,
+                  icon: _submitting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Icon(
+                          offline
+                              ? Icons.cloud_off_rounded
+                              : Icons.shield_outlined,
+                          color: Colors.white,
+                        ),
+                  label: Text(
+                    _submitting
+                        ? 'Memeriksa... ${_detik}s'
+                        : (offline ? 'Perlu koneksi internet' : 'Cek Validasi'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: AppTheme.fontJudulKartu,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    );
   }
 }

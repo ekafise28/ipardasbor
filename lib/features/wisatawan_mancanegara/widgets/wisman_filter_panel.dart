@@ -2,11 +2,11 @@
 // Nama Pintu. Tiap kolom membuka lembar pilihan ganda (bisa dicari).
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_filter.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
-import '../../../app/app_theme.dart';
-import '../models/wisman_filter.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 
 class WismanFilterPanel extends StatelessWidget {
   const WismanFilterPanel({
@@ -41,15 +41,8 @@ class WismanFilterPanel extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +54,7 @@ class WismanFilterPanel extends StatelessWidget {
                 height: 38,
                 decoration: BoxDecoration(
                   color: AppTheme.primaryColor.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(11),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.tune_rounded,
@@ -78,7 +71,7 @@ class WismanFilterPanel extends StatelessWidget {
                       'Filter Dashboard',
                       style: TextStyle(
                         color: AppTheme.textColor(context),
-                        fontSize: 15,
+                        fontSize: AppTheme.fontJudulKartu,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -87,7 +80,7 @@ class WismanFilterPanel extends StatelessWidget {
                       'Seluruh kartu, grafik, dan tabel mengikuti filter aktif.',
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
-                        fontSize: 11,
+                        fontSize: AppTheme.fontKeterangan,
                       ),
                     ),
                   ],
@@ -164,16 +157,9 @@ class WismanFilterPanel extends StatelessWidget {
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
-            height: 46,
-            child: ElevatedButton.icon(
+            height: 48,
+            child: FilledButton.icon(
               onPressed: loading ? null : onApply,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
               icon: loading
                   ? const SizedBox(
                       width: 16,

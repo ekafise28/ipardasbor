@@ -118,8 +118,7 @@ class _OkupansiTrendChartState extends State<OkupansiTrendChart> {
                   'dari ${widget.totalSeries} deret teratas. Persempit filter '
                   'untuk melihat yang lain.',
                   style: TextStyle(
-                    fontSize: 11.5,
-                    fontStyle: FontStyle.italic,
+                    fontSize: AppTheme.fontKeterangan,
                     color: AppTheme.textSecondary(context),
                   ),
                 ),
@@ -156,7 +155,7 @@ class _OkupansiTrendChartState extends State<OkupansiTrendChart> {
     double interval,
   ) {
     final TextStyle sumbu = TextStyle(
-      fontSize: 10.5,
+      fontSize: AppTheme.fontSumbu,
       color: AppTheme.textSecondary(context),
     );
 
@@ -171,7 +170,7 @@ class _OkupansiTrendChartState extends State<OkupansiTrendChart> {
         drawVerticalLine: false,
         horizontalInterval: interval,
         getDrawingHorizontalLine: (double _) =>
-            FlLine(color: AppTheme.border(context), strokeWidth: 1),
+            FlLine(color: AppTheme.border(context), strokeWidth: 0.5),
       ),
       titlesData: FlTitlesData(
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -218,7 +217,7 @@ class _OkupansiTrendChartState extends State<OkupansiTrendChart> {
           getTooltipItems: (List<LineBarSpot> spots) {
             const TextStyle putih = TextStyle(
               color: Colors.white,
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               fontWeight: FontWeight.w700,
             );
             return <LineTooltipItem?>[

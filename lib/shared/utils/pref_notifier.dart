@@ -36,8 +36,7 @@ abstract class BoolPref extends PrefNotifier<bool> {
   bool get isEnabled => value;
 
   @override
-  bool readFrom(SharedPreferences prefs) =>
-      prefs.getBool(prefsKey) ?? _default;
+  bool readFrom(SharedPreferences prefs) => prefs.getBool(prefsKey) ?? _default;
 
   @override
   Future<void> writeTo(SharedPreferences prefs, bool newValue) =>

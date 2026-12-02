@@ -4,7 +4,7 @@ class RiwayatIdentitas {
     required this.memilikiNib,
     required this.labelNib,
     required this.nib,
-    required this.nku, 
+    required this.nku,
     required this.terdaftarOta,
   });
 
@@ -102,7 +102,8 @@ class RiwayatItem {
       id: (json['id'] as num).toInt(),
       jenis: (json['jenis'] as String?) ?? '-',
       identitas: RiwayatIdentitas.fromJson(
-        (json['identitas'] as Map<String, dynamic>?) ?? const <String, dynamic>{},
+        (json['identitas'] as Map<String, dynamic>?) ??
+            const <String, dynamic>{},
       ),
       namaUsaha: (json['nama_usaha'] as String?) ?? '-',
       lokasi: RiwayatLokasi.fromJson(

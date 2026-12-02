@@ -3,17 +3,17 @@
 // Isi: header status, filter, 3 kartu KPI, 5 grafik + tabel data.
 
 import 'package:flutter/material.dart';
-
-import '../../app/app_theme.dart';
-import '../../core/api/api_client.dart';
-import '../../core/api/api_exception.dart'; // untuk pesanErrorRamah()
-import 'models/rekap_dashboard_data.dart';
-import 'models/rekap_filter.dart';
-import 'services/rekap_service.dart';
-import 'widgets/rekap_charts.dart';
-import 'widgets/rekap_filter_panel.dart';
-import 'widgets/rekap_kpi_cards.dart';
-import '../../../shared/widgets/list_parts.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/models/rekap_dashboard_data.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/models/rekap_filter.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/services/rekap_service.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/widgets/rekap_charts.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/widgets/rekap_filter_panel.dart';
+import 'package:ipardasbor/features/profil_pasar_wisman/widgets/rekap_kpi_cards.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 
 class ProfilPasarWismanPage extends StatefulWidget {
   const ProfilPasarWismanPage({super.key});
@@ -43,12 +43,6 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
     _mulai();
   }
 
-  @override
-  void dispose() {
-    _api.close();
-    super.dispose();
-  }
-
   /// Seperti di web: opsi filter dimuat dulu (tahun terbaru otomatis
   /// terpilih), baru data dashboard.
   Future<void> _mulai() async {
@@ -70,7 +64,6 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
         }
       });
     } catch (e) {
-      debugPrint('Rekap - opsi filter gagal: $e');
       if (!mounted) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Opsi filter belum berhasil dimuat.'),
@@ -87,7 +80,6 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
       if (!mounted || requestId != _requestId) return; // jawaban usang
       setState(() => _data = result);
     } catch (e) {
-      debugPrint('Rekap - dashboard gagal: $e');
       if (!mounted || requestId != _requestId) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Dashboard gagal dimuat. Coba kembali.'),
@@ -115,18 +107,8 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
     _loadDashboard();
   }
 
-  void _showError(String message) {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: AppTheme.danger,
-        ),
-      );
-  }
+  void _showError(String message) =>
+      tampilkanPesan(context, message, sukses: false);
 
   String get _statusText {
     final RekapDashboardData? data = _data;
@@ -142,8 +124,6 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Profil Pasar Wisatawan Mancanegara',
           subtitle: 'Dashboard Wisman Rekap',
@@ -156,7 +136,6 @@ class _ProfilPasarWismanPageState extends State<ProfilPasarWismanPage> {
             if (_loading) const LinearProgressIndicator(minHeight: 3),
             Expanded(
               child: RefreshIndicator.adaptive(
-                color: AppTheme.primaryColor,
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -204,7 +183,7 @@ class _HeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -213,7 +192,7 @@ class _HeroCard extends StatelessWidget {
             'Profil Pasar Wisatawan Mancanegara Berdasar Negara',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 17,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -223,7 +202,7 @@ class _HeroCard extends StatelessWidget {
             'Wisman Rekap.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.85),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
           const SizedBox(height: 12),
@@ -243,7 +222,7 @@ class _HeroCard extends StatelessWidget {
                   status,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

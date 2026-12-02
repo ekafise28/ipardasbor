@@ -1,9 +1,9 @@
+import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-
-import '../models/chart_series.dart';
-import 'dashboard_bar_chart.dart';
-import 'dashboard_data_table.dart';
+import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
+import 'package:ipardasbor/features/dashboard/widget/dashboard_bar_chart.dart';
+import 'package:ipardasbor/features/dashboard/widget/dashboard_data_table.dart';
 
 /// Satu kartu per topik: judul + toggle **Grafik | Tabel**.
 ///
@@ -63,15 +63,8 @@ class _DashboardChartTableCardState extends State<DashboardChartTableCard> {
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +73,7 @@ class _DashboardChartTableCardState extends State<DashboardChartTableCard> {
             widget.title,
             style: TextStyle(
               color: AppTheme.textColor(context),
-              fontSize: 16,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -89,7 +82,7 @@ class _DashboardChartTableCardState extends State<DashboardChartTableCard> {
             widget.subtitle,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               height: 1.35,
             ),
           ),
@@ -150,7 +143,6 @@ class _DashboardChartTableCardState extends State<DashboardChartTableCard> {
   }
 }
 
-/// Toggle dua segmen kecil: Grafik | Tabel.
 class _ViewToggle extends StatelessWidget {
   const _ViewToggle({required this.showTable, required this.onChanged});
 
@@ -159,92 +151,35 @@ class _ViewToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceMuted(context),
-        borderRadius: BorderRadius.circular(11),
-      ),
+    Widget item(String label, IconData icon) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Segment(
-            label: 'Grafik',
-            icon: Icons.bar_chart_rounded,
-            selected: !showTable,
-            onTap: () => onChanged(false),
-          ),
-          _Segment(
-            label: 'Tabel',
-            icon: Icons.table_rows_rounded,
-            selected: showTable,
-            onTap: () => onChanged(true),
+          Icon(icon, size: 16, color: AppTheme.textColor(context)),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyle(
+              color: AppTheme.textColor(context),
+              fontSize: AppTheme.fontIsiKecil,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
     );
-  }
-}
 
-class _Segment extends StatelessWidget {
-  const _Segment({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color accent = isDark ? AppTheme.primaryLight : AppTheme.primaryColor;
-    final Color color = selected ? accent : AppTheme.textSecondary(context);
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(
-            color: selected ? AppTheme.surface(context) : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            boxShadow: selected
-                ? const [
-                    BoxShadow(
-                      color: Color(0x1417243A),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ]
-                : const [],
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 16, color: color),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return CupertinoSlidingSegmentedControl<bool>(
+      groupValue: showTable,
+      backgroundColor: AppTheme.surfaceMuted(context),
+      children: <bool, Widget>{
+        false: item('Grafik', Icons.bar_chart_rounded),
+        true: item('Tabel', Icons.table_rows_rounded),
+      },
+      onValueChanged: (bool? v) {
+        if (v != null) onChanged(v);
+      },
     );
   }
 }

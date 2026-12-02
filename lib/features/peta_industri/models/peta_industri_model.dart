@@ -51,9 +51,7 @@ class PetaIndustriData {
           : const <PetaProvinsi>[],
       totalNasional: asInt(json['total_nasional']),
       tidakTerpetakan: json['tidak_terpetakan'] is List
-          ? (json['tidak_terpetakan'] as List)
-                .map((e) => e.toString())
-                .toList()
+          ? (json['tidak_terpetakan'] as List).map((e) => e.toString()).toList()
           : const <String>[],
     );
   }

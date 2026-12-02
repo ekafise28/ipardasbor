@@ -36,10 +36,7 @@ class ProyekDataItem {
 
   /// "Kab. X, Provinsi Y" untuk baris lokasi di kartu.
   String get lokasi {
-    final List<String> bagian = <String>[
-      ?kabKota,
-      ?provinsi,
-    ];
+    final List<String> bagian = <String>[?kabKota, ?provinsi];
     return bagian.isEmpty ? '-' : bagian.join(', ');
   }
 

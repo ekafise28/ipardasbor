@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../../../app/app_theme.dart';
-import '../../../../core/api/api_exception.dart';
-import '../../authentication/models/auth_user.dart';
-import '../services/profile_service.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_exception.dart' show ApiException;
+import 'package:ipardasbor/features/authentication/models/auth_user.dart';
+import 'package:ipardasbor/features/profile/services/profile_service.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showConfirmSheet;
+import 'package:ipardasbor/shared/widgets/form/form_section.dart'
+    show passwordKuat, PasswordStrengthBox, PasswordMatchIndicator;
 
 /// Halaman untuk mengubah password akun.
 ///
@@ -40,41 +43,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   bool _isSubmitting = false;
   static const int _maxPasswordLength = 32;
 
-  // Aturan kekuatan password.
-  bool get _hasMinLength => _passwordController.text.length >= 8;
-  bool get _hasUppercase => RegExp(r'[A-Z]').hasMatch(_passwordController.text);
-  bool get _hasLowercase => RegExp(r'[a-z]').hasMatch(_passwordController.text);
-  bool get _hasDigit => RegExp(r'[0-9]').hasMatch(_passwordController.text);
-  bool get _hasSymbol => RegExp(
-    r'[!@#\$%^&*(),.?":{}|<>_\-+=\[\];]',
-  ).hasMatch(_passwordController.text);
-  bool get _noSpaces =>
-      _passwordController.text.isNotEmpty &&
-      !_passwordController.text.contains(' ');
-
-  int get _rulesMet => [
-    _hasMinLength,
-    _hasUppercase,
-    _hasLowercase,
-    _hasDigit,
-    _hasSymbol,
-    _noSpaces,
-  ].where((rule) => rule).length;
-
-  List<_RuleItem> get _rules => [
-    _RuleItem('8-32 karakter', _hasMinLength),
-    _RuleItem('1 huruf besar', _hasUppercase),
-    _RuleItem('1 huruf kecil', _hasLowercase),
-    _RuleItem('1 angka', _hasDigit),
-    _RuleItem('1 simbol', _hasSymbol),
-    _RuleItem('Tanpa spasi', _noSpaces),
-  ];
-
-  bool get _isPasswordValid => _rulesMet == 6;
-
   bool get _confirmMatches =>
       _confirmController.text.isNotEmpty &&
       _confirmController.text == _passwordController.text;
+
+  bool get _isPasswordValid => passwordKuat(_passwordController.text);
 
   bool get _canSubmit => _isPasswordValid && _confirmMatches && !_isSubmitting;
 
@@ -84,20 +57,6 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     if (!_isPasswordValid) return 'Lengkapi semua persyaratan password.';
     if (!_confirmMatches) return 'Konfirmasi password belum sama.';
     return null;
-  }
-
-  Color get _strengthColor {
-    if (_passwordController.text.isEmpty) return AppTheme.border(context);
-    if (_rulesMet <= 2) return AppTheme.danger;
-    if (_rulesMet <= 4) return AppTheme.warning;
-    return AppTheme.success;
-  }
-
-  String get _strengthLabel {
-    if (_passwordController.text.isEmpty) return 'Belum diisi';
-    if (_rulesMet <= 2) return 'Lemah';
-    if (_rulesMet <= 4) return 'Sedang';
-    return 'Kuat';
   }
 
   @override
@@ -123,76 +82,14 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           _confirmController.text.isNotEmpty);
 
   Future<void> _confirmDiscard() async {
-    final bool? discard = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: AppTheme.surface(context),
-          surfaceTintColor: AppTheme.surface(context),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          title: Text(
-            'Batalkan perubahan?',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: AppTheme.fontJudulHalaman,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor(context),
-            ),
-          ),
-          content: Text(
-            'Password yang sudah Anda isi tidak akan disimpan.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: AppTheme.fontIsi,
-              height: 1.4,
-              color: AppTheme.textSecondary(context),
-            ),
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-          actions: [
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(dialogContext, false),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.textColor(context),
-                      side: BorderSide(color: AppTheme.border(context)),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Lanjut mengisi'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => Navigator.pop(dialogContext, true),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.danger,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Keluar'),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    final bool keluar = await showConfirmSheet(
+      context,
+      title: 'Batalkan perubahan?',
+      message: const Text('Password yang sudah Anda isi tidak akan disimpan.'),
+      confirmLabel: 'Keluar',
+      cancelLabel: 'Lanjut mengisi',
     );
-
-    if (discard == true && mounted) {
-      Navigator.pop(context);
-    }
+    if (keluar && mounted) Navigator.pop(context);
   }
 
   Future<void> _submit() async {
@@ -217,175 +114,17 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
             ? firstValue.first.toString()
             : firstValue.toString();
       }
-      _showSnackBar(fieldError ?? e.message, isError: true);
+      tampilkanPesan(context, fieldError ?? e.message, sukses: false);
     } catch (e) {
       if (!mounted) return;
-      _showSnackBar(
+      tampilkanPesan(
+        context,
         'Gagal mengubah password. Silakan coba lagi.',
-        isError: true,
+        sukses: false,
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
-  }
-
-  void _showSnackBar(String message, {bool isError = false}) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: isError ? AppTheme.danger : AppTheme.success,
-      ),
-    );
-  }
-
-  Widget _buildStrengthBox() {
-    final bool empty = _passwordController.text.isEmpty;
-    final List<_RuleItem> unmet = _rules
-        .where((_RuleItem r) => !r.isMet)
-        .toList();
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceMuted(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Kekuatan password',
-                style: TextStyle(
-                  color: AppTheme.textColor(context),
-                  fontSize: AppTheme.fontIsiKecil,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                _strengthLabel,
-                style: TextStyle(
-                  color: _strengthColor,
-                  fontSize: AppTheme.fontIsiKecil,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              for (int i = 0; i < 6; i++)
-                Expanded(
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    height: 6,
-                    margin: EdgeInsets.only(right: i == 5 ? 0 : 4),
-                    decoration: BoxDecoration(
-                      color: (!empty && i < _rulesMet)
-                          ? _strengthColor
-                          : AppTheme.border(context),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (!empty && unmet.isEmpty)
-            Row(
-              children: [
-                const Icon(
-                  Icons.check_circle_rounded,
-                  size: 16,
-                  color: AppTheme.success,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'Semua persyaratan terpenuhi',
-                  style: TextStyle(
-                    color: AppTheme.success,
-                    fontSize: AppTheme.fontIsiKecil,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            )
-          else
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: unmet.map(_buildRuleChip).toList(),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRuleChip(_RuleItem item) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.circle_outlined, size: 12, color: AppTheme.textMuted),
-          const SizedBox(width: 5),
-          Text(
-            item.label,
-            style: TextStyle(
-              fontSize: AppTheme.fontKeterangan,
-              color: AppTheme.textSecondary(context),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMatchIndicator() {
-    if (_confirmController.text.isEmpty) {
-      return Row(
-        children: [
-          Icon(Icons.info_outline_rounded, size: 14, color: AppTheme.textMuted),
-          const SizedBox(width: 6),
-          Text(
-            'Masukkan kembali password yang sama.',
-            style: TextStyle(color: AppTheme.textMuted, fontSize: AppTheme.fontKeterangan),
-          ),
-        ],
-      );
-    }
-
-    final bool match = _confirmMatches;
-    final Color color = match ? AppTheme.success : AppTheme.danger;
-
-    return Row(
-      children: [
-        Icon(
-          match ? Icons.check_circle_rounded : Icons.cancel_rounded,
-          size: 14,
-          color: color,
-        ),
-        const SizedBox(width: 6),
-        Text(
-          match ? 'Password cocok' : 'Password belum sama',
-          style: TextStyle(
-            color: color,
-            fontSize: AppTheme.fontKeterangan,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
   }
 
   @override
@@ -399,18 +138,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       child: Scaffold(
         backgroundColor: AppTheme.scaffoldColorDynamic(context),
         appBar: AppBar(
-          backgroundColor: AppTheme.primaryDark,
-          foregroundColor: Colors.white,
-          elevation: 0,
-          scrolledUnderElevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
             onPressed: () => Navigator.maybePop(context),
           ),
-          title: const Text(
-            'Ubah Password',
-            style: TextStyle(fontSize: AppTheme.fontJudulHalaman, fontWeight: FontWeight.w700),
-          ),
+          title: const Text('Ubah Password'),
         ),
         bottomNavigationBar: Container(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -435,7 +167,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 ],
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 48,
                   child: FilledButton.icon(
                     onPressed: _canSubmit ? _submit : null,
                     icon: _isSubmitting
@@ -453,17 +185,6 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           ),
                     label: Text(
                       _isSubmitting ? 'Menyimpan...' : 'Simpan Password',
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.primaryColor,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      textStyle: const TextStyle(
-                        fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w700,
-                      ),
                     ),
                   ),
                 ),
@@ -500,8 +221,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppTheme.surface(context),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppTheme.border(context)),
+                      borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+                      border: Border.all(
+                        color: AppTheme.border(context),
+                        width: 0.5,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -555,7 +279,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                         const SizedBox(height: 14),
 
                         // Kekuatan password
-                        _buildStrengthBox(),
+                        PasswordStrengthBox(password: _passwordController.text),
                         const SizedBox(height: 18),
 
                         // Konfirmasi password
@@ -609,7 +333,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           },
                         ),
                         const SizedBox(height: 6),
-                        _buildMatchIndicator(),
+                        PasswordMatchIndicator(
+                          password: _passwordController.text,
+                          confirm: _confirmController.text,
+                        ),
                       ],
                     ),
                   ),
@@ -735,10 +462,4 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       ),
     );
   }
-}
-
-class _RuleItem {
-  const _RuleItem(this.label, this.isMet);
-  final String label;
-  final bool isMet;
 }

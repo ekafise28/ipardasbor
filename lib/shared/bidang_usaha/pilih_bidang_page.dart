@@ -37,7 +37,10 @@ class PilihBidangPage extends StatelessWidget {
       icon: Icons.restaurant_rounded,
       warna: Color(0xFFF97316),
     ),
-    'kawasan-pariwisata': (icon: Icons.map_outlined, warna: AppTheme.successBright),
+    'kawasan-pariwisata': (
+      icon: Icons.map_outlined,
+      warna: AppTheme.successBright,
+    ),
     'konsultan-pariwisata': (
       icon: Icons.work_outline_rounded,
       warna: Color(0xFF8B3CF0),
@@ -87,8 +90,6 @@ class PilihBidangPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -102,7 +103,10 @@ class PilihBidangPage extends StatelessWidget {
               tujuan == TujuanBidang.oss
                   ? 'Pilih jenis usaha yang akan diverifikasi'
                   : 'Pilih jenis usaha yang akan didata',
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
+              style: const TextStyle(
+                fontSize: AppTheme.fontKeterangan,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ],
         ),
@@ -156,7 +160,7 @@ class PilihBidangPage extends StatelessWidget {
                                 ? 'Buka menu verifikasi'
                                 : 'Buka form pendataan',
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: AppTheme.fontKeterangan,
                               color: AppTheme.textSecondary(context),
                             ),
                           ),

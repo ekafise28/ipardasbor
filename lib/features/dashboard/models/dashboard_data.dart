@@ -168,10 +168,7 @@ class DistrictOption {
   const DistrictOption({required this.id, required this.name});
 
   factory DistrictOption.fromJson(Map<String, dynamic> json) {
-    return DistrictOption(
-      id: asInt(json['id']),
-      name: _asString(json['nama']),
-    );
+    return DistrictOption(id: asInt(json['id']), name: _asString(json['nama']));
   }
 }
 

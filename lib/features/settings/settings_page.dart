@@ -275,7 +275,10 @@ class _SettingsPageState extends State<SettingsPage> {
                         _buildAutoSyncTile(),
                         _buildScreenshotTile(),
                         for (final MenuData menu in _preferenceMenus)
-                          MenuListTile(menu: menu, onTap: () => _openMenu(menu)),
+                          MenuListTile(
+                            menu: menu,
+                            onTap: () => _openMenu(menu),
+                          ),
                       ],
                     ),
                     const SectionLabel('Lainnya'),

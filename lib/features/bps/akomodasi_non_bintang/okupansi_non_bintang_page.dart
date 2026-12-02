@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:ipardasbor/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_data.dart';
+import 'package:ipardasbor/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_filter.dart';
+import 'package:ipardasbor/features/bps/akomodasi_non_bintang/services/okupansi_non_bintang_service.dart';
+import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart';
+import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
@@ -10,12 +16,6 @@ import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show DataProyekSkeleton;
 import 'package:ipardasbor/shared/widgets/tahun_provinsi_filter_sheet.dart';
-
-import 'models/okupansi_non_bintang_data.dart';
-import 'models/okupansi_non_bintang_filter.dart';
-import 'services/okupansi_non_bintang_service.dart';
-import 'widgets/okupansi_non_bintang_card.dart';
-import 'widgets/okupansi_non_bintang_chart.dart';
 
 /// Okupansi Akomodasi Non-Bintang (padanan web /okupansinonbintang, menu BPS).
 /// Satu halaman: grafik batang per provinsi dan tahun, lalu rincian berhalaman.
@@ -80,7 +80,7 @@ class _OkupansiNonBintangPageState extends State<OkupansiNonBintangPage> {
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   void _keRincian() {
@@ -170,8 +170,6 @@ class _OkupansiNonBintangPageState extends State<OkupansiNonBintangPage> {
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Okupansi Akomodasi Non-Bintang',
           subtitle: 'Per provinsi dan tahun',
@@ -238,7 +236,7 @@ class _OkupansiNonBintangPageState extends State<OkupansiNonBintangPage> {
               child: Text(
                 'Tahun terbaru: ${h.tahun.join(', ')}',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTheme.fontIsiKecil,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
@@ -256,7 +254,7 @@ class _OkupansiNonBintangPageState extends State<OkupansiNonBintangPage> {
                   child: Text(
                     'Rincian Data',
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: AppTheme.fontJudulKartu,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
@@ -265,7 +263,7 @@ class _OkupansiNonBintangPageState extends State<OkupansiNonBintangPage> {
                 Text(
                   '${_ctrl.total} data',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     color: AppTheme.textSecondary(context),
                   ),
                 ),

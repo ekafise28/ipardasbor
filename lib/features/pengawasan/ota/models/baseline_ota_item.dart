@@ -80,14 +80,17 @@ class BaselineOtaItem {
   }
 
   factory BaselineOtaItem.fromJson(Map<String, dynamic> json) {
-
     return BaselineOtaItem(
       id: int.parse(json['id'].toString()),
       platformOta: json['platform_ota']?.toString(),
       namaListing: json['nama_listing']?.toString(),
       alamat: json['alamat']?.toString(),
-            provinsiId: json['provinsi_id'] != null ? int.tryParse(json['provinsi_id'].toString()) : null,
-      kabupatenId: json['kabupaten_id'] != null ? int.tryParse(json['kabupaten_id'].toString()) : null,
+      provinsiId: json['provinsi_id'] != null
+          ? int.tryParse(json['provinsi_id'].toString())
+          : null,
+      kabupatenId: json['kabupaten_id'] != null
+          ? int.tryParse(json['kabupaten_id'].toString())
+          : null,
       kabupaten: json['kabupaten']?.toString(),
       kecamatan: json['kecamatan']?.toString(),
       kelurahan: json['kelurahan']?.toString(),
@@ -98,7 +101,8 @@ class BaselineOtaItem {
       scrapedAt: json['scraped_at'] != null
           ? DateTime.tryParse(json['scraped_at'].toString())
           : null,
-      statusVerifikasiRingkas: json['status_verifikasi_ringkas']?.toString() ?? 'BELUM',
+      statusVerifikasiRingkas:
+          json['status_verifikasi_ringkas']?.toString() ?? 'BELUM',
       verifikasiAktif: json['verifikasi_aktif'] is Map
           ? BaselineOtaVerifikasi.fromJson(
               Map<String, dynamic>.from(json['verifikasi_aktif'] as Map),

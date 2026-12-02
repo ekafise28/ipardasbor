@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/ocr/services/ocr_frame_converter.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -470,9 +471,8 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    if (!mounted) return;
+    tampilkanPesan(context, message);
   }
 
   // ---------------------------------------------------------------------
@@ -590,7 +590,7 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
         '${_zoom.toStringAsFixed(1)}x',
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 14,
+          fontSize: AppTheme.fontIsi,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -723,9 +723,8 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
               onTap: () => _toggleLine(i),
               child: Container(
                 decoration: BoxDecoration(
-                  color: (_selected.contains(i) ? _accent : Colors.white).withValues(
-                    alpha: _selected.contains(i) ? 0.35 : 0.12,
-                  ),
+                  color: (_selected.contains(i) ? _accent : Colors.white)
+                      .withValues(alpha: _selected.contains(i) ? 0.35 : 0.12),
                   border: Border.all(
                     color: _selected.contains(i) ? _accent : Colors.white,
                     width: _selected.contains(i) ? 2.5 : 1.2,
@@ -756,7 +755,10 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
               if (_phase == _Phase.frozen && _lines.isNotEmpty)
                 IconButton(
                   onPressed: _copyAll,
-                  icon: const Icon(Icons.copy_all_outlined, color: Colors.white),
+                  icon: const Icon(
+                    Icons.copy_all_outlined,
+                    color: Colors.white,
+                  ),
                   tooltip: 'Salin semua teks',
                 ),
               if (_phase == _Phase.live)
@@ -866,10 +868,12 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
               behavior: HitTestBehavior.opaque,
               onTap: () {},
               child: Material(
-                color: cs.surface,
-                elevation: 12,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(20),
+                color: AppTheme.surface(context),
+                shape: RoundedRectangleBorder(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(14),
+                  ),
+                  side: BorderSide(color: AppTheme.border(context), width: 0.5),
                 ),
                 child: SafeArea(
                   top: false,
@@ -917,7 +921,6 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
                           onChanged: (_) => setState(() => _justCopied = false),
                           decoration: const InputDecoration(
                             isDense: true,
-                            border: OutlineInputBorder(),
                             helperText: 'Bisa diedit sebelum disalin.',
                           ),
                         ),
@@ -961,7 +964,7 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: Colors.white, fontSize: 13),
+        style: const TextStyle(color: Colors.white, fontSize: AppTheme.fontIsi),
       ),
     );
   }
@@ -983,7 +986,10 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
               Text(
                 _error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 15),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: AppTheme.fontJudulKartu,
+                ),
               ),
               const SizedBox(height: 20),
               if (_permissionIssue)
@@ -992,10 +998,7 @@ class _OcrLiveCopyPageState extends State<OcrLiveCopyPage>
                   child: const Text('Buka pengaturan'),
                 )
               else
-                FilledButton(
-                  onPressed: _init,
-                  child: const Text('Coba lagi'),
-                ),
+                FilledButton(onPressed: _init, child: const Text('Coba lagi')),
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),

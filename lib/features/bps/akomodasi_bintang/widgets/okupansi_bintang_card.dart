@@ -41,7 +41,7 @@ class OkupansiBintangCard extends StatelessWidget {
               Text(
                 'Rata-rata',
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
@@ -49,7 +49,7 @@ class OkupansiBintangCard extends StatelessWidget {
               Text(
                 formatPersen(item.rataRata, desimal: 2),
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: AppTheme.fontJudulKartu,
                   fontWeight: FontWeight.w700,
                   color: warna,
                 ),

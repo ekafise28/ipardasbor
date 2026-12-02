@@ -4,16 +4,17 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/app_theme.dart';
-import '../../core/api/api_client.dart';
-import '../../core/api/api_exception.dart'; // untuk pesanErrorRamah()
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart'; // untuk pesanErrorRamah()
 import 'models/okupansi_dashboard_data.dart';
 import 'models/okupansi_filter.dart';
 import 'services/okupansi_service.dart';
 import 'widgets/okupansi_charts.dart';
 import 'widgets/okupansi_filter_panel.dart';
 import 'widgets/okupansi_kpi_cards.dart';
-import '../../../shared/widgets/list_parts.dart';
 
 class OkupansiAkomodasiPage extends StatefulWidget {
   const OkupansiAkomodasiPage({super.key});
@@ -70,7 +71,6 @@ class _OkupansiAkomodasiPageState extends State<OkupansiAkomodasiPage> {
         }
       });
     } catch (e) {
-      debugPrint('Okupansi - opsi filter gagal: $e');
       if (!mounted) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Opsi filter belum berhasil dimuat.'),
@@ -89,7 +89,6 @@ class _OkupansiAkomodasiPageState extends State<OkupansiAkomodasiPage> {
       if (!mounted || requestId != _requestId) return; // jawaban usang
       setState(() => _data = result);
     } catch (e) {
-      debugPrint('Okupansi - dashboard gagal: $e');
       if (!mounted || requestId != _requestId) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Dashboard gagal dimuat. Coba kembali.'),
@@ -117,18 +116,8 @@ class _OkupansiAkomodasiPageState extends State<OkupansiAkomodasiPage> {
     _loadDashboard();
   }
 
-  void _showError(String message) {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: AppTheme.danger,
-        ),
-      );
-  }
+  void _showError(String message) =>
+      tampilkanPesan(context, message, sukses: false);
 
   String get _statusText {
     final OkupansiDashboardData? data = _data;
@@ -144,8 +133,6 @@ class _OkupansiAkomodasiPageState extends State<OkupansiAkomodasiPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Okupansi Akomodasi',
           subtitle: 'Dashboard Operasional',
@@ -158,7 +145,6 @@ class _OkupansiAkomodasiPageState extends State<OkupansiAkomodasiPage> {
             if (_loading) const LinearProgressIndicator(minHeight: 3),
             Expanded(
               child: RefreshIndicator.adaptive(
-                color: AppTheme.primaryColor,
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -207,7 +193,7 @@ class _HeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,7 +202,7 @@ class _HeroCard extends StatelessWidget {
             'Okupansi Hotel Bintang Nasional',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 17,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -226,7 +212,7 @@ class _HeroCard extends StatelessWidget {
             'waktu dan provinsi.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.85),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
           const SizedBox(height: 12),
@@ -246,7 +232,7 @@ class _HeroCard extends StatelessWidget {
                   status,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

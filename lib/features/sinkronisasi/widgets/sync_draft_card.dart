@@ -3,6 +3,8 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/draft_completeness.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_local_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart'
+    show StripCard, TintChip;
 
 /// Ikon tiap bagian form, urutannya sama dengan
 /// [DraftCompletenessChecker.checkModules].
@@ -40,14 +42,8 @@ class SyncDraftCard extends StatelessWidget {
   Widget build(BuildContext context) {
     const Color draftColor = AppTheme.neutralGrey;
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
-      clipBehavior: Clip.antiAlias,
+    return StripCard(
+      stripColor: draftColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -57,7 +53,7 @@ class SyncDraftCard extends StatelessWidget {
             child: InkWell(
               onTap: onToggleExpand,
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(
                   children: <Widget>[
                     Container(
@@ -69,7 +65,7 @@ class SyncDraftCard extends StatelessWidget {
                           draftColor,
                           AppTheme.menuTentangBg,
                         ),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(
                         Icons.edit_note_rounded,
@@ -105,24 +101,7 @@ class SyncDraftCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: draftColor.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        'DRAFT',
-                        style: TextStyle(
-                          color: draftColor,
-                          fontSize: AppTheme.fontKeterangan,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ),
+                    TintChip(label: 'DRAFT', color: draftColor),
                     AnimatedRotation(
                       turns: expanded ? 0.5 : 0,
                       duration: const Duration(milliseconds: 180),
@@ -139,17 +118,12 @@ class SyncDraftCard extends StatelessWidget {
           ),
           // Isi hanya dibangun saat terbuka, supaya pemeriksaan kelengkapan
           // tidak jalan untuk draft yang tertutup.
-          AnimatedSize(
-            duration: const Duration(milliseconds: 180),
-            alignment: Alignment.topCenter,
-            child: expanded
-                ? _DraftBody(
-                    data: data,
-                    onOpenDetail: onOpenDetail,
-                    onContinue: onContinue,
-                  )
-                : const SizedBox(width: double.infinity),
-          ),
+          if (expanded)
+            _DraftBody(
+              data: data,
+              onOpenDetail: onOpenDetail,
+              onContinue: onContinue,
+            ),
         ],
       ),
     );
@@ -182,9 +156,12 @@ class _DraftBody extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: 12),
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: AppTheme.border(context))),
+        border: Border(
+          top: BorderSide(color: AppTheme.border(context), width: 0.5),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +183,7 @@ class _DraftBody extends StatelessWidget {
                 style: TextStyle(
                   color: progressColor,
                   fontSize: AppTheme.fontIsi,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -278,14 +255,6 @@ class _DraftBody extends StatelessWidget {
             width: double.infinity,
             child: FilledButton.icon(
               onPressed: onContinue,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.primaryDark,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(13),
-                ),
-              ),
               icon: const Icon(Icons.edit_rounded, size: 18),
               label: const Text(
                 'Lanjutkan Isi Formulir',
@@ -301,7 +270,7 @@ class _DraftBody extends StatelessWidget {
                 foregroundColor: AppTheme.textSecondary(context),
               ),
               icon: const Icon(Icons.info_outline_rounded, size: 16),
-              label: const Text('Lihat Detail', style: TextStyle(fontSize: AppTheme.fontIsiKecil)),
+              label: const Text('Lihat Detail'),
             ),
           ),
         ],
@@ -342,7 +311,7 @@ class _ModuleRow extends StatelessWidget {
                 AppTheme.menuKeamananBg,
               )
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -379,7 +348,7 @@ class _ModuleRow extends StatelessWidget {
                   style: TextStyle(
                     color: lengkap
                         ? AppTheme.textSecondary(context)
-                        : AppTheme.warning,
+                        : AppTheme.tintForeground(context, AppTheme.warning),
                     fontSize: AppTheme.fontKeterangan,
                     height: 1.3,
                   ),

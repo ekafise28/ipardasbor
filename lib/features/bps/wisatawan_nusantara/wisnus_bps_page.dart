@@ -4,9 +4,14 @@ import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart'
     show catatanBulanTerakhir;
 import 'package:ipardasbor/features/bps/shared/widgets/wisatawan_trend_chart.dart';
+import 'package:ipardasbor/features/bps/wisatawan_nusantara/models/wisnus_bps_data.dart';
+import 'package:ipardasbor/features/bps/wisatawan_nusantara/models/wisnus_bps_filter.dart';
+import 'package:ipardasbor/features/bps/wisatawan_nusantara/services/wisnus_bps_service.dart';
+import 'package:ipardasbor/features/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart'
     show PaginationBar;
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
@@ -14,11 +19,6 @@ import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show DataProyekSkeleton;
 import 'package:ipardasbor/shared/widgets/tahun_provinsi_filter_sheet.dart';
-
-import 'models/wisnus_bps_data.dart';
-import 'models/wisnus_bps_filter.dart';
-import 'services/wisnus_bps_service.dart';
-import 'widgets/wisnus_bps_card.dart';
 
 /// Wisatawan Nusantara (padanan web /wisnus, menu BPS). Satu halaman:
 /// grafik garis per bulan, lalu rincian per provinsi dan tahun.
@@ -84,7 +84,7 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   void _keRincian() {
@@ -171,13 +171,12 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
   /// Catatan di bawah legenda grafik: bulan terakhir yang punya data, dan
   /// alasan INDONESIA tidak digambar bila ada provinsi lain.
   String? _catatanGrafik(WisnusBpsResult h) {
+    final String? bulan = catatanBulanTerakhir(h.bulanTerakhir);
     final List<String> bagian = <String>[
       if (h.nasionalTidakIkut)
         'Angka INDONESIA tidak ikut grafik karena jauh lebih besar dari '
             'provinsi; lihat di rincian.',
-      ?(catatanBulanTerakhir(h.bulanTerakhir) == null
-          ? null
-          : 'Data ${catatanBulanTerakhir(h.bulanTerakhir)}'),
+      if (bulan != null) 'Data $bulan',
     ];
     return bagian.isEmpty ? null : bagian.join('\n');
   }
@@ -188,8 +187,6 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Wisatawan Nusantara',
           subtitle: 'Per provinsi dan bulan',
@@ -264,7 +261,7 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
               child: Text(
                 'Tahun terbaru: ${h.tahun.join(', ')}',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTheme.fontIsiKecil,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
@@ -288,7 +285,7 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
                   child: Text(
                     'Rekap per Provinsi',
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: AppTheme.fontJudulKartu,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
@@ -297,7 +294,7 @@ class _WisnusBpsPageState extends State<WisnusBpsPage> {
                 Text(
                   '${_ctrl.total} data',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     color: AppTheme.textSecondary(context),
                   ),
                 ),

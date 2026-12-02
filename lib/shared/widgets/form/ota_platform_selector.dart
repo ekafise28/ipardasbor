@@ -115,9 +115,7 @@ class _OtaPlatformSelectorState extends State<OtaPlatformSelector> {
                       Icons.edit_outlined,
                     ),
                     validator: (String? v) =>
-                        (v == null || v.trim().isEmpty)
-                        ? 'Wajib diisi.'
-                        : null,
+                        (v == null || v.trim().isEmpty) ? 'Wajib diisi.' : null,
                     onChanged: widget.onLainnyaChanged,
                   ),
                 ),
@@ -132,8 +130,7 @@ class _OtaPlatformSelectorState extends State<OtaPlatformSelector> {
                     Icons.link_rounded,
                   ),
                   keyboardType: TextInputType.url,
-                  validator: (String? v) =>
-                      FormValidators.url(v, wajib: true),
+                  validator: (String? v) => FormValidators.url(v, wajib: true),
                   onChanged: (String v) => _setUrl(entry.key, v),
                 ),
               ),

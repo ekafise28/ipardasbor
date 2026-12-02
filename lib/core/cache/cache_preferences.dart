@@ -49,4 +49,3 @@ class CachePreferences extends ChangeNotifier {
     await prefs.setInt(_kMaxDays, value);
   }
 }
-

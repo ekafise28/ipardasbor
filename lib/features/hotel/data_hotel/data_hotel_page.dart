@@ -8,14 +8,16 @@ import 'package:ipardasbor/features/hotel/data_hotel/pages/hotel_form_pages.dart
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show DataProyekSkeleton;
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import 'models/hotel_filter.dart';
 import 'models/hotel_item.dart';
 import 'models/hotel_page_result.dart';
@@ -120,7 +122,7 @@ class _DataHotelPageState extends State<DataHotelPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   /* ---------- filter & pencarian ---------- */
@@ -213,34 +215,24 @@ class _DataHotelPageState extends State<DataHotelPage>
       ),
     );
     if (ok != true || !mounted) return;
-    _snack(
+    tampilkanPesan(
+      context,
       item == null
           ? 'Data hotel berhasil ditambahkan.'
           : 'Data hotel berhasil diperbarui.',
+      sukses: true,
     );
     _ctrl.reload(showLoading: false);
   }
 
   Future<void> _konfirmasiHapus(BuildContext sheet, HotelItem h) async {
-    final bool? yakin = await showDialog<bool>(
-      context: sheet,
-      builder: (BuildContext d) => AlertDialog(
-        title: const Text('Hapus data hotel?'),
-        content: Text('"${h.namaHotel}" akan dihapus permanen.'),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(d).pop(false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppTheme.danger),
-            onPressed: () => Navigator.of(d).pop(true),
-            child: const Text('Hapus'),
-          ),
-        ],
-      ),
+    final bool yakin = await showConfirmSheet(
+      sheet,
+      title: 'Hapus data hotel?',
+      message: Text('"${h.namaHotel}" akan dihapus permanen.'),
+      confirmLabel: 'Hapus',
     );
-    if (yakin != true) return;
+    if (!yakin) return;
 
     try {
       await _service.remove(h.id);
@@ -250,7 +242,7 @@ class _DataHotelPageState extends State<DataHotelPage>
     }
     if (sheet.mounted) Navigator.of(sheet).pop();
     if (!mounted) return;
-    _snack('Data hotel berhasil dihapus.');
+    tampilkanPesan(context, 'Data hotel berhasil dihapus.', sukses: true);
     _ctrl.reload(showLoading: false);
   }
   /* ---------- tampilan ---------- */
@@ -275,8 +267,6 @@ class _DataHotelPageState extends State<DataHotelPage>
       floatingActionButton: buildBackToTopFab(),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Data Hotel',
           subtitle: 'Hotel, karyawan, dan kapasitas',
@@ -420,7 +410,6 @@ class _AksiAdmin extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               foregroundColor: AppTheme.danger,
               side: BorderSide(color: AppTheme.danger.withValues(alpha: 0.5)),
-              minimumSize: const Size.fromHeight(46),
             ),
           ),
         ),
@@ -430,9 +419,6 @@ class _AksiAdmin extends StatelessWidget {
             onPressed: bisaUbah ? onUbah : null,
             icon: const Icon(Icons.edit_outlined, size: 18),
             label: const Text('Ubah'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(46),
-            ),
           ),
         ),
       ],

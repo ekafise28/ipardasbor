@@ -36,6 +36,7 @@ class LegendChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: aktif ? warna : AppTheme.border(context),
+              width: 0.5,
             ),
           ),
           child: Row(
@@ -56,7 +57,7 @@ class LegendChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: AppTheme.fontKeterangan,
                     fontWeight: FontWeight.w700,
                     decoration: aktif ? null : TextDecoration.lineThrough,
                     color: aktif

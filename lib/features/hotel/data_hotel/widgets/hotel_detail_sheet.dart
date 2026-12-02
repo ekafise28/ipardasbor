@@ -92,7 +92,7 @@ class _DetailIsiState extends State<_DetailIsi> {
         Text(
           h.namaHotel,
           style: TextStyle(
-            fontSize: 17,
+            fontSize: AppTheme.fontJudulKartu,
             fontWeight: FontWeight.w700,
             height: 1.25,
             color: AppTheme.textColor(context),
@@ -125,7 +125,7 @@ class _DetailIsiState extends State<_DetailIsi> {
                   child: Text(
                     'Detail lengkap gagal dimuat.',
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       color: AppTheme.textSecondary(context),
                     ),
                   ),

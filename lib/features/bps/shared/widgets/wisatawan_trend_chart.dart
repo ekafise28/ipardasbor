@@ -161,7 +161,7 @@ class _WisatawanTrendChartState extends State<WisatawanTrendChart> {
     double interval,
   ) {
     final TextStyle sumbu = TextStyle(
-      fontSize: 10.5,
+      fontSize: AppTheme.fontSumbu,
       color: AppTheme.textSecondary(context),
     );
 
@@ -176,7 +176,7 @@ class _WisatawanTrendChartState extends State<WisatawanTrendChart> {
         drawVerticalLine: false,
         horizontalInterval: interval,
         getDrawingHorizontalLine: (double _) =>
-            FlLine(color: AppTheme.border(context), strokeWidth: 1),
+            FlLine(color: AppTheme.border(context), strokeWidth: 0.5),
       ),
       titlesData: FlTitlesData(
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -223,7 +223,7 @@ class _WisatawanTrendChartState extends State<WisatawanTrendChart> {
           getTooltipItems: (List<LineBarSpot> spots) {
             const TextStyle putih = TextStyle(
               color: Colors.white,
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               fontWeight: FontWeight.w700,
             );
             return <LineTooltipItem?>[
@@ -269,8 +269,7 @@ class _Catatan extends StatelessWidget {
       child: Text(
         teks,
         style: TextStyle(
-          fontSize: 11.5,
-          fontStyle: FontStyle.italic,
+          fontSize: AppTheme.fontKeterangan,
           color: AppTheme.textSecondary(context),
         ),
       ),

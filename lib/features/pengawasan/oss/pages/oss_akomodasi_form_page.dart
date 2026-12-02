@@ -182,7 +182,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
             SizedBox(
               width: double.infinity,
               height: 48,
-              child: OutlinedButton.icon(                
+              child: OutlinedButton.icon(
                 onPressed: _tambahAkomodasi,
                 icon: const Icon(Icons.add),
                 label: const Text(
@@ -195,7 +195,7 @@ class _AkomodasiFormPageState extends State<AkomodasiFormPage> {
             SizedBox(
               height: 54,
               child: FilledButton.icon(
-                onPressed: _submit,                
+                onPressed: _submit,
                 icon: const Icon(
                   Icons.rate_review_outlined,
                   color: Colors.white,

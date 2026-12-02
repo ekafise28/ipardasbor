@@ -37,14 +37,21 @@ class _HotelProvinsiChartState extends State<HotelProvinsiChart> {
   @override
   Widget build(BuildContext context) {
     final List<HotelChartPoint> data = widget.data;
-    final int totalHotel = data.fold(0, (int a, HotelChartPoint e) => a + e.value);
-    final int maks = data.isEmpty ? 1 : data.map((HotelChartPoint e) => e.value).reduce(math.max);
+    final int totalHotel = data.fold(
+      0,
+      (int a, HotelChartPoint e) => a + e.value,
+    );
+    final int maks = data.isEmpty
+        ? 1
+        : data.map((HotelChartPoint e) => e.value).reduce(math.max);
 
     final List<HotelChartPoint> tampil = _semua
         ? data
         : <HotelChartPoint>[
             for (int i = 0; i < data.length; i++)
-              if (i < widget.batasAwal || widget.selected.contains(data[i].label)) data[i],
+              if (i < widget.batasAwal ||
+                  widget.selected.contains(data[i].label))
+                data[i],
           ];
     final bool bisaLipat = data.length > widget.batasAwal;
     final bool adaPilihan = widget.selected.isNotEmpty;
@@ -75,8 +82,7 @@ class _HotelProvinsiChartState extends State<HotelProvinsiChart> {
                         child: Text(
                           'Ketuk batang untuk memfilter daftar',
                           style: TextStyle(
-                            fontSize: 11.5,
-                            fontStyle: FontStyle.italic,
+                            fontSize: AppTheme.fontKeterangan,
                             color: AppTheme.textSecondary(context),
                           ),
                         ),
@@ -109,7 +115,9 @@ class _HotelProvinsiChartState extends State<HotelProvinsiChart> {
                     child: TextButton.icon(
                       onPressed: () => setState(() => _semua = !_semua),
                       icon: Icon(
-                        _semua ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                        _semua
+                            ? Icons.expand_less_rounded
+                            : Icons.expand_more_rounded,
                         size: 20,
                       ),
                       label: Text(
@@ -145,7 +153,9 @@ class _BarRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color warna = AppTheme.primaryColor.withValues(alpha: redup ? 0.30 : 1);
+    final Color warna = AppTheme.primaryColor.withValues(
+      alpha: redup ? 0.30 : 1,
+    );
 
     return Semantics(
       button: true,
@@ -162,7 +172,11 @@ class _BarRow extends StatelessWidget {
               Row(
                 children: <Widget>[
                   if (aktif) ...<Widget>[
-                    const Icon(Icons.check_circle_rounded, size: 15, color: AppTheme.primaryColor),
+                    const Icon(
+                      Icons.check_circle_rounded,
+                      size: 15,
+                      color: AppTheme.primaryColor,
+                    ),
                     const SizedBox(width: 5),
                   ],
                   Expanded(
@@ -171,7 +185,7 @@ class _BarRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTheme.fontIsi,
                         fontWeight: aktif ? FontWeight.w700 : FontWeight.w600,
                         color: AppTheme.textColor(context),
                       ),
@@ -181,9 +195,11 @@ class _BarRow extends StatelessWidget {
                   Text(
                     formatNumber(value),
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: AppTheme.fontIsi,
                       fontWeight: FontWeight.w700,
-                      color: aktif ? AppTheme.primaryColor : AppTheme.textColor(context),
+                      color: aktif
+                          ? AppTheme.primaryColor
+                          : AppTheme.textColor(context),
                     ),
                   ),
                 ],
@@ -197,13 +213,17 @@ class _BarRow extends StatelessWidget {
                   color: AppTheme.surfaceMuted(context),
                   alignment: Alignment.centerLeft,
                   child: TweenAnimationBuilder<double>(
-                    tween: Tween<double>(begin: 0, end: fraction.clamp(0.0, 1.0)),
+                    tween: Tween<double>(
+                      begin: 0,
+                      end: fraction.clamp(0.0, 1.0),
+                    ),
                     duration: const Duration(milliseconds: 450),
                     curve: Curves.easeOutCubic,
-                    builder: (BuildContext context, double f, _) => FractionallySizedBox(
-                      widthFactor: value == 0 ? 0 : math.max(f, 0.02),
-                      child: Container(color: warna),
-                    ),
+                    builder: (BuildContext context, double f, _) =>
+                        FractionallySizedBox(
+                          widthFactor: value == 0 ? 0 : math.max(f, 0.02),
+                          child: Container(color: warna),
+                        ),
                   ),
                 ),
               ),

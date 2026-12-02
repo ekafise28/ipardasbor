@@ -12,11 +12,16 @@ class DataHotelService {
   final ApiClient _api;
 
   Map<String, dynamic> _data(dynamic r) {
-    final Map<String, dynamic> body = r is Map<String, dynamic> ? r : <String, dynamic>{};
+    final Map<String, dynamic> body = r is Map<String, dynamic>
+        ? r
+        : <String, dynamic>{};
     return (body['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
   }
 
-  Future<HotelPageResult> fetch({required HotelFilter filter, int page = 1}) async {
+  Future<HotelPageResult> fetch({
+    required HotelFilter filter,
+    int page = 1,
+  }) async {
     final dynamic r = await _api.get(
       ApiEndpoints.dataHotel,
       queryParameters: filter.toQueryParameters(page),

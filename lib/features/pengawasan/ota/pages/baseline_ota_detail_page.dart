@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:ipardasbor/features/pengawasan/ota/models/baseline_ota_item.dart';
+import 'package:ipardasbor/features/pengawasan/ota/widgets/baseline_ota_card.dart'
+    show
+        OtaPlatformChip,
+        OtaStatusBadge,
+        OtaSudahDiverifikasiBox,
+        OtaVerifButton;
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-
-import '../../../../app/app_theme.dart';
-import '../models/baseline_ota_item.dart';
-import '../widgets/baseline_ota_card.dart';
-import '../../../../core/network/network_status.dart';
 
 /// Pilihan verifikasi yang dikembalikan halaman detail ke halaman daftar.
 enum BaselineOtaAksi { adaNib, tidakAda, tidakTahu }
@@ -31,15 +35,7 @@ class BaselineOtaDetailPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        title: const Text(
-          'Detail Listing',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-      ),
+      appBar: AppBar(title: const Text('Detail Listing')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
@@ -52,7 +48,7 @@ class BaselineOtaDetailPage extends StatelessWidget {
                   adaNama ? item.namaListing! : '(Tanpa nama listing)',
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 19,
+                    fontSize: AppTheme.fontJudulHalaman,
                     fontWeight: FontWeight.w700,
                     height: 1.25,
                   ),
@@ -71,7 +67,7 @@ class BaselineOtaDetailPage extends StatelessWidget {
                       const Text(
                         'Koordinat tidak tersedia',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: AppTheme.fontIsiKecil,
                           color: AppTheme.amber,
                         ),
                       ),
@@ -195,7 +191,10 @@ class BaselineOtaDetailPage extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppTheme.surface(context),
                     border: Border(
-                      top: BorderSide(color: AppTheme.border(context)),
+                      top: BorderSide(
+                        color: AppTheme.border(context),
+                        width: 0.5,
+                      ),
                     ),
                   ),
                   child: SafeArea(

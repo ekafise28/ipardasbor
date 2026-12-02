@@ -8,6 +8,7 @@ import 'package:ipardasbor/shared/ocr/pages/ocr_live_camera_page.dart';
 import 'package:ipardasbor/shared/ocr/pages/ocr_live_copy_page.dart';
 import 'package:ipardasbor/shared/ocr/services/ocr_service.dart';
 import 'package:ipardasbor/shared/ocr/widgets/ocr_result_sheet.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
 /// Sumber gambar yang ditawarkan ke pengguna. [camera] membuka layar kamera
@@ -162,27 +163,15 @@ Future<OcrScanResult?> _scanWithLoading(
   String bidang,
 ) async {
   unawaited(
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => const PopScope(
+    showAppAlert<void>(
+      context,
+      title: 'Membaca teks...',
+      aksi: const <AlertAksi<void>>[],
+      content: const PopScope(
         canPop: false,
-        child: Dialog(
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                SizedBox(width: 14),
-                Text('Membaca teks...'),
-              ],
-            ),
-          ),
+        child: Padding(
+          padding: EdgeInsets.only(top: 12),
+          child: Center(child: CircularProgressIndicator.adaptive()),
         ),
       ),
     ),
@@ -201,5 +190,5 @@ Future<OcrScanResult?> _scanWithLoading(
 }
 
 void _snack(BuildContext context, String message) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  tampilkanPesan(context, message);
 }

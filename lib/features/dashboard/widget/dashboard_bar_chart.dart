@@ -1,8 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-
-import '../models/chart_series.dart';
+import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
 
 class DashboardBarChart extends StatelessWidget {
   final String title;
@@ -46,15 +45,8 @@ class DashboardBarChart extends StatelessWidget {
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +55,7 @@ class DashboardBarChart extends StatelessWidget {
             title,
             style: TextStyle(
               color: AppTheme.textColor(context),
-              fontSize: 16,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -72,7 +64,7 @@ class DashboardBarChart extends StatelessWidget {
             subtitle,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               height: 1.35,
             ),
           ),
@@ -109,7 +101,7 @@ class DashboardBarChart extends StatelessWidget {
                       '$seriesName: ${rod.toY.toInt()}',
                       const TextStyle(
                         color: Colors.white,
-                        fontSize: 11,
+                        fontSize: AppTheme.fontKeterangan,
                         fontWeight: FontWeight.w600,
                       ),
                     );
@@ -131,7 +123,7 @@ class DashboardBarChart extends StatelessWidget {
                       value.toInt().toString(),
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
-                        fontSize: 10,
+                        fontSize: AppTheme.fontSumbu,
                       ),
                     ),
                   ),
@@ -153,7 +145,7 @@ class DashboardBarChart extends StatelessWidget {
                             data.labels[index],
                             style: TextStyle(
                               color: AppTheme.textSecondary(context),
-                              fontSize: 9,
+                              fontSize: AppTheme.fontMikro,
                             ),
                           ),
                         ),
@@ -167,7 +159,7 @@ class DashboardBarChart extends StatelessWidget {
                 drawVerticalLine: false,
                 horizontalInterval: maxY == 0 ? 1 : maxY / 4,
                 getDrawingHorizontalLine: (value) =>
-                    FlLine(color: AppTheme.border(context), strokeWidth: 1),
+                    FlLine(color: AppTheme.border(context), strokeWidth: 0.5),
               ),
               borderData: FlBorderData(show: false),
               barGroups: List.generate(data.labels.length, (index) {
@@ -209,7 +201,7 @@ class DashboardBarChart extends StatelessWidget {
               s.name,
               style: TextStyle(
                 color: AppTheme.textColor(context),
-                fontSize: 11,
+                fontSize: AppTheme.fontKeterangan,
                 fontWeight: FontWeight.w600,
               ),
             ),

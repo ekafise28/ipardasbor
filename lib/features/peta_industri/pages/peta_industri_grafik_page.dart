@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
-import 'package:ipardasbor/shared/widgets/list_filters.dart' show StatusFilterOption, StatusFilterBar;
+import 'package:ipardasbor/shared/widgets/list_filters.dart'
+    show StatusFilterOption, StatusFilterBar;
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart'
     show EmptyListState, ConnectionErrorState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show GrafikSkeleton;
@@ -83,22 +85,9 @@ class _PetaIndustriGrafikPageState extends State<PetaIndustriGrafikPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Grafik Risiko Proyek',
-              style: TextStyle(fontSize: AppTheme.fontJudulKartu, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              widget.provinsi,
-              style: TextStyle(
-                fontSize: AppTheme.fontIsiKecil,
-                fontWeight: FontWeight.w500,
-                color: AppTheme.textSecondary(context),
-              ),
-            ),
-          ],
+        title: TwoLineTitle(
+          title: 'Grafik Risiko Proyek',
+          subtitle: widget.provinsi,
         ),
       ),
       body: _buildBody(),
@@ -237,7 +226,7 @@ class _KategoriHeader extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: AppTheme.border(context), width: 2),
+            bottom: BorderSide(color: AppTheme.border(context), width: 0.5),
           ),
         ),
         child: Row(
@@ -325,8 +314,11 @@ class _KbliCardState extends State<_KbliCard> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: AppTheme.surface(context),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppTheme.border(context)),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+                    border: Border.all(
+                      color: AppTheme.border(context),
+                      width: 0.5,
+                    ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

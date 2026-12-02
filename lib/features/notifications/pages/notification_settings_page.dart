@@ -82,7 +82,11 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     if (konfirmasi) {
       await NotificationService.instance.deleteAll();
       if (mounted) {
-        tampilkanPesan(context, 'Semua notifikasi telah dihapus.', sukses: true);
+        tampilkanPesan(
+          context,
+          'Semua notifikasi telah dihapus.',
+          sukses: true,
+        );
       }
     }
   }
@@ -149,8 +153,9 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                         await NotificationLocalService.instance
                             .cancelDraftLingeringReminder();
                       }
-                      await NotificationStatusBarController.instance
-                          .setEnabled(v);
+                      await NotificationStatusBarController.instance.setEnabled(
+                        v,
+                      );
                     },
                   ),
                 ),

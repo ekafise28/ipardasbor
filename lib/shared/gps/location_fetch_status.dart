@@ -15,5 +15,5 @@ enum LocationSource {
   tersimpanTanpaInternet,
   tersimpanSinyalLemah,
   cacheManual,
-  tersimpanLayananNonaktif
+  tersimpanLayananNonaktif,
 }

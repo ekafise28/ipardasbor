@@ -68,23 +68,20 @@ class OssProyekPageResult {
   factory OssProyekPageResult.fromJson(Map<String, dynamic> json) {
     List<RegionOption> opsi(dynamic raw) {
       return ((raw as List<dynamic>?) ?? const <dynamic>[])
-          .map(
-            (dynamic e) => RegionOption.fromJson(e as Map<String, dynamic>),
-          )
+          .map((dynamic e) => RegionOption.fromJson(e as Map<String, dynamic>))
           .toList(growable: false);
     }
 
     final Map<String, dynamic> provinsi =
-        (json['provinsi'] as Map<String, dynamic>?) ?? const <String, dynamic>{};
+        (json['provinsi'] as Map<String, dynamic>?) ??
+        const <String, dynamic>{};
     final Map<String, dynamic> filterOpsi =
         (json['filter_opsi'] as Map<String, dynamic>?) ??
         const <String, dynamic>{};
 
     return OssProyekPageResult(
       items: ((json['items'] as List<dynamic>?) ?? const <dynamic>[])
-          .map(
-            (dynamic e) => OssProyekItem.fromJson(e as Map<String, dynamic>),
-          )
+          .map((dynamic e) => OssProyekItem.fromJson(e as Map<String, dynamic>))
           .toList(),
       pagination: RiwayatPagination.fromJson(
         (json['pagination'] as Map<String, dynamic>?) ??

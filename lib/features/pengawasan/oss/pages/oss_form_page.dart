@@ -1,7 +1,12 @@
+import 'package:ipardasbor/core/api/api_client.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
-import 'package:ipardasbor/features/pengawasan/non_oss/non_oss_form_page.dart';
+import 'package:ipardasbor/features/pengawasan/oss/models/oss_form_data.dart';
+import 'package:ipardasbor/features/pengawasan/oss/models/oss_validasi_result.dart';
+import 'package:ipardasbor/features/pengawasan/oss/services/oss_service.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
+import 'package:ipardasbor/shared/region/models/region_option.dart';
+import 'package:ipardasbor/shared/region/services/region_service.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,19 +23,12 @@ import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/form/form_section.dart';
 import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
+import 'package:ipardasbor/shared/widgets/form/location_picker.dart'
+    show LocationPicker;
+import 'package:ipardasbor/shared/widgets/form/ota_platform_selector.dart';
+import 'package:ipardasbor/shared/widgets/form/photo_picker.dart';
+import 'package:ipardasbor/shared/widgets/form/status_ketidaksesuaian_selector.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-
-import '../../../../core/api/api_client.dart';
-import '../../../../shared/region/models/region_option.dart';
-import '../../../../shared/region/services/region_service.dart';
-import '../../../../shared/widgets/form/location_picker.dart';
-import '../../../../shared/widgets/form/photo_picker.dart';
-
-import '../models/oss_form_data.dart';
-import '../models/oss_validasi_result.dart';
-import '../services/oss_service.dart';
-import '../../../../shared/widgets/form/ota_platform_selector.dart';
-import '../../../../shared/widgets/form/status_ketidaksesuaian_selector.dart';
 
 /// Tahap 2: form lanjutan validasi OSS, dibuka setelah [OssValidasiPage]
 /// mengembalikan [OssValidasiResult].
@@ -175,7 +173,6 @@ class _OssFormPageState extends State<OssFormPage>
   @override
   void dispose() {
     disposeGpsCapture();
-    _api.close();
     _namaPemilikCtrl.dispose();
     _namaBrandCtrl.dispose();
     _npwpdCtrl.dispose();
@@ -590,21 +587,13 @@ class _OssFormPageState extends State<OssFormPage>
       if (!mounted) return;
       setState(() => _saving = false);
 
-      await showDialog<void>(
-        context: context,
-        builder: (c) => AlertDialog(
-          icon: const Icon(Icons.check_circle, color: Colors.green, size: 52),
-          title: const Text('Berhasil'),
-          content: const Text(
-            'Data pengawasan OSS berhasil disimpan ke server.',
-          ),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(c),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
+      await showAppAlert<void>(
+        context,
+        title: 'Berhasil',
+        message: 'Data pengawasan OSS berhasil disimpan ke server.',
+        aksi: const <AlertAksi<void>>[
+          AlertAksi<void>(label: 'OK', utama: true),
+        ],
       );
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
@@ -651,7 +640,7 @@ class _OssFormPageState extends State<OssFormPage>
                   child: Icon(
                     Icons.edit_note_rounded,
                     size: 20,
-                    color: AppTheme.amberDark
+                    color: AppTheme.amberDark,
                   ),
                 )
               : null,
@@ -783,8 +772,8 @@ class _OssFormPageState extends State<OssFormPage>
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: AppTheme.scaffoldColorDynamic(context),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Row(
         children: [
@@ -1173,23 +1162,21 @@ class _OssFormPageState extends State<OssFormPage>
                           ),
                         ),
                       SizedBox(
-                        height: 54,
+                        height: 48,
                         child: FilledButton.icon(
-                          onPressed: _saving ? null : _submit,                          
+                          onPressed: _saving ? null : _submit,
                           icon: _saving
                               ? const SizedBox(
                                   width: 20,
                                   height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
+                                  child: CircularProgressIndicator.adaptive(
+                                    backgroundColor: Colors.white,
                                   ),
                                 )
                               : Icon(
                                   _isManajemenAkomodasi
                                       ? Icons.arrow_forward_rounded
                                       : Icons.cloud_upload_rounded,
-                                  color: Colors.white,
                                 ),
                           label: Text(
                             _saving
@@ -1204,7 +1191,6 @@ class _OssFormPageState extends State<OssFormPage>
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: AppTheme.fontJudulKartu,
-                              color: Colors.white,
                             ),
                           ),
                         ),

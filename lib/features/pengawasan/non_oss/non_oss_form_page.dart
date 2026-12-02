@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -1199,7 +1198,7 @@ class _NonOssFormPageState extends State<NonOssFormPage>
                   SizedBox(
                     height: 54,
                     child: FilledButton.icon(
-                      onPressed: _saving ? null : _submit,                      
+                      onPressed: _saving ? null : _submit,
                       icon: _saving
                           ? const SizedBox(
                               width: 20,
@@ -1243,64 +1242,6 @@ class _RequiredCheck {
   final _Section section;
   final bool hasError;
   _RequiredCheck(this.section, this.hasError);
-}
-
-/// Pilihan 2-3 opsi bergaya iOS (segmented control) dengan label di atas.
-class ChoiceField<T extends Object> extends StatelessWidget {
-  const ChoiceField({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.choices,
-    required this.onChanged,
-  });
-
-  final String label;
-  final T value;
-  final Map<T, String> choices;
-  final ValueChanged<T> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          label,
-          style: TextStyle(
-            color: AppTheme.textColor(context),
-            fontSize: AppTheme.fontIsiKecil,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 9),
-        SizedBox(
-          width: double.infinity,
-          child: CupertinoSlidingSegmentedControl<T>(
-            groupValue: choices.containsKey(value) ? value : null,
-            backgroundColor: AppTheme.surfaceMuted(context),
-            children: <T, Widget>{
-              for (final MapEntry<T, String> e in choices.entries)
-                e.key: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    e.value,
-                    style: TextStyle(
-                      fontSize: AppTheme.fontIsiKecil,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.textColor(context),
-                    ),
-                  ),
-                ),
-            },
-            onValueChanged: (T? v) {
-              if (v != null) onChanged(v);
-            },
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 enum _BackAction { discard, cancel, saveDraft }

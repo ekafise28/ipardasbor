@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_local_data.dart';
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_formatters.dart'
+    show
+        jenisProdukLabel,
+        jenisUsahaLabel,
+        tanggalPengawasanOf,
+        alamatOf,
+        hasGps;
 import 'package:ipardasbor/shared/utils/formatters.dart';
-
-import 'sync_formatters.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 /// Kartu satu data yang siap dikirim (status PENDING) atau yang gagal
 /// terkirim (FAILED). Selalu terbuka, tanpa expand.
@@ -35,14 +41,8 @@ class SyncReadyCard extends StatelessWidget {
     final String? produk = jenisProdukLabel(data, produkLabels);
     final int jumlahFoto = data.photoPaths.length;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-      ),
+    return StripCard(
+      stripColor: statusColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -57,11 +57,11 @@ class SyncReadyCard extends StatelessWidget {
                     AppTheme.primaryColor,
                     AppTheme.menuDashboardBg,
                   ),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.storefront_rounded,
-                  color: AppTheme.primaryColor,
+                  color: Color.fromARGB(255, 75, 79, 83),
                   size: 22,
                 ),
               ),
@@ -73,23 +73,18 @@ class SyncReadyCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppTheme.textColor(context),
-                    fontSize: 15,
+                    fontSize: AppTheme.fontJudulKartu,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
               const SizedBox(width: 8),
-              _StatusChip(label: statusLabel, color: statusColor),
+              TintChip(label: statusLabel, color: statusColor, titik: true),
             ],
           ),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
+          MutedPanel(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppTheme.surfaceMuted(context),
-              borderRadius: BorderRadius.circular(14),
-            ),
             child: Column(
               children: <Widget>[
                 _InfoRow(label: 'Jenis', value: jenisUsahaLabel(data)),
@@ -112,7 +107,10 @@ class SyncReadyCard extends StatelessWidget {
                 label: '$jumlahFoto Foto',
               ),
               if (hasGps(data))
-                const _MiniInfo(icon: Icons.gps_fixed_rounded, label: 'Ada GPS'),
+                const _MiniInfo(
+                  icon: Icons.gps_fixed_rounded,
+                  label: 'Ada GPS',
+                ),
             ],
           ),
           if (failed && data.lastError != null) ...<Widget>[
@@ -126,7 +124,7 @@ class SyncReadyCard extends StatelessWidget {
                   AppTheme.danger,
                   AppTheme.dangerBackground,
                 ),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10), // 12 -> 10
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,9 +140,13 @@ class SyncReadyCard extends StatelessWidget {
                       data.lastError!,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppTheme.danger,
-                        fontSize: 11.5,
+                      style: TextStyle(
+                        // "const" dihapus
+                        color: AppTheme.tintForeground(
+                          context,
+                          AppTheme.danger,
+                        ), // sebelumnya AppTheme.danger
+                        fontSize: AppTheme.fontKeterangan,
                         height: 1.3,
                       ),
                     ),
@@ -159,14 +161,6 @@ class SyncReadyCard extends StatelessWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: onOpenDetail,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppTheme.primaryColor,
-                    side: BorderSide(color: AppTheme.border(context)),
-                    padding: const EdgeInsets.symmetric(vertical: 11),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   icon: const Icon(Icons.visibility_outlined, size: 18),
                   label: const Text('Lihat Detail'),
                 ),
@@ -175,14 +169,6 @@ class SyncReadyCard extends StatelessWidget {
               Expanded(
                 child: FilledButton.icon(
                   onPressed: syncing ? null : onSync,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.primaryColor,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 11),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   icon: syncing
                       ? const SizedBox(
                           width: 16,
@@ -197,43 +183,6 @@ class SyncReadyCard extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 10,
-              fontWeight: FontWeight.w900,
-            ),
           ),
         ],
       ),
@@ -261,7 +210,7 @@ class _InfoRow extends StatelessWidget {
               label,
               style: TextStyle(
                 color: AppTheme.textSecondary(context),
-                fontSize: 11.5,
+                fontSize: AppTheme.fontKeterangan,
               ),
             ),
           ),
@@ -273,7 +222,7 @@ class _InfoRow extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppTheme.textColor(context),
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -301,7 +250,7 @@ class _MiniInfo extends StatelessWidget {
           label,
           style: TextStyle(
             color: AppTheme.textSecondary(context),
-            fontSize: 11.5,
+            fontSize: AppTheme.fontKeterangan,
           ),
         ),
       ],

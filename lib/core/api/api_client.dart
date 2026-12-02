@@ -13,7 +13,7 @@ import '../cache/api_cache.dart';
 import '../cache/cache_status.dart';
 
 class ApiClient {
-    ApiClient({http.Client? client})
+  ApiClient({http.Client? client})
     : _client = client ?? http.Client(),
       _isShared = false;
 

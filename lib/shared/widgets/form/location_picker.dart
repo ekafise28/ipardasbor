@@ -70,7 +70,7 @@ class LocationPicker extends StatelessWidget {
                   _pesanStatus(hasLocation),
                   style: TextStyle(
                     color: AppTheme.textSecondary(context),
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -228,7 +228,7 @@ class _CountdownBadge extends StatelessWidget {
       child: Text(
         '${sisaDetik}s',
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: AppTheme.fontIsiKecil,
           fontWeight: FontWeight.w700,
           color: AppTheme.success,
         ),
@@ -267,7 +267,7 @@ class _Coordinate extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppTheme.textColor(context),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -336,7 +336,7 @@ class _SumberBadge extends StatelessWidget {
             child: Text(
               pesan,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: AppTheme.fontKeterangan,
                 fontWeight: FontWeight.w600,
                 color: warna,
                 height: 1.3,

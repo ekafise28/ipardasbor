@@ -56,7 +56,9 @@ class IndustriPariwisataService {
 
   /// Daftar kabupaten/kota milik satu provinsi.
   Future<List<IndustriOption>> fetchKota(String provinsiId) async {
-    final dynamic json = await _api.get(ApiEndpoints.dashboardPariwisataKota(provinsiId));
+    final dynamic json = await _api.get(
+      ApiEndpoints.dashboardPariwisataKota(provinsiId),
+    );
 
     // Server bisa membalas langsung berupa list, atau dibungkus {"data": [...]}.
     final List<dynamic> rows = json is List

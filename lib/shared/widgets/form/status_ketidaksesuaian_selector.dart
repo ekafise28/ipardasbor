@@ -97,7 +97,7 @@ class StatusKetidaksesuaianSelector extends StatelessWidget {
                 AppTheme.primaryColor,
               ),
               labelStyle: TextStyle(
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
                 fontWeight: FontWeight.w700,
                 color: checked
                     ? AppTheme.tintForeground(context, AppTheme.primaryColor)

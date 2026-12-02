@@ -43,9 +43,10 @@ class HotelPageResult {
   final List<HotelChartPoint> chart;
 
   factory HotelPageResult.fromJson(Map<String, dynamic> j) {
-    List<Map<String, dynamic>> daftar(dynamic v) => (v as List<dynamic>? ?? const <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .toList();
+    List<Map<String, dynamic>> daftar(dynamic v) =>
+        (v as List<dynamic>? ?? const <dynamic>[])
+            .whereType<Map<String, dynamic>>()
+            .toList();
 
     return HotelPageResult(
       items: daftar(j['items']).map(HotelItem.fromJson).toList(),
@@ -53,10 +54,12 @@ class HotelPageResult {
         (j['pagination'] as Map<String, dynamic>?) ?? <String, dynamic>{},
       ),
       chart: daftar(j['chart'])
-          .map((Map<String, dynamic> e) => HotelChartPoint(
-                '${e['label'] ?? ''}',
-                (e['value'] as num?)?.toInt() ?? 0,
-              ))
+          .map(
+            (Map<String, dynamic> e) => HotelChartPoint(
+              '${e['label'] ?? ''}',
+              (e['value'] as num?)?.toInt() ?? 0,
+            ),
+          )
           .toList(),
     );
   }

@@ -3,17 +3,17 @@
 // Isi: header status, filter, 3 kartu KPI, 6 grafik + tabel data.
 
 import 'package:flutter/material.dart';
-
-import '../../app/app_theme.dart';
-import '../../core/api/api_client.dart';
-import '../../core/api/api_exception.dart'; // untuk pesanErrorRamah()
-import 'models/wisman_dashboard_data.dart';
-import 'models/wisman_filter.dart';
-import 'services/wisman_service.dart';
-import 'widgets/wisman_charts.dart';
-import 'widgets/wisman_filter_panel.dart';
-import 'widgets/wisman_kpi_cards.dart';
-import '../../../shared/widgets/list_parts.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_filter.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/services/wisman_service.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_charts.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_filter_panel.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 
 class WisatawanMancanegaraPage extends StatefulWidget {
   const WisatawanMancanegaraPage({super.key});
@@ -44,12 +44,6 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
     _mulai();
   }
 
-  @override
-  void dispose() {
-    _api.close();
-    super.dispose();
-  }
-
   /// Seperti di web: opsi filter dimuat dulu (tahun terbaru otomatis
   /// terpilih), baru data dashboard.
   Future<void> _mulai() async {
@@ -71,7 +65,6 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
         }
       });
     } catch (e) {
-      debugPrint('Wisman - opsi filter gagal: $e');
       if (!mounted) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Opsi filter belum berhasil dimuat.'),
@@ -88,7 +81,6 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
       if (!mounted || requestId != _requestId) return; // jawaban usang
       setState(() => _data = result);
     } catch (e) {
-      debugPrint('Wisman - dashboard gagal: $e');
       if (!mounted || requestId != _requestId) return;
       _showError(
         pesanErrorRamah(e, fallback: 'Dashboard gagal dimuat. Coba kembali.'),
@@ -116,18 +108,8 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
     _loadDashboard();
   }
 
-  void _showError(String message) {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: AppTheme.danger,
-        ),
-      );
-  }
+  void _showError(String message) =>
+      tampilkanPesan(context, message, sukses: false);
 
   String get _statusText {
     final WismanDashboardData? data = _data;
@@ -143,8 +125,6 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Wisatawan Mancanegara',
           subtitle: 'Dashboard Operasional',
@@ -157,7 +137,6 @@ class _WisatawanMancanegaraPageState extends State<WisatawanMancanegaraPage> {
             if (_loading) const LinearProgressIndicator(minHeight: 3),
             Expanded(
               child: RefreshIndicator.adaptive(
-                color: AppTheme.primaryColor,
                 onRefresh: _refresh,
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -206,7 +185,7 @@ class _HeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -215,7 +194,7 @@ class _HeroCard extends StatelessWidget {
             'Kunjungan Wisatawan Mancanegara berdasar pintu masuk',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 17,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -225,7 +204,7 @@ class _HeroCard extends StatelessWidget {
             'berdasarkan pintu masuk.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.85),
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
             ),
           ),
           const SizedBox(height: 12),
@@ -245,7 +224,7 @@ class _HeroCard extends StatelessWidget {
                   status,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

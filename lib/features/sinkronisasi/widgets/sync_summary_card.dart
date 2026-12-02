@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 
 /// Kartu ringkasan di puncak halaman Sinkronisasi: jumlah data yang siap
 /// dikirim dan jumlah draft yang belum lengkap.
@@ -32,15 +33,8 @@ class SyncSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x1218273D),
-            blurRadius: 24,
-            offset: Offset(0, 9),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +47,7 @@ class SyncSummaryCard extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: AppTheme.brandGradient,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
                   Icons.cloud_sync_rounded,
@@ -70,7 +64,7 @@ class SyncSummaryCard extends StatelessWidget {
                       'Ringkasan Antrean',
                       style: TextStyle(
                         color: AppTheme.textColor(context),
-                        fontSize: 16,
+                        fontSize: AppTheme.fontJudulKartu,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -82,7 +76,7 @@ class SyncSummaryCard extends StatelessWidget {
                                 '$draftCount formulir belum lengkap.',
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
-                        fontSize: 12,
+                        fontSize: AppTheme.fontIsiKecil,
                         height: 1.3,
                       ),
                     ),
@@ -91,28 +85,7 @@ class SyncSummaryCard extends StatelessWidget {
               ),
               if (!isLoading) ...<Widget>[
                 const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppTheme.tintBackground(
-                      context,
-                      AppTheme.primaryColor,
-                      AppTheme.menuDashboardBg,
-                    ),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    '$total Berkas',
-                    style: const TextStyle(
-                      color: AppTheme.primaryColor,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
+                TintChip(label: '$total Berkas', color: AppTheme.primaryColor),
               ],
             ],
           ),
@@ -183,7 +156,7 @@ class _SummaryBox extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
       decoration: BoxDecoration(
         color: AppTheme.tintBackground(context, color, lightBackground),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,7 +168,7 @@ class _SummaryBox extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: AppTheme.textSecondary(context),
-                    fontSize: 11.5,
+                    fontSize: AppTheme.fontKeterangan,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -213,7 +186,7 @@ class _SummaryBox extends StatelessWidget {
                   color: AppTheme.textColor(context),
                   fontSize: 28,
                   height: 1,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(width: 6),
@@ -226,7 +199,7 @@ class _SummaryBox extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: color,
-                      fontSize: 11,
+                      fontSize: AppTheme.fontKeterangan,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -239,7 +212,7 @@ class _SummaryBox extends StatelessWidget {
             description,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 11,
+              fontSize: AppTheme.fontKeterangan,
               height: 1.3,
             ),
           ),

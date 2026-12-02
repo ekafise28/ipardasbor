@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
-import '../../../shared/widgets/skeleton.dart';
+import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import '../models/okupansi_dashboard_data.dart';
 
 class OkupansiKpiCards extends StatelessWidget {
@@ -134,7 +134,7 @@ class _KpiCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: <Widget>[
@@ -178,7 +178,7 @@ class _KpiCard extends StatelessWidget {
                   detail,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.80),
-                    fontSize: 11,
+                    fontSize: AppTheme.fontKeterangan,
                   ),
                 ),
               ],
@@ -201,7 +201,7 @@ class OkupansiKpiSkeleton extends StatelessWidget {
         children: <Widget>[
           for (int i = 0; i < 4; i++) ...<Widget>[
             if (i > 0) const SizedBox(height: 12),
-            const SkeletonBox(height: 110, radius: 18),
+            const SkeletonBox(height: 110, radius: 16),
           ],
         ],
       ),

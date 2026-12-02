@@ -59,5 +59,7 @@ String lastSyncLabel(DateTime? waktu) {
       lokal.month == sekarang.month &&
       lokal.day == sekarang.day;
 
-  return hariIni ? 'Hari ini, $jam' : '${lokal.day} ${bulanSingkat[lokal.month - 1]}, $jam';
+  return hariIni
+      ? 'Hari ini, $jam'
+      : '${lokal.day} ${bulanSingkat[lokal.month - 1]}, $jam';
 }

@@ -54,7 +54,8 @@ class NotificationService {
 
     final bool statusBarAktif = NotificationStatusBarController.instance.value;
     final bool kejadianSeketika =
-        type == NotificationType.syncFailed || type == NotificationType.syncSuccess;
+        type == NotificationType.syncFailed ||
+        type == NotificationType.syncSuccess;
 
     if (statusBarAktif && kejadianSeketika) {
       await NotificationLocalService.instance.showNow(
@@ -148,8 +149,9 @@ class NotificationService {
     if (uid == null) return;
 
     final Database db = await AppDatabase.instance.database;
-    final String cutoff =
-        DateTime.now().subtract(Duration(days: days)).toIso8601String();
+    final String cutoff = DateTime.now()
+        .subtract(Duration(days: days))
+        .toIso8601String();
 
     await db.delete(
       table,

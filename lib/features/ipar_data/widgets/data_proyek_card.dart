@@ -64,7 +64,10 @@ class DataProyekCard extends StatelessWidget {
             runSpacing: 6,
             children: <Widget>[
               if (item.statusModal != null)
-                TintChip(label: item.statusModal!, color: AppTheme.primaryColor),
+                TintChip(
+                  label: item.statusModal!,
+                  color: AppTheme.primaryColor,
+                ),
               if (item.skalaUsaha != null)
                 TintChip(
                   label: item.skalaUsaha!,

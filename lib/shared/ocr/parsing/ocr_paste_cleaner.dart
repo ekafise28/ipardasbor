@@ -51,7 +51,11 @@ class OcrPasteCleaner {
         const [];
   }
 
-  static List<OcrWarning> _warnings(OcrFieldType type, String v, String bidang) {
+  static List<OcrWarning> _warnings(
+    OcrFieldType type,
+    String v,
+    String bidang,
+  ) {
     final List<OcrWarning> w = [];
     if (v.length != type.expectedLength) w.add(OcrWarning.unusualLength);
     if (type == OcrFieldType.kbli &&

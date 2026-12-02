@@ -6,14 +6,12 @@
 //   4. Komposisi Kewarganegaraan   (donat)
 //   5. 10 Pintu Masuk Terbesar     (batang horizontal)
 
-import 'dart:async';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
 import '../../../shared/widgets/skeleton.dart';
 import '../models/rekap_dashboard_data.dart';
 
@@ -236,15 +234,8 @@ class _ChartCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +269,14 @@ class _ChartCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              _CopyButton(textBuilder: _tsv),
+              TextButton.icon(
+                onPressed: () => salinKeClipboard(context, _tsv(), 'Tabel'),
+                icon: const Icon(Icons.content_paste_rounded, size: 15),
+                label: const Text('Salin'),
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 13),
@@ -403,7 +401,10 @@ class _LineView extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       labels[i],
-                      style: TextStyle(color: muted, fontSize: AppTheme.fontMikro),
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: AppTheme.fontMikro,
+                      ),
                     ),
                   );
                 },
@@ -415,7 +416,7 @@ class _LineView extends StatelessWidget {
             drawVerticalLine: false,
             horizontalInterval: interval,
             getDrawingHorizontalLine: (double value) =>
-                FlLine(color: AppTheme.border(context), strokeWidth: 1),
+                FlLine(color: AppTheme.border(context), strokeWidth: 0.5),
           ),
           borderData: FlBorderData(show: false),
           lineBarsData: <LineChartBarData>[
@@ -774,8 +775,8 @@ class _GridTable extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: border),
-        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: border, width: 0.5),
+        borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
@@ -817,87 +818,18 @@ class _GridTable extends StatelessWidget {
                               decoration: BoxDecoration(
                                 border: i == rows.length - 1
                                     ? null
-                                    : Border(bottom: BorderSide(color: border)),
+                                    : Border(
+                                        bottom: BorderSide(
+                                          color: border,
+                                          width: 0.5,
+                                        ),
+                                      ),
                               ),
                               child: baris(rows[i], styleIsi),
                             ),
                         ],
                       ),
                     ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CopyButton extends StatefulWidget {
-  const _CopyButton({required this.textBuilder});
-
-  final String Function() textBuilder;
-
-  @override
-  State<_CopyButton> createState() => _CopyButtonState();
-}
-
-class _CopyButtonState extends State<_CopyButton> {
-  bool _copied = false;
-  Timer? _timer;
-
-  Future<void> _copy() async {
-    await Clipboard.setData(ClipboardData(text: widget.textBuilder()));
-    if (!mounted) return;
-    setState(() => _copied = true);
-    _timer?.cancel();
-    _timer = Timer(const Duration(milliseconds: 1800), () {
-      if (mounted) setState(() => _copied = false);
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final Color warnaTeks = _copied ? Colors.white : AppTheme.primaryColor;
-
-    return InkWell(
-      borderRadius: BorderRadius.circular(9),
-      onTap: _copy,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 34),
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-        decoration: BoxDecoration(
-          color: _copied
-              ? AppTheme.success
-              : AppTheme.primaryColor.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(9),
-          border: Border.all(
-            color: _copied
-                ? AppTheme.success
-                : AppTheme.primaryColor.withValues(alpha: 0.25),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              _copied ? Icons.check_rounded : Icons.content_paste_rounded,
-              size: 14,
-              color: warnaTeks,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              _copied ? 'Tersalin' : 'Salin',
-              style: TextStyle(
-                color: warnaTeks,
-                fontSize: AppTheme.fontSumbu,
-                fontWeight: FontWeight.w700,
-              ),
             ),
           ],
         ),
@@ -921,7 +853,7 @@ class RekapChartSkeleton extends StatelessWidget {
           for (int i = 0; i < 2; i++) ...<Widget>[
             if (i > 0) const SizedBox(height: 14),
             SkeletonCard(
-              radius: 18,
+              radius: 12,
               padding: const EdgeInsets.all(18),
               margin: EdgeInsets.zero,
               child: const Column(
@@ -933,7 +865,7 @@ class RekapChartSkeleton extends StatelessWidget {
                   SizedBox(height: 16),
                   SkeletonBox(height: 190, radius: 14),
                   SizedBox(height: 16),
-                  SkeletonBox(height: 70, radius: 12),
+                  SkeletonBox(height: 70, radius: 10),
                 ],
               ),
             ),

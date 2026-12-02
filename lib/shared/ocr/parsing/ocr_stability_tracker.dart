@@ -29,9 +29,7 @@ class OcrStabilityTracker {
     Map<OcrFieldType, List<OcrResult>> frame,
   ) {
     for (final MapEntry<OcrFieldType, List<OcrResult>> e in frame.entries) {
-      final Map<String, OcrResult> seen = {
-        for (final r in e.value) r.value: r,
-      };
+      final Map<String, OcrResult> seen = {for (final r in e.value) r.value: r};
       final Map<String, _Entry> entries = _entries.putIfAbsent(e.key, () => {});
 
       for (final MapEntry<String, OcrResult> s in seen.entries) {

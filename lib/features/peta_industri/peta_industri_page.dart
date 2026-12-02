@@ -136,10 +136,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Peta Industri',
-          style: TextStyle(fontWeight: FontWeight.w700),
-        ),
+        title: const Text('Peta Industri'),
         actions: [
           IconButton(
             tooltip: 'Daftar provinsi',
@@ -310,6 +307,7 @@ class _PetaIndustriPageState extends State<PetaIndustriPage>
 
     final PetaProvinsi? dipilih = await showAppSheet<PetaProvinsi>(
       context,
+      showDragHandle: true,
       useSafeArea: true,
       builder: (_) =>
           _DaftarProvinsiSheet(daftar: data.provinsi, angka: _angka),
@@ -589,17 +587,6 @@ class _DaftarProvinsiSheetState extends State<_DaftarProvinsiSheet> {
         maxChildSize: 0.95,
         builder: (context, scrollCtrl) => Column(
           children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(top: 12, bottom: 12),
-                decoration: BoxDecoration(
-                  color: AppTheme.border(context),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: TextField(
@@ -756,7 +743,7 @@ class _ErrorOverlay extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: AppTheme.surface(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
           border: Border.all(color: AppTheme.border(context)),
         ),
         child: Column(

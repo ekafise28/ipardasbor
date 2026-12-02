@@ -1,4 +1,3 @@
-
 import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt;
 
 class RisikoJumlah {
@@ -80,10 +79,7 @@ class PetaGrafikData {
   }
 }
 
-List<T> _asList<T>(
-  dynamic raw,
-  T Function(Map<String, dynamic>) parser,
-) {
+List<T> _asList<T>(dynamic raw, T Function(Map<String, dynamic>) parser) {
   if (raw is! List) return <T>[];
   return raw
       .whereType<Map>()

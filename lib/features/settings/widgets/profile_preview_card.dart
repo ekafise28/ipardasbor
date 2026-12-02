@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../../authentication/models/auth_user.dart';
 
 // Widget untuk menampilkan preview profil pengguna di halaman pengaturan.
@@ -25,16 +25,16 @@ class ProfilePreviewCard extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             gradient: AppTheme.brandGradient,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             children: [
@@ -63,7 +63,7 @@ class ProfilePreviewCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 16,
+                        fontSize: AppTheme.fontJudulKartu,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -76,7 +76,7 @@ class ProfilePreviewCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: AppTheme.textOnBrandMuted,
-                        fontSize: 12,
+                        fontSize: AppTheme.fontIsiKecil,
                       ),
                     ),
                   ],

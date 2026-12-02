@@ -48,8 +48,10 @@ class HotelItem {
   final String? picWhatsapp;
   final String? alatTransportasi;
 
-  int get totalKaryawan => karyawan.fold(0, (int a, HotelKaryawan k) => a + k.sebelumnya);
-  int get totalTerdampak => karyawan.fold(0, (int a, HotelKaryawan k) => a + k.terdampak);
+  int get totalKaryawan =>
+      karyawan.fold(0, (int a, HotelKaryawan k) => a + k.sebelumnya);
+  int get totalTerdampak =>
+      karyawan.fold(0, (int a, HotelKaryawan k) => a + k.terdampak);
 
   static const Map<String, String> _jenis = <String, String>{
     'tetap': 'Tetap',

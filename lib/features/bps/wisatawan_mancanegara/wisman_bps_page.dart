@@ -2,9 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/features/bps/shared/widgets/wisatawan_trend_chart.dart';
+import 'package:ipardasbor/features/bps/wisatawan_mancanegara/models/wisman_bps_data.dart';
+import 'package:ipardasbor/features/bps/wisatawan_mancanegara/models/wisman_bps_filter.dart';
+import 'package:ipardasbor/features/bps/wisatawan_mancanegara/services/wisman_bps_service.dart';
+import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_card.dart';
+import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_summary_card.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart'
     show PaginationBar;
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
@@ -12,12 +18,6 @@ import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show DataProyekSkeleton;
 import 'package:ipardasbor/shared/widgets/tahun_provinsi_filter_sheet.dart';
-
-import 'models/wisman_bps_data.dart';
-import 'models/wisman_bps_filter.dart';
-import 'services/wisman_bps_service.dart';
-import 'widgets/wisman_bps_card.dart';
-import 'widgets/wisman_bps_summary_card.dart';
 
 /// Wisatawan Mancanegara (padanan web /wisman, menu BPS). Satu halaman:
 /// ringkasan, grafik garis per bulan untuk tiap jenis pintu, lalu rincian
@@ -83,7 +83,7 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   void _keRincian() {
@@ -190,8 +190,6 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Wisatawan Mancanegara',
           subtitle: 'Per pintu masuk dan bulan',
@@ -288,7 +286,7 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
                   child: Text(
                     'Rincian per Pintu Masuk',
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: AppTheme.fontJudulKartu,
                       fontWeight: FontWeight.w700,
                       color: AppTheme.textColor(context),
                     ),
@@ -297,7 +295,7 @@ class _WismanBpsPageState extends State<WismanBpsPage> {
                 Text(
                   '${_ctrl.total} data',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: AppTheme.fontIsiKecil,
                     color: AppTheme.textSecondary(context),
                   ),
                 ),

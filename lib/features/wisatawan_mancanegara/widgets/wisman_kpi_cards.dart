@@ -3,10 +3,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-
-import '../../../shared/widgets/skeleton.dart';
-import '../models/wisman_dashboard_data.dart';
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show SkeletonShimmer, SkeletonBox;
 
 class WismanKpiCards extends StatelessWidget {
   const WismanKpiCards({super.key, required this.summary});
@@ -109,7 +109,7 @@ class _KpiCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: <Widget>[
@@ -118,7 +118,7 @@ class _KpiCard extends StatelessWidget {
             height: 46,
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icon, color: Colors.white, size: 24),
           ),
@@ -131,7 +131,7 @@ class _KpiCard extends StatelessWidget {
                   label.toUpperCase(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 10.5,
+                    fontSize: AppTheme.fontKeterangan,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                   ),
@@ -153,7 +153,7 @@ class _KpiCard extends StatelessWidget {
                   detail,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.80),
-                    fontSize: 11,
+                    fontSize: AppTheme.fontKeterangan,
                   ),
                 ),
               ],
@@ -176,7 +176,7 @@ class WismanKpiSkeleton extends StatelessWidget {
         children: <Widget>[
           for (int i = 0; i < 3; i++) ...<Widget>[
             if (i > 0) const SizedBox(height: 12),
-            const SkeletonBox(height: 110, radius: 18),
+            const SkeletonBox(height: 110, radius: 16),
           ],
         ],
       ),

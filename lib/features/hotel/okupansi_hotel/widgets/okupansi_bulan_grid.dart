@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
-
 /// Grid 12 bulan (4 kolom x 3 baris). [bulan] harus 12 elemen,
 /// null = belum ada data.
 class OkupansiBulanGrid extends StatelessWidget {
@@ -75,7 +74,7 @@ class _SelBulan extends StatelessWidget {
             Text(
               formatPersen(nilai, desimal: 1, kosong: '-'),
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: AppTheme.fontIsiKecil,
                 fontWeight: FontWeight.w700,
                 color: kosong
                     ? AppTheme.textMuted

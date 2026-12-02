@@ -13,8 +13,9 @@ class OkupansiBintangService {
   final ApiClient _api;
 
   Map<String, dynamic> _data(dynamic r) {
-    final Map<String, dynamic> body =
-        r is Map<String, dynamic> ? r : <String, dynamic>{};
+    final Map<String, dynamic> body = r is Map<String, dynamic>
+        ? r
+        : <String, dynamic>{};
     return (body['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
   }
 
@@ -30,7 +31,7 @@ class OkupansiBintangService {
   }
 
   /// Bentuk JSON-nya sama dengan opsi filter Okupansi Hotel
-    Future<FilterOptions> fetchOptions() async {
+  Future<FilterOptions> fetchOptions() async {
     final dynamic r = await _api.get(ApiEndpoints.okupansiBintangFilters);
     return FilterOptions.fromJson(_data(r));
   }

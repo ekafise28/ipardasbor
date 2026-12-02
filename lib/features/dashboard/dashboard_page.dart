@@ -2,6 +2,17 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
+import 'package:ipardasbor/features/dashboard/models/dashboard_data.dart';
+import 'package:ipardasbor/features/dashboard/models/dashboard_map_model.dart';
+import 'package:ipardasbor/features/dashboard/services/dashboard_service.dart';
+import 'package:ipardasbor/features/dashboard/widget/dashboard_chart_table_card.dart';
+import 'package:ipardasbor/features/dashboard/widget/dashboard_filter_panel.dart'
+    show DashboardFilterValues, DashboardFilterPanel;
+import 'package:ipardasbor/features/dashboard/widget/dashboard_map_section.dart';
+import 'package:ipardasbor/features/dashboard/widget/dashboard_ranked_bar_chart.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
@@ -9,21 +20,9 @@ import 'package:ipardasbor/features/dashboard/models/dashboard_insight.dart';
 import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
-import '../../core/api/api_exception.dart';
-import '../../app/app_theme.dart';
-
-import 'models/dashboard_data.dart';
-import 'models/chart_series.dart';
-import 'models/dashboard_map_model.dart';
-
-import 'widget/dashboard_chart_table_card.dart';
-import 'widget/dashboard_map_section.dart';
-import 'widget/dashboard_filter_panel.dart';
-import 'widget/dashboard_ranked_bar_chart.dart';
-
-import 'services/dashboard_service.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -199,42 +198,16 @@ class _DashboardPageState extends State<DashboardPage>
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        leading: IconButton(
-          tooltip: 'Kembali',
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: Icon(Icons.arrow_back_rounded, color: Colors.white),
-        ),
-        titleSpacing: 4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Dashboard',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              'Ringkasan Pengawasan Pariwisata',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
-            ),
-          ],
+        title: const TwoLineTitle(
+          title: 'Dashboard',
+          subtitle: 'Ringkasan Pengawasan Pariwisata',
         ),
         actions: [
           IconButton(
             tooltip: 'Muat ulang',
-            onPressed: _isLoading
-                ? null
-                : () async {
-                    await _loadDashboard();
-                  },
-            icon: Icon(Icons.refresh_rounded, color: Colors.white),
+            onPressed: _isLoading ? null : () => _loadDashboard(),
+            icon: const Icon(Icons.refresh_rounded),
           ),
-          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
@@ -518,7 +491,6 @@ class _DashboardPageState extends State<DashboardPage>
 
   Widget _buildBody() {
     return RefreshIndicator.adaptive(
-      color: AppTheme.primaryColor,
       onRefresh: _refreshDashboard,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -528,7 +500,7 @@ class _DashboardPageState extends State<DashboardPage>
 
           return SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(18, 20, 18, 36),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 36),
             child: Align(
               alignment: Alignment.topCenter,
               child: SizedBox(
@@ -579,14 +551,7 @@ class _DashboardPageState extends State<DashboardPage>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x261565C0),
-            blurRadius: 22,
-            offset: Offset(0, 10),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,7 +574,7 @@ class _DashboardPageState extends State<DashboardPage>
                           'Total Pengawasan',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.86),
-                            fontSize: 13,
+                            fontSize: AppTheme.fontIsi,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -624,7 +589,7 @@ class _DashboardPageState extends State<DashboardPage>
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 40,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: -1,
                           height: 1.1,
                         ),
@@ -650,7 +615,7 @@ class _DashboardPageState extends State<DashboardPage>
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
-                            fontSize: 12,
+                            fontSize: AppTheme.fontIsiKecil,
                             fontWeight: FontWeight.w500,
                             height: 1.25,
                           ),
@@ -688,7 +653,7 @@ class _DashboardPageState extends State<DashboardPage>
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.13),
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
             ),
             child: Row(
@@ -706,7 +671,7 @@ class _DashboardPageState extends State<DashboardPage>
                         : dashboard.period.label,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 13,
+                      fontSize: AppTheme.fontIsi,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -735,7 +700,7 @@ class _DashboardPageState extends State<DashboardPage>
                 labelText: 'Pilih Provinsi',
                 labelStyle: TextStyle(
                   color: Colors.white.withValues(alpha: 0.8),
-                  fontSize: 13,
+                  fontSize: AppTheme.fontIsi,
                 ),
                 prefixIcon: const Icon(
                   Icons.location_on_outlined,
@@ -753,7 +718,7 @@ class _DashboardPageState extends State<DashboardPage>
                   vertical: 13,
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(
                     color: Colors.white.withValues(alpha: 0.18),
                   ),
@@ -795,7 +760,7 @@ class _DashboardPageState extends State<DashboardPage>
           title,
           style: TextStyle(
             color: AppTheme.textColor(context),
-            fontSize: 19,
+            fontSize: AppTheme.fontJudulHalaman,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -804,7 +769,7 @@ class _DashboardPageState extends State<DashboardPage>
           subtitle,
           style: TextStyle(
             color: AppTheme.textSecondary(context),
-            fontSize: 13,
+            fontSize: AppTheme.fontIsi,
             height: 1.4,
           ),
         ),
@@ -897,7 +862,7 @@ class _DashboardPageState extends State<DashboardPage>
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: AppTheme.warning.withValues(alpha: 0.35)),
       ),
       child: Row(
@@ -907,9 +872,9 @@ class _DashboardPageState extends State<DashboardPage>
           Expanded(
             child: Text(
               'Data terbaru gagal dimuat. Data sebelumnya masih ditampilkan.',
-              style: const TextStyle(
-                color: AppTheme.warning,
-                fontSize: 13,
+              style: TextStyle(
+                color: AppTheme.tintForeground(context, AppTheme.warning),
+                fontSize: AppTheme.fontIsi,
                 height: 1.4,
               ),
             ),
@@ -971,7 +936,7 @@ class _RingGauge extends StatelessWidget {
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           height: 1.1,
                         ),
                       ),
@@ -1052,7 +1017,7 @@ class _KpiPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.13),
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
       ),
       child: Row(
@@ -1064,7 +1029,7 @@ class _KpiPill extends StatelessWidget {
               label,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.86),
-                fontSize: 12.5,
+                fontSize: AppTheme.fontIsiKecil,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1102,7 +1067,7 @@ class _InsightTile extends StatelessWidget {
           height: 38,
           decoration: BoxDecoration(
             color: insight.color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(insight.icon, color: insight.color, size: 20),
         ),
@@ -1115,7 +1080,7 @@ class _InsightTile extends StatelessWidget {
                 insight.title,
                 style: TextStyle(
                   color: AppTheme.textSecondary(context),
-                  fontSize: 12,
+                  fontSize: AppTheme.fontIsiKecil,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -1168,15 +1133,8 @@ class _StatisticCard extends StatelessWidget {
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 14,
-            offset: Offset(0, 5),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1190,7 +1148,7 @@ class _StatisticCard extends StatelessWidget {
                 data.color,
                 data.backgroundColor,
               ),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(data.icon, color: data.color, size: 21),
           ),
@@ -1203,7 +1161,7 @@ class _StatisticCard extends StatelessWidget {
               style: TextStyle(
                 color: AppTheme.textColor(context),
                 fontSize: 22,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 letterSpacing: -0.5,
               ),
             ),
@@ -1215,7 +1173,7 @@ class _StatisticCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               fontWeight: FontWeight.w600,
               height: 1.25,
             ),
@@ -1248,15 +1206,8 @@ class _DashboardPanel extends StatelessWidget {
       padding: const EdgeInsets.all(19),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1269,7 +1220,7 @@ class _DashboardPanel extends StatelessWidget {
                 height: 43,
                 decoration: BoxDecoration(
                   color: iconColor.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: iconColor, size: 22),
               ),
@@ -1282,7 +1233,7 @@ class _DashboardPanel extends StatelessWidget {
                       title,
                       style: TextStyle(
                         color: AppTheme.textColor(context),
-                        fontSize: 16,
+                        fontSize: AppTheme.fontJudulKartu,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -1291,7 +1242,7 @@ class _DashboardPanel extends StatelessWidget {
                       subtitle,
                       style: TextStyle(
                         color: AppTheme.textSecondary(context),
-                        fontSize: 12,
+                        fontSize: AppTheme.fontIsiKecil,
                         height: 1.35,
                       ),
                     ),
@@ -1338,7 +1289,7 @@ class _CompositionRow extends StatelessWidget {
             label,
             style: TextStyle(
               color: AppTheme.textColor(context),
-              fontSize: 13,
+              fontSize: AppTheme.fontIsi,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -1347,7 +1298,7 @@ class _CompositionRow extends StatelessWidget {
           formatNumber(value),
           style: TextStyle(
             color: AppTheme.textColor(context),
-            fontSize: 13,
+            fontSize: AppTheme.fontIsi,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -1359,7 +1310,7 @@ class _CompositionRow extends StatelessWidget {
             textAlign: TextAlign.right,
             style: TextStyle(
               color: color,
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               fontWeight: FontWeight.w700,
             ),
           ),

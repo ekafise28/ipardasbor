@@ -4,8 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-
-import '../../core/storage/secure_storage.dart';
+import 'package:ipardasbor/core/storage/secure_storage.dart';
 
 const Color _kuningCahaya = Color(0xFFFFE08A);
 
@@ -314,7 +313,10 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
             offset: Offset(0, (1 - subtitleFade) * 10),
             child: const Text(
               'Sistem Pengawasan Pariwisata',
-              style: TextStyle(color: Color(0xFFE3F2FD), fontSize: 15),
+              style: TextStyle(
+                color: Color(0xFFE3F2FD),
+                fontSize: AppTheme.fontJudulKartu,
+              ),
             ),
           ),
         ),
@@ -352,7 +354,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                   _statusText(t),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13,
+                    fontSize: AppTheme.fontIsi,
                     letterSpacing: 0.4,
                   ),
                 ),

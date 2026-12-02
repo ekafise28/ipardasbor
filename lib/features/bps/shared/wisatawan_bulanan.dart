@@ -1,4 +1,5 @@
-import 'package:ipardasbor/shared/utils/formatters.dart' show bulanSingkat, duaBelasInt;
+import 'package:ipardasbor/shared/utils/formatters.dart'
+    show bulanSingkat, duaBelasInt;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Satu deret grafik: jumlah wisatawan per bulan untuk satu provinsi pada

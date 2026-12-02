@@ -448,7 +448,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
             'NIB, KBLI, dan NKU akomodasi yang sudah tersimpan tidak bisa '
             'diubah. Jika salah, hapus akomodasi ini lalu tambah yang baru.',
             style: TextStyle(
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               color: AppTheme.textSecondary(context),
             ),
           ),
@@ -535,7 +535,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
             Text(
               _d.pesanValidasiTerakhir!,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
                 color: _d.validasiStatus == AkomodasiValidasiStatus.valid
                     ? AppTheme.success
                     : AppTheme.danger,
@@ -770,7 +770,7 @@ class _AkomodasiItemCardState extends State<AkomodasiItemCard>
 
   TextStyle _label(BuildContext context) => TextStyle(
     color: AppTheme.textColor(context),
-    fontSize: 12.5,
+    fontSize: AppTheme.fontIsiKecil,
     fontWeight: FontWeight.w700,
   );
 }

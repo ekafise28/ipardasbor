@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 
 import '../api/api_endpoints.dart';
 import '../cache/cache_status.dart';
@@ -46,18 +47,10 @@ class NetworkGuard {
     BuildContext context, {
     String pesan = pesanVerifikasi,
   }) async {
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-
     bool ok = !NetworkStatus.instance.isOffline;
-    // Data di layar dari cache = server baru saja tak terjangkau. Pastikan
-    // dulu sebelum membiarkan pengguna mengisi form yang akan gagal dikirim.
     if (ok && CacheStatus.instance.isOffline) ok = await _ping();
 
-    if (!ok) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(pesan)));
-    }
+    if (!ok && context.mounted) tampilkanPesan(context, pesan);
     return ok;
   }
 

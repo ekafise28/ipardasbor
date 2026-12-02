@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-
-import '../models/chart_series.dart';
 
 /// Peringkat Top N dalam batang horizontal, cocok untuk layar ponsel.
 ///
@@ -67,7 +66,7 @@ class DashboardRankedBarChart extends StatelessWidget {
           'berdasarkan ${rank.name.toLowerCase()}',
           style: TextStyle(
             color: AppTheme.textSecondary(context),
-            fontSize: 12,
+            fontSize: AppTheme.fontIsiKecil,
           ),
         ),
         const SizedBox(height: 12),
@@ -109,7 +108,7 @@ class DashboardRankedBarChart extends StatelessWidget {
               label: Text('Lihat semua ${data.labels.length} $itemLabel'),
               style: TextButton.styleFrom(
                 textStyle: const TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -144,7 +143,9 @@ class DashboardRankedBarChart extends StatelessWidget {
       w = w.clamp(0.0, remaining);
       remaining -= w;
       if (w > 0) {
-        segments.add(Container(width: w, height: barHeight, color: series.color));
+        segments.add(
+          Container(width: w, height: barHeight, color: series.color),
+        );
       }
     }
 
@@ -163,7 +164,7 @@ class DashboardRankedBarChart extends StatelessWidget {
                 '${position + 1}.',
                 style: TextStyle(
                   color: AppTheme.textMuted,
-                  fontSize: 12,
+                  fontSize: AppTheme.fontIsiKecil,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -175,7 +176,7 @@ class DashboardRankedBarChart extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: AppTheme.textColor(context),
-                  fontSize: 13,
+                  fontSize: AppTheme.fontIsi,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -185,7 +186,7 @@ class DashboardRankedBarChart extends StatelessWidget {
               formatNumber(rankValue.round()),
               style: TextStyle(
                 color: AppTheme.textColor(context),
-                fontSize: 13,
+                fontSize: AppTheme.fontIsi,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -211,7 +212,7 @@ class DashboardRankedBarChart extends StatelessWidget {
             detail,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 10.5,
+              fontSize: AppTheme.fontKeterangan,
             ),
           ),
         ],
@@ -239,7 +240,7 @@ class DashboardRankedBarChart extends StatelessWidget {
             label,
             style: TextStyle(
               color: AppTheme.textColor(context),
-              fontSize: 11,
+              fontSize: AppTheme.fontKeterangan,
               fontWeight: FontWeight.w600,
             ),
           ),

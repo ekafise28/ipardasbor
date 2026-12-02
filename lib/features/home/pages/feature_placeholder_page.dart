@@ -65,7 +65,10 @@ class FeaturePlaceholderPage extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-                label: const Text('Kembali ke Menu Utama', style: TextStyle(color: Colors.white)),
+                label: const Text(
+                  'Kembali ke Menu Utama',
+                  style: TextStyle(color: Colors.white),
+                ),
               ),
             ],
           ),

@@ -280,8 +280,8 @@ class StripCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       color: background ?? AppTheme.surface(context),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        side: BorderSide(color: AppTheme.border(context), width: 0.5),
       ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: InkWell(
@@ -532,9 +532,7 @@ class InsetActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color warna = destruktif
-        ? AppTheme.danger
-        : AppTheme.primaryColor;
+    final Color warna = destruktif ? AppTheme.danger : AppTheme.primaryColor;
 
     return InkWell(
       onTap: onTap,

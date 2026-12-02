@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../app/app_theme.dart';
-import 'services/biometric_service.dart';
+import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/keamanan/services/biometric_service.dart';
 
 class AppLockGate extends StatefulWidget {
   const AppLockGate({super.key, required this.child});
@@ -85,7 +84,7 @@ class _AppLockGateState extends State<AppLockGate> with WidgetsBindingObserver {
                     Text(
                       'Aplikasi terkunci',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: AppTheme.fontJudulHalaman,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),

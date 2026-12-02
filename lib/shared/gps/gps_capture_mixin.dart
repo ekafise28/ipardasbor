@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 
-import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/gps/location_fetch_status.dart';
 import 'package:ipardasbor/shared/gps/location_service.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 
 /// Mixin berbagi untuk alur pengambilan lokasi GPS di form lapangan
 /// (dipakai oleh Non-OSS dan OSS).
@@ -41,9 +43,9 @@ import 'package:ipardasbor/shared/gps/location_service.dart';
 ///   );
 /// }
 /// ```
-mixin GpsCaptureMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObserver {
-  static const _primary = AppTheme.primaryColor;
 
+mixin GpsCaptureMixin<T extends StatefulWidget>
+    on State<T>, WidgetsBindingObserver {
   final LocationService _gpsLocation = LocationService();
 
   bool gpsLoading = false;
@@ -219,65 +221,24 @@ mixin GpsCaptureMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObser
 
   void _defaultError(Object e) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
-        backgroundColor: Colors.red,
-      ),
+    tampilkanPesan(
+      context,
+      e.toString().replaceFirst('Exception: ', ''),
+      sukses: false,
     );
   }
 
   Future<bool?> _tanyaAktifkanLokasi() {
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        icon: const Icon(
-          Icons.location_off_rounded,
-          color: AppTheme.amber,
-          size: 48,
-        ),
-        title: const Text(
-          'Aktifkan Lokasi?',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-        ),
-        content: const Text(
+    return showAppAlert<bool>(
+      context,
+      title: 'Aktifkan Lokasi?',
+      message:
           'Layanan lokasi (GPS) di perangkat ini sedang nonaktif. '
           'Aktifkan untuk mendapatkan koordinat yang akurat.',
-          textAlign: TextAlign.center,
-        ),
-        actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-        actions: [
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => Navigator.pop(dialogContext, false),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text('Batal'),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _primary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text(
-                    'Aktifkan',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+      aksi: const <AlertAksi<bool>>[
+        AlertAksi<bool>(label: 'Batal', value: false),
+        AlertAksi<bool>(label: 'Aktifkan', value: true, utama: true),
+      ],
     );
   }
 
@@ -286,56 +247,16 @@ mixin GpsCaptureMixin<T extends StatefulWidget> on State<T>, WidgetsBindingObser
         ? DateFormat('dd MMM yyyy, HH:mm').format(savedAt)
         : 'waktu tidak diketahui';
 
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        icon: const Icon(
-          Icons.history_rounded,
-          color: AppTheme.amber,
-          size: 48,
-        ),
-        title: const Text(
-          'Gunakan Koordinat Cadangan?',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-        ),
-        content: Text(
+    return showAppAlert<bool>(
+      context,
+      title: 'Gunakan Koordinat Cadangan?',
+      message:
           'Lokasi GPS tidak aktif. Gunakan koordinat tersimpan terakhir '
           'pada $waktu? Koordinat ini bukan posisi Anda saat ini.',
-          textAlign: TextAlign.center,
-        ),
-        actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-        actions: [
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => Navigator.pop(dialogContext, false),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text('Batal'),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(dialogContext, true),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _primary,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  child: const Text(
-                    'Gunakan',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+      aksi: const <AlertAksi<bool>>[
+        AlertAksi<bool>(label: 'Batal', value: false),
+        AlertAksi<bool>(label: 'Gunakan', value: true, utama: true),
+      ],
     );
   }
 }

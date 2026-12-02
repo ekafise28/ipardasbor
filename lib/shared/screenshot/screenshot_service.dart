@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:ipardasbor/app/app_navigator.dart';
@@ -53,8 +54,10 @@ class ScreenshotService {
     } catch (e) {
       final ctx = AppNavigator.navigatorKey.currentContext;
       if (ctx != null && ctx.mounted) {
-        ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
-          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        tampilkanPesan(
+          ctx,
+          e.toString().replaceFirst('Exception: ', ''),
+          sukses: false,
         );
       }
     } finally {

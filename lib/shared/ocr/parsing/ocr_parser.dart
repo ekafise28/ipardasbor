@@ -115,11 +115,11 @@ class OcrParser {
         ).map((v) => _build(t, v, byLabel: true, bidang: bidang)).toList();
       } else {
         final List<String> fallback = _byFallback(t, clean, claimed);
-        result[t] = _rank(t, fallback, preferred: grouped)
-            .map(
-              (v) => _build(t, v, byLabel: false, bidang: bidang),
-            )
-            .toList();
+        result[t] = _rank(
+          t,
+          fallback,
+          preferred: grouped,
+        ).map((v) => _build(t, v, byLabel: false, bidang: bidang)).toList();
       }
     }
     return result;
@@ -266,8 +266,7 @@ class OcrParser {
     if (type == OcrFieldType.nku) {
       if (preferred.contains(v)) {
         s += 80;
-      }
-      else if (_hasDatePrefix(v)) {
+      } else if (_hasDatePrefix(v)) {
         s += 50; // format lama yyyyMMdd...
       }
     }

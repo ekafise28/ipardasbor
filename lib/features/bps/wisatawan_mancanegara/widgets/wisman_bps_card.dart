@@ -48,7 +48,7 @@ class WismanBpsCard extends StatelessWidget {
               Text(
                 'Total',
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: AppTheme.fontIsiKecil,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
@@ -56,7 +56,7 @@ class WismanBpsCard extends StatelessWidget {
               Text(
                 formatNumber(item.total),
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: AppTheme.fontJudulKartu,
                   fontWeight: FontWeight.w700,
                   color: warna,
                 ),

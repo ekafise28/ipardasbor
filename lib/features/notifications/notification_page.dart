@@ -7,13 +7,15 @@ import 'package:ipardasbor/features/pengawasan/non_oss/offline/sync_service.dart
 import 'package:ipardasbor/features/pengawasan/non_oss/services/non_oss_service.dart';
 import 'package:ipardasbor/features/sinkronisasi/pages/sync_submission_detail_page.dart';
 import 'package:ipardasbor/features/sinkronisasi/sync_page.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart'
     show StatusFilterBar, StatusFilterOption;
+import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart' show EmptyListState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show NotificationSkeleton;
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../../../core/api/api_client.dart';
 import 'models/notification_item.dart';
 import 'services/notification_service.dart';
@@ -110,12 +112,9 @@ class _NotificationPageState extends State<NotificationPage> {
 
     if (data == null) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Ajuan ini sudah tidak ada (mungkin sudah terkirim atau dihapus).',
-          ),
-        ),
+      tampilkanPesan(
+        context,
+        'Ajuan ini sudah tidak ada (mungkin sudah terkirim atau dihapus).',
       );
       return;
     }
@@ -155,11 +154,10 @@ class _NotificationPageState extends State<NotificationPage> {
                 ? _buildEmpty()
                 : RefreshIndicator.adaptive(
                     onRefresh: _muat,
-                    child: ListView.separated(
+                    child: ListView.builder(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      padding: const EdgeInsets.only(top: 4, bottom: 24),
                       itemCount: _items.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (context, i) => _NotificationTile(
                         item: _items[i],
                         onTap: () => _bukaNotifikasi(_items[i]),
@@ -237,15 +235,21 @@ class _NotificationTile extends StatelessWidget {
   final VoidCallback onTap;
 
   (IconData, Color) get _tampilan => switch (item.type) {
-    NotificationType.syncFailed => (Icons.error_outline_rounded, Colors.red),
+    NotificationType.syncFailed => (
+      Icons.error_outline_rounded,
+      AppTheme.danger,
+    ),
     NotificationType.syncSuccess => (
       Icons.check_circle_outline_rounded,
-      Colors.green,
+      AppTheme.success,
     ),
-    NotificationType.waitingTooLong => (Icons.cloud_off_rounded, Colors.orange),
+    NotificationType.waitingTooLong => (
+      Icons.cloud_off_rounded,
+      AppTheme.warning,
+    ),
     NotificationType.draftLingering => (
       Icons.edit_note_rounded,
-      Colors.blueGrey,
+      AppTheme.menuTentang,
     ),
   };
 
@@ -253,73 +257,52 @@ class _NotificationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final (IconData icon, Color color) = _tampilan;
 
-    return Material(
-      color: item.isRead
-          ? AppTheme.surface(context)
-          : color.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppTheme.border(context)),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.title,
-                      style: TextStyle(
-                        fontWeight: item.isRead
-                            ? FontWeight.w600
-                            : FontWeight.w700,
-                        fontSize: 13.5,
-                        color: AppTheme.textColor(context),
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      item.body,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textSecondary(context),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      DateFormat(
-                        'dd MMM yyyy, HH:mm',
-                      ).format(item.createdAt.toLocal()),
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        color: AppTheme.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (!item.isRead)
-                Container(
-                  margin: const EdgeInsets.only(left: 6, top: 4),
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
+    return StripCard(
+      stripColor: color,
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  style: TextStyle(
+                    fontWeight: item.isRead ? FontWeight.w600 : FontWeight.w700,
+                    fontSize: 13.5,
+                    color: AppTheme.textColor(context),
                   ),
                 ),
-            ],
+                const SizedBox(height: 3),
+                Text(
+                  item.body,
+                  style: TextStyle(
+                    fontSize: AppTheme.fontIsiKecil,
+                    color: AppTheme.textSecondary(context),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  DateFormat(
+                    'dd MMM yyyy, HH:mm',
+                  ).format(item.createdAt.toLocal()),
+                  style: TextStyle(fontSize: 10.5, color: AppTheme.textMuted),
+                ),
+              ],
+            ),
           ),
-        ),
+          if (!item.isRead)
+            Container(
+              margin: const EdgeInsets.only(left: 6, top: 4),
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+        ],
       ),
     );
   }

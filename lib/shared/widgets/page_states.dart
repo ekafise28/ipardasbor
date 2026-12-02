@@ -62,7 +62,7 @@ class EmptyListState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 15,
+              fontSize: AppTheme.fontJudulKartu,
               fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
@@ -72,7 +72,7 @@ class EmptyListState extends StatelessWidget {
             message,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: AppTheme.fontIsi,
               height: 1.4,
               color: AppTheme.textSecondary(context),
             ),
@@ -122,7 +122,7 @@ class LoadMoreFooter extends StatelessWidget {
             pesan ?? 'Gagal memuat data berikutnya.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: AppTheme.fontIsiKecil,
               color: AppTheme.textSecondary(context),
             ),
           ),

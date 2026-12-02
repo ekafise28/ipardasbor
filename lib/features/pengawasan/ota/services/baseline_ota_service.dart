@@ -8,7 +8,10 @@ class BaselineOtaService {
 
   final ApiClient _api;
 
-  Future<BaselineOtaPageResult> list(BaselineOtaFilter filter, {int page = 1}) async {
+  Future<BaselineOtaPageResult> list(
+    BaselineOtaFilter filter, {
+    int page = 1,
+  }) async {
     final dynamic response = await _api.get(
       ApiEndpoints.baselineOta,
       queryParameters: filter.toQueryParams(page),

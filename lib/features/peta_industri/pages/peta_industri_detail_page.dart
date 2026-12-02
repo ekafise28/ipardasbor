@@ -13,9 +13,11 @@ import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart'
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/utils/csv_export.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart'
     show ListSearchField, StatusFilterBar, StatusFilterOption;
-import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
+import 'package:ipardasbor/shared/widgets/list_parts.dart'
+    show TintChip, TwoLineTitle, StripCard;
 import 'package:ipardasbor/shared/widgets/page_states.dart'
     show ConnectionErrorState, EmptyListState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show RekapSkeleton;
@@ -225,23 +227,7 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
       floatingActionButton: buildBackToTopFab(),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Detail Rekap',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-            Text(
-              widget.provinsi,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: AppTheme.textSecondary(context),
-              ),
-            ),
-          ],
-        ),
+        title: TwoLineTitle(title: 'Detail Rekap', subtitle: widget.provinsi),
         actions: [
           _mengekspor
               ? const Padding(
@@ -250,7 +236,7 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
                     child: SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                     ),
                   ),
                 )
@@ -327,6 +313,21 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
     );
   }
 
+  Future<void> _pilihUrut() async {
+    final int? i = await showOptionSheet<int>(
+      context,
+      title: 'Urutkan',
+      selected: _urutIndex,
+      opsi: <OpsiSheet<int>>[
+        for (int n = 0; n < _opsiUrut.length; n++)
+          OpsiSheet<int>(value: n, label: _opsiUrut[n].label),
+      ],
+    );
+    if (i == null || i == _urutIndex) return;
+    setState(() => _urutIndex = i);
+    _muatUlang();
+  }
+
   Widget _buildInfoBar() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
@@ -339,26 +340,12 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
                   : '',
               style: TextStyle(
                 color: AppTheme.textSecondary(context),
-                fontSize: 12,
+                fontSize: AppTheme.fontIsiKecil,
               ),
             ),
           ),
-          PopupMenuButton<int>(
-            tooltip: 'Urutkan',
-            initialValue: _urutIndex,
-            onSelected: (int i) {
-              if (i == _urutIndex) return;
-              setState(() => _urutIndex = i);
-              _muatUlang();
-            },
-            itemBuilder: (context) => <PopupMenuEntry<int>>[
-              for (int i = 0; i < _opsiUrut.length; i++)
-                CheckedPopupMenuItem<int>(
-                  value: i,
-                  checked: i == _urutIndex,
-                  child: Text(_opsiUrut[i].label),
-                ),
-            ],
+          InkWell(
+            onTap: _pilihUrut,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(
@@ -374,7 +361,7 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
                     _opsiUrut[_urutIndex].label,
                     style: const TextStyle(
                       color: AppTheme.primaryColor,
-                      fontSize: 12,
+                      fontSize: AppTheme.fontIsiKecil,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -409,7 +396,7 @@ class _PetaIndustriDetailPageState extends State<PetaIndustriDetailPage>
 
     return ListView.builder(
       controller: scroll,
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: const EdgeInsets.only(top: 4, bottom: 24),
       itemCount: items.length,
       itemBuilder: (BuildContext context, int i) => _RekapCard(
         item: items[i],
@@ -442,91 +429,74 @@ class _RekapCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color warna = AppTheme.warnaRisiko(item.risiko);
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Material(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Ink(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppTheme.border(context)),
-            ),
-            child: Row(
+    return StripCard(
+      stripColor: warna,
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.jenisUsaha.toUpperCase(),
-                        style: const TextStyle(
-                          color: AppTheme.primaryColor,
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.namaKbli,
-                        style: TextStyle(
-                          color: AppTheme.textColor(context),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          height: 1.3,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          TintChip(
-                            label: 'KBLI ${item.kbli}',
-                            color: AppTheme.textSecondary(context),
-                          ),
-                          TintChip(label: item.risiko, color: warna),
-                        ],
-                      ),
-                    ],
+                Text(
+                  item.jenisUsaha.toUpperCase(),
+                  style: const TextStyle(
+                    color: AppTheme.primaryColor,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                const SizedBox(height: 4),
+                Text(
+                  item.namaKbli,
+                  style: TextStyle(
+                    color: AppTheme.textColor(context),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
-                    Text(
-                      angka.format(item.jumlah),
-                      style: const TextStyle(
-                        color: AppTheme.primaryColor,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    TintChip(
+                      label: 'KBLI ${item.kbli}',
+                      color: AppTheme.textSecondary(context),
                     ),
-                    const Text(
-                      'proyek',
-                      style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
-                    ),
+                    TintChip(label: item.risiko, color: warna),
                   ],
-                ),
-                const SizedBox(width: 4),
-                const Padding(
-                  padding: EdgeInsets.only(top: 2),
-                  child: Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppTheme.textMuted,
-                  ),
                 ),
               ],
             ),
           ),
-        ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                angka.format(item.jumlah),
+                style: const TextStyle(
+                  color: AppTheme.primaryColor,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const Text(
+                'proyek',
+                style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+              ),
+            ],
+          ),
+          const SizedBox(width: 4),
+          const Padding(
+            padding: EdgeInsets.only(top: 2),
+            child: Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted),
+          ),
+        ],
       ),
     );
   }

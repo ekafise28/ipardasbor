@@ -35,7 +35,8 @@ class PaginationBar extends StatelessWidget {
       title: 'Jumlah per halaman',
       selected: perPage,
       opsi: <OpsiSheet<int>>[
-        for (final int o in opsi) OpsiSheet<int>(value: o, label: '$o per halaman'),
+        for (final int o in opsi)
+          OpsiSheet<int>(value: o, label: '$o per halaman'),
       ],
     );
     if (n != null && n != perPage) onPerPageChanged(n);
@@ -80,7 +81,7 @@ class PaginationBar extends StatelessWidget {
                         Text(
                           '$perPage',
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: AppTheme.fontIsi,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -106,7 +107,7 @@ class PaginationBar extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTheme.fontIsi,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -115,7 +116,7 @@ class PaginationBar extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: AppTheme.fontKeterangan,
                         color: AppTheme.textSecondary(context),
                       ),
                     ),

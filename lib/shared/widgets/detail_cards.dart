@@ -42,8 +42,8 @@ class DetailCard extends StatelessWidget {
       elevation: 0,
       color: AppTheme.surface(context),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        side: BorderSide(color: AppTheme.border(context), width: 0.5),
       ),
       margin: EdgeInsets.zero,
       child: Padding(
@@ -416,11 +416,7 @@ class BarisTile extends StatelessWidget {
       return Text(
         '-',
         textAlign: TextAlign.right,
-        style: TextStyle(
-          fontSize: AppTheme.fontIsi,
-          fontStyle: FontStyle.italic,
-          color: AppTheme.textMuted,
-        ),
+        style: TextStyle(fontSize: AppTheme.fontIsi, color: AppTheme.textMuted),
       );
     }
     if (baris.chips.isNotEmpty) return _DaftarNilai(items: baris.chips);
@@ -930,7 +926,9 @@ class StatusHeaderCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   spacing: 6,
-                  children: <Widget>[for (final StatusBadge b in badges) _chip(b)],
+                  children: <Widget>[
+                    for (final StatusBadge b in badges) _chip(b),
+                  ],
                 ),
               ),
             ],
@@ -1428,7 +1426,6 @@ class _OtaTile extends StatelessWidget {
             item.catatan!,
             style: TextStyle(
               fontSize: AppTheme.fontIsiKecil,
-              fontStyle: FontStyle.italic,
               color: AppTheme.textSecondary(context),
             ),
           ),

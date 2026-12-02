@@ -282,55 +282,33 @@ class _PilihField extends StatelessWidget {
     return FilterSection(
       label: label,
       hint: hint,
-      child: Opacity(
-        opacity: onTap == null ? 0.5 : 1,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 13,
-                ),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppTheme.border(context)),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    if (icon != null) ...<Widget>[
-                      Icon(icon, size: 19, color: AppTheme.primaryColor),
-                      const SizedBox(width: 10),
-                    ],
-                    Expanded(
-                      child: Text(
-                        ringkasan,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: AppTheme.textColor(context)),
-                      ),
-                    ),
-                    const Icon(Icons.arrow_drop_down_rounded),
-                  ],
-                ),
-              ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: InputDecorator(
+          decoration: InputDecoration(
+            enabled: onTap != null,
+            helperText: helper,
+            helperMaxLines: 2,
+            prefixIcon: icon == null
+                ? null
+                : Icon(icon, size: 19, color: AppTheme.primaryColor),
+            suffixIcon: Icon(
+              Icons.unfold_more_rounded,
+              size: 20,
+              color: AppTheme.textSecondary(context),
             ),
-            if (helper != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  helper!,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    color: AppTheme.textSecondary(context),
-                  ),
-                ),
-              ),
-          ],
+          ),
+          child: Text(
+            ringkasan,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: onTap == null
+                  ? AppTheme.textMuted
+                  : AppTheme.textColor(context),
+            ),
+          ),
         ),
       ),
     );

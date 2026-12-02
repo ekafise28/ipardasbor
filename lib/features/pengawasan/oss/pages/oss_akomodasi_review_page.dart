@@ -275,7 +275,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                             '${widget.hapusAkomodasiIds.length} akomodasi '
                             'akan dihapus dari server saat disimpan.',
                             style: TextStyle(
-                              fontSize: 12.5,
+                              fontSize: AppTheme.fontIsiKecil,
                               color: AppTheme.textColor(context),
                             ),
                           ),
@@ -344,7 +344,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
                                         : 'Simpan Manajemen Akomodasi')),
                         style: const TextStyle(
                           fontWeight: FontWeight.w700,
-                          fontSize: 15,
+                          fontSize: AppTheme.fontJudulKartu,
                           color: Colors.white,
                         ),
                       ),
@@ -459,7 +459,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
           'Foto (${a.jumlahFoto})',
           style: TextStyle(
             fontWeight: FontWeight.w700,
-            fontSize: 12.5,
+            fontSize: AppTheme.fontIsiKecil,
             color: AppTheme.textColor(context),
           ),
         ),
@@ -468,7 +468,7 @@ class _AkomodasiReviewPageState extends State<AkomodasiReviewPage> {
           Text(
             'Belum ada foto.',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: AppTheme.fontIsiKecil,
               color: AppTheme.textSecondary(context),
             ),
           )

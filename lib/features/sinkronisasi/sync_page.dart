@@ -1,28 +1,30 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
+import 'package:ipardasbor/core/api/api_client.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/non_oss_form_page.dart'
+    show NonOssFormPage;
+import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_local_data.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/offline/offline_queue_service.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/offline/sync_service.dart';
+import 'package:ipardasbor/features/pengawasan/non_oss/services/non_oss_service.dart';
+import 'package:ipardasbor/features/pengawasan/oss/models/oss_jenis_produk_akomodasi.dart';
+import 'package:ipardasbor/features/pengawasan/riwayat/riwayat_page.dart'
+    show RiwayatPage;
+import 'package:ipardasbor/features/sinkronisasi/pages/sync_submission_detail_page.dart'
+    show SubmissionDetailPage;
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_bottom_bar.dart';
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_connection_banner.dart';
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_draft_card.dart';
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_formatters.dart'
+    show bidangSlugOf, lastSyncLabel;
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_ready_card.dart';
+import 'package:ipardasbor/features/sinkronisasi/widgets/sync_summary_card.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show SyncReadySkeleton;
-
-import '../../app/app_theme.dart';
-import '../../core/api/api_client.dart';
-
-import '../pengawasan/non_oss/offline/non_oss_local_data.dart';
-import '../pengawasan/non_oss/offline/offline_queue_service.dart';
-import '../pengawasan/non_oss/offline/sync_service.dart';
-import '../pengawasan/non_oss/services/non_oss_service.dart';
-import '../pengawasan/non_oss/non_oss_form_page.dart';
-import '../pengawasan/oss/models/oss_jenis_produk_akomodasi.dart';
-import '../pengawasan/riwayat/riwayat_page.dart';
-
-import 'pages/sync_submission_detail_page.dart';
-import 'widgets/sync_bottom_bar.dart';
-import 'widgets/sync_connection_banner.dart';
-import 'widgets/sync_draft_card.dart';
-import 'widgets/sync_formatters.dart';
-import 'widgets/sync_ready_card.dart';
-import 'widgets/sync_summary_card.dart';
 
 class SyncPage extends StatefulWidget {
   const SyncPage({super.key});
@@ -57,12 +59,6 @@ class _SyncPageState extends State<SyncPage> {
     _syncService = NonOssSyncService(remote: NonOssService(_api));
     _queueService = OfflineQueueService(database: _database);
     _loadAllData();
-  }
-
-  @override
-  void dispose() {
-    _api.close();
-    super.dispose();
   }
 
   Future<void> _loadAllData({bool showLoading = true}) async {
@@ -235,26 +231,8 @@ class _SyncPageState extends State<SyncPage> {
     });
   }
 
-  void _showMessage(
-    String message, {
-    required bool success,
-    Color textColor = Colors.white,
-  }) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message, style: TextStyle(color: textColor)),
-          backgroundColor: success
-              ? AppTheme.success
-              : AppTheme.warningStrong,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        ),
-      );
-  }
+  void _showMessage(String message, {required bool success}) =>
+      tampilkanPesan(context, message, sukses: success);
 
   @override
   Widget build(BuildContext context) {
@@ -264,27 +242,13 @@ class _SyncPageState extends State<SyncPage> {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        leading: IconButton(
-          tooltip: 'Kembali',
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-        ),
-        titleSpacing: 4,
-        title: const Text(
-          'Antrean Sinkronisasi',
-          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-        ),
-        actions: [
+        title: const Text('Antrean Sinkronisasi'),
+        actions: <Widget>[
           IconButton(
             tooltip: 'Muat ulang',
             onPressed: _isLoading ? null : () => _loadAllData(),
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white),
+            icon: const Icon(Icons.refresh_rounded),
           ),
-          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: tampilkanTombolSemua
@@ -297,7 +261,6 @@ class _SyncPageState extends State<SyncPage> {
           : null,
       body: SafeArea(
         child: RefreshIndicator.adaptive(
-          color: AppTheme.primaryColor,
           onRefresh: () => _loadAllData(showLoading: false),
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -307,7 +270,7 @@ class _SyncPageState extends State<SyncPage> {
 
               return SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                padding: const EdgeInsets.only(top: 16, bottom: 28),
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: SizedBox(
@@ -315,78 +278,90 @@ class _SyncPageState extends State<SyncPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SyncConnectionBanner(
-                          lastSyncText: lastSyncLabel(_lastSyncedAt),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: SyncConnectionBanner(
+                            lastSyncText: lastSyncLabel(_lastSyncedAt),
+                          ),
                         ),
                         const SizedBox(height: 14),
-                        SyncSummaryCard(
-                          isLoading: _isLoading,
-                          waitingCount: _waitingData.length,
-                          draftCount: _draftData.length,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: SyncSummaryCard(
+                            isLoading: _isLoading,
+                            waitingCount: _waitingData.length,
+                            draftCount: _draftData.length,
+                          ),
                         ),
                         const SizedBox(height: 22),
-                        _buildSectionHeader(
-                          context,
-                          'Siap Sinkronisasi',
-                          count: _isLoading ? null : _waitingData.length,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: _buildSectionHeader(
+                            context,
+                            'Siap Sinkronisasi',
+                            count: _isLoading ? null : _waitingData.length,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         if (_isLoading)
-                          const SyncReadySkeleton()
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                            child: SyncReadySkeleton(),
+                          )
                         else if (_waitingData.isEmpty) ...<Widget>[
-                          const AppBanner(
-                            tone: BannerTone.success,
-                            icon: Icons.check_circle_rounded,
-                            message: 'Semua data siap sync sudah terkirim.',
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: const AppBanner(
+                              tone: BannerTone.success,
+                              icon: Icons.check_circle_rounded,
+                              message: 'Semua data siap sync sudah terkirim.',
+                            ),
                           ),
                           const SizedBox(height: 4),
-                          TextButton.icon(
-                            onPressed: _openRiwayat,
-                            style: TextButton.styleFrom(
-                              foregroundColor: AppTheme.primaryColor,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: TextButton.icon(
+                              onPressed: _openRiwayat,
+                              icon: const Icon(Icons.history_rounded, size: 18),
+                              label: const Text('Lihat Riwayat'),
                             ),
-                            icon: const Icon(Icons.history_rounded, size: 18),
-                            label: const Text('Lihat Riwayat'),
                           ),
                         ] else ...<Widget>[
                           for (final NonOssLocalData data in _waitingData)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: SyncReadyCard(
-                                key: ValueKey<String>(data.clientUuid),
-                                data: data,
-                                produkLabels: _produkLabels,
-                                syncing:
-                                    _isSyncingAll ||
-                                    _syncingIds.contains(data.clientUuid),
-                                onOpenDetail: () => _openDetail(data),
-                                onSync: () => _syncOne(data),
-                              ),
+                            SyncReadyCard(
+                              key: ValueKey<String>(data.clientUuid),
+                              data: data,
+                              produkLabels: _produkLabels,
+                              syncing:
+                                  _isSyncingAll ||
+                                  _syncingIds.contains(data.clientUuid),
+                              onOpenDetail: () => _openDetail(data),
+                              onSync: () => _syncOne(data),
                             ),
                         ],
                         if (!_isLoading && _draftData.isNotEmpty) ...<Widget>[
                           const SizedBox(height: 14),
-                          _buildSectionHeader(
-                            context,
-                            'Draft Belum Lengkap',
-                            count: _draftData.length,
-                            subtitle:
-                                'Lengkapi data berikut agar dapat diikutsertakan '
-                                'dalam sinkronisasi server.',
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _buildSectionHeader(
+                              context,
+                              'Draft Belum Lengkap',
+                              count: _draftData.length,
+                              subtitle:
+                                  'Lengkapi data berikut agar dapat diikutsertakan '
+                                  'dalam sinkronisasi server.',
+                            ),
                           ),
                           const SizedBox(height: 10),
                           for (final NonOssLocalData data in _draftData)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: SyncDraftCard(
-                                key: ValueKey<String>(data.clientUuid),
-                                data: data,
-                                expanded: _expandedUuid == data.clientUuid,
-                                onToggleExpand: () =>
-                                    _toggleExpand(data.clientUuid),
-                                onOpenDetail: () => _openDetail(data),
-                                onContinue: () => _continueDraft(data),
-                              ),
+                            SyncDraftCard(
+                              key: ValueKey<String>(data.clientUuid),
+                              data: data,
+                              expanded: _expandedUuid == data.clientUuid,
+                              onToggleExpand: () =>
+                                  _toggleExpand(data.clientUuid),
+                              onOpenDetail: () => _openDetail(data),
+                              onContinue: () => _continueDraft(data),
                             ),
                         ],
                       ],
@@ -416,7 +391,7 @@ class _SyncPageState extends State<SyncPage> {
               title,
               style: TextStyle(
                 color: AppTheme.textColor(context),
-                fontSize: 16,
+                fontSize: AppTheme.fontJudulKartu,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -426,7 +401,7 @@ class _SyncPageState extends State<SyncPage> {
                 constraints: const BoxConstraints(minWidth: 22),
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryDark,
+                  color: AppTheme.primaryColor,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -434,7 +409,7 @@ class _SyncPageState extends State<SyncPage> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: AppTheme.fontKeterangan,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -448,7 +423,7 @@ class _SyncPageState extends State<SyncPage> {
             subtitle,
             style: TextStyle(
               color: AppTheme.textSecondary(context),
-              fontSize: 11.5,
+              fontSize: AppTheme.fontKeterangan,
               height: 1.3,
             ),
           ),

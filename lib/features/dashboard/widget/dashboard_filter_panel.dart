@@ -178,8 +178,8 @@ class DashboardFilterPanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 9, 9, 9),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.border(context)),
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Row(
         children: [
@@ -191,7 +191,7 @@ class DashboardFilterPanel extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: AppTheme.textSecondary(context),
-                      fontSize: 12.5,
+                      fontSize: AppTheme.fontIsiKecil,
                       fontWeight: FontWeight.w600,
                     ),
                   )
@@ -205,12 +205,6 @@ class DashboardFilterPanel extends StatelessWidget {
           const SizedBox(width: 8),
           FilledButton.tonalIcon(
             onPressed: isLoading ? null : () => _openSheet(context),
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
             icon: const Icon(Icons.tune_rounded, size: 18),
             label: Text(activeCount > 0 ? 'Filter ($activeCount)' : 'Filter'),
           ),

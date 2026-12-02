@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../../../core/cache/api_cache.dart';
 import '../../../core/cache/cache_preferences.dart';
 import '../../../core/cache/cache_status.dart';
@@ -162,9 +162,7 @@ class _DataOfflinePageState extends State<DataOfflinePage> {
         ? 0
         : (_terpakai / batas).clamp(0.0, 1.0).toDouble();
     final bool hampirPenuh = rasio >= 0.9;
-    final Color warna = hampirPenuh
-        ? AppTheme.warning
-        : AppTheme.primaryColor;
+    final Color warna = hampirPenuh ? AppTheme.warning : AppTheme.primaryColor;
 
     return Padding(
       padding: const EdgeInsets.all(16),

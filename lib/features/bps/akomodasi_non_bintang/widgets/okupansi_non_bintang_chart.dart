@@ -69,7 +69,7 @@ class _OkupansiNonBintangChartCardState
                         Text(
                           '${tahun[i]}',
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: AppTheme.fontKeterangan,
                             fontWeight: FontWeight.w700,
                             color: AppTheme.textColor(context),
                           ),
@@ -83,8 +83,7 @@ class _OkupansiNonBintangChartCardState
               child: Text(
                 'Diurutkan dari okupansi tertinggi pada ${tahun.last}.',
                 style: TextStyle(
-                  fontSize: 11.5,
-                  fontStyle: FontStyle.italic,
+                  fontSize: AppTheme.fontKeterangan,
                   color: AppTheme.textSecondary(context),
                 ),
               ),
@@ -128,7 +127,7 @@ class _BarisProvinsi extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: AppTheme.fontIsiKecil,
               fontWeight: FontWeight.w700,
               color: AppTheme.textColor(context),
             ),
@@ -144,7 +143,7 @@ class _BarisProvinsi extends StatelessWidget {
                       child: Text(
                         '${tahun[i]}',
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: AppTheme.fontSumbu,
                           color: AppTheme.textSecondary(context),
                         ),
                       ),
@@ -157,7 +156,7 @@ class _BarisProvinsi extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   SizedBox(
-                    width: 56,
+                    width: 60,
                     child: Text(
                       formatPersen(
                         i < baris.values.length ? baris.values[i] : null,
@@ -165,7 +164,7 @@ class _BarisProvinsi extends StatelessWidget {
                       ),
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: AppTheme.fontKeterangan,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),

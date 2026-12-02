@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/dashboard/models/dashboard_map_model.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:latlong2/latlong.dart';
-
-import '../../dashboard/models/dashboard_map_model.dart';
 
 /// Section peta sebaran pengawasan, meniru tampilan web Laravel (Leaflet).
 ///
@@ -47,15 +46,8 @@ class _DashboardMapSectionState extends State<DashboardMapSection> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: const [
-          BoxShadow(
-            color: AppTheme.shadowCard,
-            blurRadius: 18,
-            offset: Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        border: Border.all(color: AppTheme.border(context), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +55,7 @@ class _DashboardMapSectionState extends State<DashboardMapSection> {
           _buildHeader(),
           const SizedBox(height: 14),
           ClipRRect(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
             child: SizedBox(
               height: 420,
               child: Stack(
@@ -133,7 +125,10 @@ class _DashboardMapSectionState extends State<DashboardMapSection> {
               Expanded(
                 child: Text(
                   'Klik titik untuk melihat informasi usaha. Gunakan checklist di kanan atas untuk menampilkan atau menyembunyikan kategori.',
-                  style: TextStyle(color: AppTheme.textMuted, fontSize: AppTheme.fontKeterangan),
+                  style: TextStyle(
+                    color: AppTheme.textMuted,
+                    fontSize: AppTheme.fontKeterangan,
+                  ),
                 ),
               ),
             ],
@@ -155,7 +150,7 @@ class _DashboardMapSectionState extends State<DashboardMapSection> {
               height: 43,
               decoration: BoxDecoration(
                 color: AppTheme.primaryColor.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(13),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
                 Icons.map_rounded,
@@ -352,7 +347,7 @@ class _MapLegend extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Checkbox(
+                  Checkbox.adaptive(
                     value: checked,
                     onChanged: (_) => onToggle(type),
                     activeColor: type.color,

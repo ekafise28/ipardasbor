@@ -27,7 +27,7 @@ class WismanBpsSummaryCard extends StatelessWidget {
     final String tahun = hasil.tahun.join(', ');
     final String? catatan = catatanBulanTerakhir(hasil.bulanTerakhir);
     final TextStyle kecil = TextStyle(
-      fontSize: 12,
+      fontSize: AppTheme.fontIsiKecil,
       color: AppTheme.textSecondary(context),
     );
 
@@ -51,11 +51,7 @@ class WismanBpsSummaryCard extends StatelessWidget {
             tahunOtomatis ? 'Tahun terbaru: $tahun' : 'Tahun: $tahun',
             style: kecil,
           ),
-          if (catatan != null)
-            Text(
-              'Data $catatan',
-              style: kecil.copyWith(fontStyle: FontStyle.italic),
-            ),
+          if (catatan != null) Text('Data $catatan', style: kecil),
           if (hasil.perPintu.isNotEmpty) ...<Widget>[
             const SizedBox(height: 14),
             for (final WismanBpsPintuTotal p in hasil.perPintu)
@@ -108,7 +104,7 @@ class _BarisPintu extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: AppTheme.fontIsi,
                           fontWeight: FontWeight.w700,
                           color: AppTheme.textColor(context),
                         ),
@@ -117,7 +113,7 @@ class _BarisPintu extends StatelessWidget {
                     Text(
                       formatNumber(item.total),
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppTheme.fontIsi,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.textColor(context),
                       ),
@@ -145,7 +141,7 @@ class _BarisPintu extends StatelessWidget {
                         formatPersen(porsi * 100, desimal: 1),
                         textAlign: TextAlign.right,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: AppTheme.fontKeterangan,
                           color: AppTheme.textSecondary(context),
                         ),
                       ),

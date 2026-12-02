@@ -7,12 +7,14 @@ import 'package:ipardasbor/features/ipar_data/widgets/data_proyek_unduh_sheet.da
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
-import 'package:ipardasbor/shared/widgets/skeleton.dart' show DataProyekSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show DataProyekSkeleton;
 
 import '../../app/app_theme.dart';
 import 'models/proyek_data_filter.dart';
@@ -120,7 +122,7 @@ class _DataProyekPageState extends State<DataProyekPage>
 
   void _snack(String pesan) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesan)));
+    tampilkanPesan(context, pesan);
   }
 
   /* ---------- filter & pencarian ---------- */
@@ -260,8 +262,6 @@ class _DataProyekPageState extends State<DataProyekPage>
       floatingActionButton: buildBackToTopFab(),
       bottomNavigationBar: _buildPaginasi(),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
         title: const TwoLineTitle(
           title: 'Data Proyek',
           subtitle: 'Penelusuran data proyek BKPM',

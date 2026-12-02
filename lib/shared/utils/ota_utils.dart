@@ -105,10 +105,10 @@ class OtaFields {
       }
       final Match? u = _urlKey.firstMatch(e.key);
       if (u != null) {
-        urlByPlatform.putIfAbsent(u.group(1)!, () => <int, String>{})[int.parse(
-              u.group(2)!,
-            )] =
-            e.value;
+        urlByPlatform.putIfAbsent(
+          u.group(1)!,
+          () => <int, String>{},
+        )[int.parse(u.group(2)!)] = e.value;
       }
     }
 

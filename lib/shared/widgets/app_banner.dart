@@ -72,7 +72,7 @@ class AppBanner extends StatelessWidget {
               child: Text(
                 message,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTheme.fontIsiKecil,
                   fontWeight: FontWeight.w600,
                   color: titleColor,
                 ),
@@ -112,7 +112,7 @@ class AppBanner extends StatelessWidget {
                     title!,
                     style: TextStyle(
                       color: titleColor,
-                      fontSize: 13,
+                      fontSize: AppTheme.fontIsi,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

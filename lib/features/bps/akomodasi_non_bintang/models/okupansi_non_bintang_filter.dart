@@ -20,7 +20,8 @@ class OkupansiNonBintangFilter {
   bool get hasActiveFilter => jumlahFilterSheet > 0;
 
   /// Kembali ke default, ukuran halaman dipertahankan.
-  OkupansiNonBintangFilter reset() => OkupansiNonBintangFilter(perPage: perPage);
+  OkupansiNonBintangFilter reset() =>
+      OkupansiNonBintangFilter(perPage: perPage);
 
   OkupansiNonBintangFilter copyWith({
     List<int>? tahun,

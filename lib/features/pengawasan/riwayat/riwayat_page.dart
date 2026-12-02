@@ -9,7 +9,7 @@ import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 
 import '../../../shared/pagination/paginated_list_controller.dart';
 import '../../../shared/pagination/back_to_top_mixin.dart';

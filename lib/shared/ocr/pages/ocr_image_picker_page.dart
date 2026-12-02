@@ -7,6 +7,7 @@ import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
 import 'package:ipardasbor/shared/ocr/models/ocr_recognition.dart';
 import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
 import 'package:ipardasbor/shared/ocr/parsing/ocr_line_cleaner.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 
 /// Keluaran layar pilih manual: jenis field yang dipilih dan kandidat
 /// hasil pembersihan baris yang di-tap.
@@ -114,11 +115,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
       bidang: widget.bidang,
     );
     if (cands.isEmpty) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(content: Text('Tidak ada angka di baris ini.')),
-        );
+      tampilkanPesan(context, 'Tidak ada angka di baris ini.');
       return;
     }
     setState(() {
@@ -137,9 +134,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
   Future<void> _copy(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('Teks tersalin.')));
+    tampilkanPesan(context, 'Teks tersalin.');
   }
 
   @override
@@ -191,7 +186,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
             'Kotak hijau adalah tebakan otomatis. '
             'Tekan lama untuk menyalin teks baris.',
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: AppTheme.fontIsiKecil,
               color: AppTheme.textSecondary(context),
             ),
           ),
@@ -204,8 +199,10 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
     final Size imageSize = widget.recognition.imageSize;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double scale = (constraints.maxWidth / imageSize.width)
-            .clamp(0.0, constraints.maxHeight / imageSize.height);
+        final double scale = (constraints.maxWidth / imageSize.width).clamp(
+          0.0,
+          constraints.maxHeight / imageSize.height,
+        );
         final double w = imageSize.width * scale;
         final double h = imageSize.height * scale;
 
@@ -283,8 +280,10 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
   Widget _bottomBar() {
     final OcrResult? first = _cands.isEmpty ? null : _cands.first;
     return Material(
-      elevation: 8,
-      color: Theme.of(context).colorScheme.surface,
+      color: AppTheme.surface(context),
+      shape: Border(
+        top: BorderSide(color: AppTheme.border(context), width: 0.5),
+      ),
       child: SafeArea(
         top: false,
         child: Padding(
@@ -310,7 +309,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 17,
+                              fontSize: AppTheme.fontJudulKartu,
                               fontWeight: FontWeight.w700,
                               color: AppTheme.textColor(context),
                             ),
@@ -325,7 +324,7 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: AppTheme.fontIsiKecil,
                               color: first.hasWarning && _cands.length == 1
                                   ? _amber
                                   : AppTheme.textSecondary(context),
@@ -343,9 +342,6 @@ class _OcrImagePickerPageState extends State<OcrImagePickerPage> {
               const SizedBox(width: 4),
               FilledButton(
                 onPressed: first == null ? null : _confirm,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                ),
                 child: const Text('Gunakan'),
               ),
             ],

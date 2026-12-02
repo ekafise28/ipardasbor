@@ -30,7 +30,7 @@ class OcrLineCleaner {
 
     final List<OcrResult> parsed =
         OcrParser.parseText(text, targets: {type}, bidang: bidang)[type] ??
-            const [];
+        const [];
     if (parsed.isNotEmpty) {
       return [
         for (final r in parsed)
@@ -60,7 +60,7 @@ class OcrLineCleaner {
     if (text.isEmpty) return false;
     final List<OcrResult> parsed =
         OcrParser.parseText(text, targets: {type}, bidang: bidang)[type] ??
-            const [];
+        const [];
     return parsed.isNotEmpty;
   }
 

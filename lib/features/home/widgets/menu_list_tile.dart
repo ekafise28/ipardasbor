@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../models/menu_data.dart';
 import 'count_badge.dart';
 import 'menu_icon_box.dart';

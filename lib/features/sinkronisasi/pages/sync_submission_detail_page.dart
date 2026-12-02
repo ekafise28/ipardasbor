@@ -7,11 +7,12 @@ import 'package:ipardasbor/features/sinkronisasi/widgets/sync_table.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ota_utils.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showConfirmSheet;
 import 'package:ipardasbor/shared/widgets/form/status_ketidaksesuaian_selector.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
 import '../../pengawasan/non_oss/services/non_oss_service.dart';
 
-import '../../../app/app_theme.dart';
+import 'package:ipardasbor/app/app_theme.dart';
 import '../../../shared/widgets/detail_cards.dart';
 
 import '../../pengawasan/non_oss/offline/non_oss_local_data.dart';
@@ -250,79 +251,17 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
   Future<void> _confirmDelete() async {
     if (_isSyncing || _isDeleting) return;
 
-    final bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: AppTheme.surface(context),
-          surfaceTintColor: AppTheme.surface(context),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-          title: Text(
-            'Hapus ajuan ini?',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textColor(context),
-            ),
-          ),
-          content: Text(
-            'Data "${_data.displayName}" akan dihapus permanen dari '
-            'perangkat ini beserta foto yang tersimpan. Tindakan ini '
-            'tidak dapat dibatalkan.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13.5,
-              color: AppTheme.textSecondary(context),
-            ),
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: [
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(dialogContext, false),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.textColor(context),
-                      side: BorderSide(color: AppTheme.border(context)),
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Batal'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(dialogContext, true),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.danger,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      'Hapus',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    final bool confirmed = await showConfirmSheet(
+      context,
+      title: 'Hapus ajuan ini?',
+      message: Text(
+        'Data "${_data.displayName}" akan dihapus permanen dari perangkat '
+        'ini beserta foto yang tersimpan. Tindakan ini tidak dapat '
+        'dibatalkan.',
+      ),
+      confirmLabel: 'Hapus',
     );
-
-    if (confirmed != true) return;
+    if (!confirmed) return;
 
     setState(() => _isDeleting = true);
 
@@ -359,33 +298,19 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
     return Scaffold(
       backgroundColor: AppTheme.scaffoldColorDynamic(context),
       appBar: AppBar(
-        backgroundColor: AppTheme.primaryDark,
-        foregroundColor: Colors.white,
-        surfaceTintColor: AppTheme.surface(context),
-        elevation: 0,
-        scrolledUnderElevation: 1,
-        titleSpacing: 4,
-        title: Text(
-          'Detail Ajuan',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        actions: [
+        title: const Text('Detail Ajuan'),
+        actions: <Widget>[
           IconButton(
             tooltip: 'Edit',
             onPressed: _isSyncing || _isDeleting ? null : _openEdit,
-            icon: Icon(Icons.edit_outlined, color: Colors.white),
+            icon: const Icon(Icons.edit_outlined),
           ),
-          const SizedBox(width: 4),
         ],
       ),
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
           children: [
             StatusHeaderCard(
               jenis: StatusBadge(text: 'NON OSS', color: AppTheme.menuNonOss),
@@ -449,7 +374,9 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: AppTheme.surface(context),
-          border: Border(top: BorderSide(color: AppTheme.border(context))),
+          border: Border(
+            top: BorderSide(color: AppTheme.border(context), width: 0.5),
+          ),
         ),
         child: SafeArea(
           top: false,
@@ -469,28 +396,17 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
           child: OutlinedButton.icon(
             onPressed: _isDeleting || _isSyncing ? null : _confirmDelete,
             style: OutlinedButton.styleFrom(
-              backgroundColor: AppTheme.danger,
-              side: BorderSide(color: AppTheme.danger.withValues(alpha: 0.4)),
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(13),
-              ),
+              foregroundColor: AppTheme.danger,
+              side: BorderSide(color: AppTheme.danger.withValues(alpha: 0.5)),
             ),
             icon: _isDeleting
                 ? const SizedBox(
                     width: 16,
                     height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+                    child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                   )
-                : const Icon(
-                    Icons.delete_outline_rounded,
-                    size: 19,
-                    color: Colors.white,
-                  ),
-            label: Text(
-              _isDeleting ? 'Menghapus...' : 'Hapus',
-              style: TextStyle(color: Colors.white),
-            ),
+                : const Icon(Icons.delete_outline_rounded, size: 19),
+            label: Text(_isDeleting ? 'Menghapus...' : 'Hapus'),
           ),
         ),
         const SizedBox(width: 12),
@@ -500,16 +416,11 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
             onPressed: _isSyncing || _isDeleting
                 ? null
                 : (isDraft ? _openEdit : _sync),
-            style: FilledButton.styleFrom(
-              backgroundColor: isDraft
-                  ? submissionStatus(_data).color
-                  : AppTheme.primaryColor,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(13),
-              ),
-            ),
+            style: isDraft
+                ? FilledButton.styleFrom(
+                    backgroundColor: submissionStatus(_data).color,
+                  )
+                : null,
             icon: _isSyncing
                 ? const SizedBox(
                     width: 16,
@@ -584,7 +495,7 @@ class _DraftChecklistCard extends StatelessWidget {
                     'Semua data sudah lengkap. Tekan "Lanjutkan Isi" untuk '
                     'meninjau kembali sebelum dikirim.',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: AppTheme.fontIsiKecil,
                       color: AppTheme.textSecondary(context),
                     ),
                   ),
