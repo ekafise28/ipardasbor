@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
+import 'package:ipardasbor/shared/charts/chart_series.dart';
 import 'package:ipardasbor/features/dashboard/widget/dashboard_bar_chart.dart';
 import 'package:ipardasbor/features/dashboard/widget/dashboard_data_table.dart';
 

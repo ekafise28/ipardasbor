@@ -1,111 +1,118 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
+import 'package:ipardasbor/shared/charts/chart_series.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showInfoSheet;
 
-/// Peringkat Top N dalam batang horizontal, cocok untuk layar ponsel.
+/// Daftar baris berlatar batang untuk satu kartu grafik.
 ///
-/// Urutan ditentukan oleh seri ke-[rankSeriesIndex] (mis. "Total"). Setiap
-/// baris menampilkan satu batang:
-///  - jalur latar sepanjang nilai seri peringkat (Total), dan
-///  - segmen berwarna dari seri lainnya (mis. OSS lalu Non OSS) yang digambar
-///    di atasnya dengan skala yang sama.
-/// Kalau OSS + Non OSS sama dengan Total, batang terisi penuh. Kalau tidak,
-/// selisihnya terlihat apa adanya sebagai jalur abu-biru, tanpa asumsi apa pun
-/// tentang data.
-class DashboardRankedBarChart extends StatelessWidget {
-  const DashboardRankedBarChart({
+/// - [sebagian] false: nilai = jumlah seri ke-[fokusIndex], diurutkan dari
+///   yang terbesar (mis. total pengawasan).
+/// - [sebagian] true: nilai = persentase seri fokus terhadap jumlah semua
+///   seri di baris itu, diurutkan dari yang terendah (mis. memiliki NIB).
+///
+/// Sentuh baris untuk rincian. Baris "Total" di bawah dihitung dari semua
+/// wilayah, bukan hanya yang tampil.
+class DashboardRowList extends StatelessWidget {
+  const DashboardRowList({
     super.key,
     required this.data,
-    this.rankSeriesIndex = 0,
-    this.topN = 10,
+    this.fokusIndex = 0,
+    this.sebagian = false,
+    this.topN = 8,
     this.itemLabel = 'kabupaten/kota',
     this.onShowAll,
+    this.ringkas = false,
   });
 
   final ChartSeriesData data;
-  final int rankSeriesIndex;
+  final int fokusIndex;
+  final bool sebagian;
   final int topN;
-
-  /// Sebutan item untuk teks keterangan, mis. "kabupaten/kota".
   final String itemLabel;
-
-  /// Dipanggil saat "Lihat semua" ditekan (biasanya pindah ke tampilan tabel).
   final VoidCallback? onShowAll;
 
-  double _valueOf(BarSeries series, int index) =>
-      index < series.values.length ? series.values[index] : 0;
+  /// true = tampilan teaser di kartu: tanpa keterangan, tanpa "Lihat semua",
+  /// dan barisnya tidak bisa disentuh (sentuhan jatuh ke kartu).
+  final bool ringkas;
+
+  double _v(BarSeries s, int i) => i < s.values.length ? s.values[i] : 0;
+
+  double _jumlahBaris(int i) =>
+      data.series.fold<double>(0, (double sum, BarSeries s) => sum + _v(s, i));
+
+  double _jumlahSeri(BarSeries s) {
+    double sum = 0;
+    for (int i = 0; i < data.labels.length; i++) {
+      sum += _v(s, i);
+    }
+    return sum;
+  }
+
+  String _persen(double rasio) => '${(rasio * 100).round()}%';
 
   @override
   Widget build(BuildContext context) {
     if (data.labels.isEmpty ||
         data.series.isEmpty ||
-        rankSeriesIndex >= data.series.length) {
+        fokusIndex >= data.series.length) {
       return const SizedBox.shrink();
     }
 
-    final BarSeries rank = data.series[rankSeriesIndex];
-    final List<BarSeries> others = [
-      for (int i = 0; i < data.series.length; i++)
-        if (i != rankSeriesIndex) data.series[i],
+    final BarSeries fokus = data.series[fokusIndex];
+
+    double basis(int i) => sebagian ? _jumlahBaris(i) : _v(fokus, i);
+
+    final List<int> ada = <int>[
+      for (int i = 0; i < data.labels.length; i++)
+        if (basis(i) > 0) i,
     ];
+    if (ada.isEmpty) return const SizedBox.shrink();
 
-    final List<int> sorted = List<int>.generate(data.labels.length, (i) => i)
-      ..sort((a, b) => _valueOf(rank, b).compareTo(_valueOf(rank, a)));
-    final List<int> shown = sorted.take(topN).toList();
+    if (sebagian) {
+      ada.sort((int a, int b) {
+        final int c = (_v(fokus, a) / basis(a)).compareTo(
+          _v(fokus, b) / basis(b),
+        );
+        return c != 0 ? c : basis(b).compareTo(basis(a));
+      });
+    } else {
+      ada.sort((int a, int b) => _v(fokus, b).compareTo(_v(fokus, a)));
+    }
 
-    final double maxValue = shown.isEmpty ? 0 : _valueOf(rank, shown.first);
-    final double safeMax = maxValue <= 0 ? 1 : maxValue;
-    final Color track = AppTheme.categoryTotal.withValues(alpha: 0.22);
+    final List<int> tampil = ada.take(topN).toList();
+    final double nilaiMaks = sebagian ? 1 : _v(fokus, tampil.first);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Top ${shown.length} dari ${data.labels.length} $itemLabel '
-          'berdasarkan ${rank.name.toLowerCase()}',
-          style: TextStyle(
-            color: AppTheme.textSecondary(context),
-            fontSize: AppTheme.fontIsiKecil,
+      children: <Widget>[
+        if (!ringkas) ...<Widget>[
+          Text(
+            sebagian
+                ? 'Warna menunjukkan bagian "${fokus.name}". Diurutkan dari '
+                      'yang terendah, ${tampil.length} dari ${ada.length} '
+                      '$itemLabel.'
+                : '${tampil.length} dari ${ada.length} $itemLabel, '
+                      'diurutkan dari yang terbanyak.',
+            style: TextStyle(
+              color: AppTheme.textSecondary(context),
+              fontSize: AppTheme.fontIsiKecil,
+              height: 1.35,
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-        _buildLegend(context, others, rank, track),
-        const SizedBox(height: 16),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final double barWidth = constraints.maxWidth;
-
-            return Column(
-              children: [
-                for (int position = 0; position < shown.length; position++)
-                  Padding(
-                    padding: EdgeInsets.only(
-                      bottom: position == shown.length - 1 ? 0 : 14,
-                    ),
-                    child: _buildRow(
-                      context: context,
-                      position: position,
-                      index: shown[position],
-                      rank: rank,
-                      others: others,
-                      safeMax: safeMax,
-                      barWidth: barWidth,
-                      track: track,
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        if (onShowAll != null && data.labels.length > shown.length) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
+        ],
+        for (final int i in tampil) ...<Widget>[
+          _baris(context, i, fokus, nilaiMaks),
+          const SizedBox(height: 6),
+        ],
+        if (!ringkas && onShowAll != null && ada.length > tampil.length)
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
               onPressed: onShowAll,
               icon: const Icon(Icons.table_rows_rounded, size: 16),
-              label: Text('Lihat semua ${data.labels.length} $itemLabel'),
+              label: Text('Lihat semua ${ada.length} $itemLabel'),
               style: TextButton.styleFrom(
                 textStyle: const TextStyle(
                   fontSize: AppTheme.fontIsiKecil,
@@ -114,146 +121,213 @@ class DashboardRankedBarChart extends StatelessWidget {
               ),
             ),
           ),
-        ],
+        const SizedBox(height: 6),
+        Divider(height: 1, color: AppTheme.border(context)),
+        const SizedBox(height: 10),
+        _totalBaris(context, fokus),
       ],
     );
   }
 
-  Widget _buildRow({
-    required BuildContext context,
-    required int position,
-    required int index,
-    required BarSeries rank,
-    required List<BarSeries> others,
-    required double safeMax,
-    required double barWidth,
-    required Color track,
-  }) {
-    const double barHeight = 10;
+  Widget _baris(BuildContext context, int i, BarSeries fokus, double maks) {
+    final double nilai = _v(fokus, i);
+    final double rasio = sebagian
+        ? nilai / _jumlahBaris(i)
+        : (maks <= 0 ? 0 : nilai / maks);
+    final double isi = nilai > 0 && rasio < 0.02 ? 0.02 : rasio.clamp(0.0, 1.0);
 
-    final double rankValue = _valueOf(rank, index);
-    double trackWidth = (rankValue / safeMax).clamp(0.0, 1.0) * barWidth;
-    if (rankValue > 0 && trackWidth < 4) trackWidth = 4;
+    final String tulisan = sebagian
+        ? _persen(rasio)
+        : formatNumber(nilai.round());
 
-    // Segmen berwarna, dipotong supaya tidak melewati lebar baris.
-    double remaining = barWidth;
-    final List<Widget> segments = [];
-    for (final BarSeries series in others) {
-      double w = (_valueOf(series, index) / safeMax) * barWidth;
-      w = w.clamp(0.0, remaining);
-      remaining -= w;
-      if (w > 0) {
-        segments.add(
-          Container(width: w, height: barHeight, color: series.color),
-        );
-      }
-    }
-
-    final String detail = others
-        .map((s) => '${s.name} ${formatNumber(_valueOf(s, index).round())}')
+    final Iterable<BarSeries> rincian = sebagian
+        ? data.series
+        : data.series.where((BarSeries s) => s != fokus);
+    final String detail = rincian
+        .map((BarSeries s) => '${s.name} ${formatNumber(_v(s, i).round())}')
         .join('  •  ');
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            SizedBox(
-              width: 24,
-              child: Text(
-                '${position + 1}.',
-                style: TextStyle(
-                  color: AppTheme.textMuted,
-                  fontSize: AppTheme.fontIsiKecil,
-                  fontWeight: FontWeight.w700,
-                ),
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(10),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: ringkas ? null : () => _rincian(context, i),
+        child: Stack(
+          children: <Widget>[
+            Positioned.fill(
+              child: FractionallySizedBox(
+                alignment: Alignment.centerLeft,
+                widthFactor: isi,
+                heightFactor: 1,
+                child: ColoredBox(color: fokus.color.withValues(alpha: 0.16)),
               ),
             ),
-            Expanded(
-              child: Text(
-                data.labels[index],
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: AppTheme.textColor(context),
-                  fontSize: AppTheme.fontIsi,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              formatNumber(rankValue.round()),
-              style: TextStyle(
-                color: AppTheme.textColor(context),
-                fontSize: AppTheme.fontIsi,
-                fontWeight: FontWeight.w700,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          data.labels[i],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppTheme.textColor(context),
+                            fontSize: AppTheme.fontIsi,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        tulisan,
+                        style: TextStyle(
+                          color: AppTheme.textColor(context),
+                          fontSize: AppTheme.fontIsi,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (detail.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 2),
+                    Text(
+                      detail,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textSecondary(context),
+                        fontSize: AppTheme.fontKeterangan,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(barHeight / 2),
-          child: SizedBox(
-            width: barWidth,
-            height: barHeight,
-            child: Stack(
-              children: [
-                Container(width: trackWidth, height: barHeight, color: track),
-                Row(mainAxisSize: MainAxisSize.min, children: segments),
-              ],
-            ),
-          ),
-        ),
-        if (detail.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Text(
-            detail,
-            style: TextStyle(
-              color: AppTheme.textSecondary(context),
-              fontSize: AppTheme.fontKeterangan,
-            ),
-          ),
-        ],
-      ],
+      ),
     );
   }
 
-  Widget _buildLegend(
-    BuildContext context,
-    List<BarSeries> others,
-    BarSeries rank,
-    Color track,
-  ) {
-    Widget item(Color color, String label) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  Widget _totalBaris(BuildContext context, BarSeries fokus) {
+    final double semua = data.series.fold<double>(
+      0,
+      (double sum, BarSeries s) => sum + _jumlahSeri(s),
+    );
+    final double nilaiFokus = _jumlahSeri(fokus);
+
+    final String tulisan = sebagian
+        ? (semua <= 0 ? '0%' : _persen(nilaiFokus / semua))
+        : formatNumber(nilaiFokus.round());
+
+    final Iterable<BarSeries> rincian = sebagian
+        ? data.series
+        : data.series.where((BarSeries s) => s != fokus);
+    final String detail = rincian
+        .map(
+          (BarSeries s) => '${s.name} ${formatNumber(_jumlahSeri(s).round())}',
+        )
+        .join('  •  ');
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  'Total',
+                  style: TextStyle(
+                    color: AppTheme.textColor(context),
+                    fontSize: AppTheme.fontJudulKartu,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                tulisan,
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontJudulKartu,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: AppTheme.textColor(context),
-              fontSize: AppTheme.fontKeterangan,
-              fontWeight: FontWeight.w600,
+          if (detail.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 2),
+            Text(
+              detail,
+              style: TextStyle(
+                color: AppTheme.textSecondary(context),
+                fontSize: AppTheme.fontKeterangan,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  void _rincian(BuildContext context, int i) {
+    final double jumlah = _jumlahBaris(i);
+
+    showInfoSheet<void>(
+      context,
+      builder: (BuildContext sheet) => <Widget>[
+        Text(
+          data.labels[i],
+          style: TextStyle(
+            fontSize: AppTheme.fontJudulHalaman,
+            fontWeight: FontWeight.w700,
+            color: AppTheme.textColor(sheet),
+          ),
+        ),
+        const SizedBox(height: 14),
+        for (final BarSeries s in data.series)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: s.color,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    s.name,
+                    style: TextStyle(
+                      color: AppTheme.textColor(sheet),
+                      fontSize: AppTheme.fontIsi,
+                    ),
+                  ),
+                ),
+                Text(
+                  sebagian && jumlah > 0
+                      ? '${formatNumber(_v(s, i).round())}  '
+                            '(${_persen(_v(s, i) / jumlah)})'
+                      : formatNumber(_v(s, i).round()),
+                  style: TextStyle(
+                    color: AppTheme.textColor(sheet),
+                    fontSize: AppTheme.fontIsi,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      );
-    }
-
-    return Wrap(
-      spacing: 14,
-      runSpacing: 6,
-      children: [
-        for (final BarSeries series in others) item(series.color, series.name),
-        item(track, rank.name),
       ],
     );
   }

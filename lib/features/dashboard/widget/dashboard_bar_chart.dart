@@ -1,7 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
+import 'package:ipardasbor/shared/charts/chart_series.dart';
 
 class DashboardBarChart extends StatelessWidget {
   final String title;

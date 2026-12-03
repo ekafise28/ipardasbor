@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 import 'package:ipardasbor/core/api/api_exception.dart';
-import 'package:ipardasbor/features/dashboard/models/chart_series.dart';
 import 'package:ipardasbor/features/dashboard/models/dashboard_data.dart';
 import 'package:ipardasbor/features/dashboard/models/dashboard_map_model.dart';
 import 'package:ipardasbor/features/dashboard/services/dashboard_service.dart';
@@ -14,6 +13,8 @@ import 'package:ipardasbor/features/dashboard/widget/dashboard_filter_panel.dart
 import 'package:ipardasbor/features/dashboard/widget/dashboard_map_section.dart';
 import 'package:ipardasbor/features/dashboard/widget/dashboard_ranked_bar_chart.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
+import 'package:ipardasbor/shared/charts/chart_series.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt;
 import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
 import 'package:ipardasbor/features/dashboard/models/dashboard_insight.dart';
@@ -23,6 +24,8 @@ import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
+import 'package:ipardasbor/features/dashboard/pages/dashboard_detail_page.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -290,6 +293,46 @@ class _DashboardPageState extends State<DashboardPage>
       },
     );
 
+    final ChartSeriesData nibChart = ChartSeriesData.fromDynamic(
+      dashboard.charts.district,
+      seriesConfig: const [
+        MapEntry('nib_ya', AppTheme.answerYes),
+        MapEntry('nib_tidak', AppTheme.answerNo),
+        MapEntry('nib_tidak_tahu', AppTheme.answerUnknown),
+      ],
+      seriesLabelOverride: const {
+        'nib_ya': 'Memiliki NIB',
+        'nib_tidak': 'Tidak Memiliki',
+        'nib_tidak_tahu': 'Tidak Tahu',
+      },
+    );
+
+    final ChartSeriesData otaChart = ChartSeriesData.fromDynamic(
+      dashboard.charts.district,
+      seriesConfig: const [
+        MapEntry('ota_ya', AppTheme.categoryOta),
+        MapEntry('ota_tidak', AppTheme.answerNone),
+      ],
+      seriesLabelOverride: const {
+        'ota_ya': 'Terdaftar OTA',
+        'ota_tidak': 'Tidak Terdaftar',
+      },
+    );
+
+    final ChartSeriesData produkChart = ChartSeriesData.fromDynamic(
+      dashboard.charts.productType,
+      seriesConfig: const [
+        MapEntry('total', AppTheme.categoryTotal),
+        MapEntry('oss', AppTheme.categoryOss),
+        MapEntry('non_oss', AppTheme.categoryNonOss),
+      ],
+      seriesLabelOverride: const {
+        'total': 'Total',
+        'oss': 'OSS',
+        'non_oss': 'Non OSS',
+      },
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -315,46 +358,35 @@ class _DashboardPageState extends State<DashboardPage>
         ],
 
         const SizedBox(height: 22),
-        staggered(
-          _buildSectionTitle(
-            title: 'Ringkasan Pengawasan',
-            subtitle: 'Statistik data pengawasan pada periode terpilih.',
-          ),
-        ),
-        const SizedBox(height: 14),
-        staggered(_buildSummaryRow(dashboard.summary)),
-        const SizedBox(height: 24),
-        staggered(_buildDataCompositionSection(dashboard.summary)),
+        staggered(_buildRingkasan(dashboard)),
 
         // SEBARAN PENGAWASAN PER KABUPATEN/KOTA (Top 10 | tabel lengkap)
         // ============================================================
         const SizedBox(height: 24),
         staggered(
-          DashboardChartTableCard(
-            title: 'Sebaran Pengawasan per Kabupaten/Kota',
-            subtitle: 'Perbandingan data OSS, Non OSS, dan total pengawasan.',
-            chartData: districtChart,
-            chartBuilder: (context, showTable) => DashboardRankedBarChart(
-              data: districtChart,
-              rankSeriesIndex: 0,
-              topN: 10,
-              onShowAll: showTable,
+          _ringkas(
+            DashboardChartTableCard(
+              title: 'Sebaran Pengawasan per Kabupaten/Kota',
+              subtitle: 'Perbandingan data OSS, Non OSS, dan total pengawasan.',
+              chartData: districtChart,
+              chartBuilder: (context, showTable) =>
+                  DashboardRowList(data: districtChart, onShowAll: showTable),
+              columns: const ['Kabupaten', 'OSS', 'Non OSS', 'Total'],
+              columnColors: const [
+                null,
+                AppTheme.categoryOss,
+                AppTheme.categoryNonOss,
+                AppTheme.categoryTotal,
+              ],
+              rows: dashboard.districtRecap.map((row) {
+                return [
+                  row['nama_kabupaten']?.toString() ?? '-',
+                  row['oss']?.toString() ?? '0',
+                  row['non_oss']?.toString() ?? '0',
+                  row['total']?.toString() ?? '0',
+                ];
+              }).toList(),
             ),
-            columns: const ['Kabupaten', 'OSS', 'Non OSS', 'Total'],
-            columnColors: const [
-              null,
-              AppTheme.categoryOss,
-              AppTheme.categoryNonOss,
-              AppTheme.categoryTotal,
-            ],
-            rows: dashboard.districtRecap.map((row) {
-              return [
-                row['nama_kabupaten']?.toString() ?? '-',
-                row['oss']?.toString() ?? '0',
-                row['non_oss']?.toString() ?? '0',
-                row['total']?.toString() ?? '0',
-              ];
-            }).toList(),
           ),
         ),
 
@@ -362,45 +394,41 @@ class _DashboardPageState extends State<DashboardPage>
         // ============================================================
         const SizedBox(height: 16),
         staggered(
-          DashboardChartTableCard(
-            title: 'Legalitas NIB $_labelBidang',
-            subtitle: 'Kepemilikan NIB berdasarkan Kabupaten/Kota.',
-            chartData: ChartSeriesData.fromDynamic(
-              dashboard.charts.district,
-              seriesConfig: const [
-                MapEntry('nib_ya', AppTheme.answerYes),
-                MapEntry('nib_tidak', AppTheme.answerNo),
-                MapEntry('nib_tidak_tahu', AppTheme.answerUnknown),
+          _ringkas(
+            DashboardChartTableCard(
+              title: 'Legalitas NIB $_labelBidang',
+              subtitle: 'Kepemilikan NIB berdasarkan Kabupaten/Kota.',
+              chartData: nibChart,
+              chartBuilder: (context, showTable) => DashboardRowList(
+                data: nibChart,
+                sebagian: true,
+                onShowAll: showTable,
+              ),
+              columns: const [
+                'Kabupaten',
+                'Memiliki NIB',
+                'Tidak Memiliki',
+                'Tidak Tahu',
+                'Total',
               ],
-              seriesLabelOverride: const {
-                'nib_ya': 'Memiliki NIB',
-                'nib_tidak': 'Tidak Memiliki',
-                'nib_tidak_tahu': 'Tidak Tahu',
-              },
+              columnColors: const [
+                null,
+                AppTheme.answerYes,
+                AppTheme.answerNo,
+                AppTheme.answerUnknown,
+                AppTheme.categoryTotal,
+              ],
+              rows: dashboard.districtRecap.map((row) {
+                return [
+                  row['nama_kabupaten']?.toString() ?? '-',
+                  row['nib_ya']?.toString() ?? '0',
+                  row['nib_tidak']?.toString() ?? '0',
+                  row['nib_tidak_tahu']?.toString() ?? '0',
+                  row['total']?.toString() ?? '0',
+                ];
+              }).toList(),
             ),
-            columns: const [
-              'Kabupaten',
-              'Memiliki NIB',
-              'Tidak Memiliki',
-              'Tidak Tahu',
-              'Total',
-            ],
-            columnColors: const [
-              null,
-              AppTheme.answerYes,
-              AppTheme.answerNo,
-              AppTheme.answerUnknown,
-              AppTheme.categoryTotal,
-            ],
-            rows: dashboard.districtRecap.map((row) {
-              return [
-                row['nama_kabupaten']?.toString() ?? '-',
-                row['nib_ya']?.toString() ?? '0',
-                row['nib_tidak']?.toString() ?? '0',
-                row['nib_tidak_tahu']?.toString() ?? '0',
-                row['total']?.toString() ?? '0',
-              ];
-            }).toList(),
+            sebagian: true,
           ),
         ),
 
@@ -408,40 +436,38 @@ class _DashboardPageState extends State<DashboardPage>
         // ============================================================
         const SizedBox(height: 16),
         staggered(
-          DashboardChartTableCard(
-            title: 'Status Pendaftaran Platform OTA',
-            subtitle: 'Perbandingan usaha terdaftar dan tidak terdaftar OTA.',
-            chartData: ChartSeriesData.fromDynamic(
-              dashboard.charts.district,
-              seriesConfig: const [
-                MapEntry('ota_ya', AppTheme.categoryOta),
-                MapEntry('ota_tidak', AppTheme.answerNone),
+          _ringkas(
+            DashboardChartTableCard(
+              title: 'Status Pendaftaran Platform OTA',
+              subtitle: 'Perbandingan usaha terdaftar dan tidak terdaftar OTA.',
+              chartData: otaChart,
+              chartBuilder: (context, showTable) => DashboardRowList(
+                data: otaChart,
+                sebagian: true,
+                onShowAll: showTable,
+              ),
+              columns: const [
+                'Kabupaten',
+                'Terdaftar OTA',
+                'Tidak Terdaftar',
+                'Total',
               ],
-              seriesLabelOverride: const {
-                'ota_ya': 'Terdaftar OTA',
-                'ota_tidak': 'Tidak Terdaftar',
-              },
+              columnColors: const [
+                null,
+                AppTheme.categoryOta,
+                AppTheme.answerNone,
+                AppTheme.categoryTotal,
+              ],
+              rows: dashboard.districtRecap.map((row) {
+                return [
+                  row['nama_kabupaten']?.toString() ?? '-',
+                  row['ota_ya']?.toString() ?? '0',
+                  row['ota_tidak']?.toString() ?? '0',
+                  row['total']?.toString() ?? '0',
+                ];
+              }).toList(),
             ),
-            columns: const [
-              'Kabupaten',
-              'Terdaftar OTA',
-              'Tidak Terdaftar',
-              'Total',
-            ],
-            columnColors: const [
-              null,
-              AppTheme.categoryOta,
-              AppTheme.answerNone,
-              AppTheme.categoryTotal,
-            ],
-            rows: dashboard.districtRecap.map((row) {
-              return [
-                row['nama_kabupaten']?.toString() ?? '-',
-                row['ota_ya']?.toString() ?? '0',
-                row['ota_tidak']?.toString() ?? '0',
-                row['total']?.toString() ?? '0',
-              ];
-            }).toList(),
+            sebagian: true,
           ),
         ),
 
@@ -449,32 +475,33 @@ class _DashboardPageState extends State<DashboardPage>
         // ============================================================
         const SizedBox(height: 16),
         staggered(
-          DashboardChartTableCard(
-            title: 'Jenis Produk',
-            subtitle: 'Komposisi jenis produk berdasarkan sumber data.',
-            chartData: ChartSeriesData.fromDynamic(
-              dashboard.charts.productType,
-              seriesConfig: const [
-                MapEntry('total', AppTheme.categoryTotal),
-                MapEntry('oss', AppTheme.categoryOss),
-                MapEntry('non_oss', AppTheme.categoryNonOss),
+          _ringkas(
+            DashboardChartTableCard(
+              title: 'Jenis Produk',
+              subtitle: 'Komposisi jenis produk berdasarkan sumber data.',
+              chartData: produkChart,
+              chartBuilder: (context, showTable) => DashboardRowList(
+                data: produkChart,
+                itemLabel: 'jenis produk',
+                onShowAll: showTable,
+              ),
+              columns: const ['Jenis Produk', 'OSS', 'Non OSS', 'Total'],
+              columnColors: const [
+                null,
+                AppTheme.categoryOss,
+                AppTheme.categoryNonOss,
+                AppTheme.categoryTotal,
               ],
+              rows: dashboard.productTypeRecap.map((row) {
+                return [
+                  row['jenis_produk']?.toString() ?? '-',
+                  row['oss']?.toString() ?? '0',
+                  row['non_oss']?.toString() ?? '0',
+                  row['total']?.toString() ?? '0',
+                ];
+              }).toList(),
             ),
-            columns: const ['Jenis Produk', 'OSS', 'Non OSS', 'Total'],
-            columnColors: const [
-              null,
-              AppTheme.categoryOss,
-              AppTheme.categoryNonOss,
-              AppTheme.categoryTotal,
-            ],
-            rows: dashboard.productTypeRecap.map((row) {
-              return [
-                row['jenis_produk']?.toString() ?? '-',
-                row['oss']?.toString() ?? '0',
-                row['non_oss']?.toString() ?? '0',
-                row['total']?.toString() ?? '0',
-              ];
-            }).toList(),
+            itemLabel: 'jenis produk',
           ),
         ),
 
@@ -486,6 +513,36 @@ class _DashboardPageState extends State<DashboardPage>
           const SizedBox(height: 48),
         DashboardMapSection(points: points, config: config),
       ],
+    );
+  }
+
+  /// Mengubah kartu grafik lengkap menjadi kartu ringkas. Sentuh kartu untuk
+  /// membuka [kartu] utuh di halaman rinci.
+  Widget _ringkas(
+    DashboardChartTableCard kartu, {
+    bool sebagian = false,
+    String itemLabel = 'kabupaten/kota',
+  }) {
+    return _KartuRingkas(
+      title: kartu.title,
+      subtitle: kartu.subtitle,
+      preview: DashboardRowList(
+        data: kartu.chartData,
+        sebagian: sebagian,
+        itemLabel: itemLabel,
+        topN: 3,
+        ringkas: true,
+      ),
+      dataset: RankDataset(
+        title: kartu.title,
+        subtitle: kartu.subtitle,
+        data: kartu.chartData,
+        columns: kartu.columns,
+        rows: kartu.rows,
+        columnColors: kartu.columnColors,
+        sebagian: sebagian,
+        itemLabel: itemLabel,
+      ),
     );
   }
 
@@ -752,103 +809,84 @@ class _DashboardPageState extends State<DashboardPage>
     );
   }
 
-  Widget _buildSectionTitle({required String title, required String subtitle}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            color: AppTheme.textColor(context),
-            fontSize: AppTheme.fontJudulHalaman,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: TextStyle(
-            color: AppTheme.textSecondary(context),
-            fontSize: AppTheme.fontIsi,
-            height: 1.4,
-          ),
-        ),
-      ],
-    );
-  }
+  /// Satu kartu: proporsi OSS/Non-OSS dan dua indikator kepatuhan (NIB, OTA).
+  /// Total pengawasan dan verifikasi selesai sudah ada di header.
+  Widget _buildRingkasan(DashboardData dashboard) {
+    final DashboardSummary s = dashboard.summary;
+    final int dasar = s.oss + s.nonOss;
 
-  /// Tiga kartu ringkas (OSS, Non-OSS, OTA). Total sudah jadi angka utama
-  /// di header.
-  Widget _buildSummaryRow(DashboardSummary summary) {
-    final List<_StatisticData> statistics = [
-      _StatisticData(
-        title: 'Data OSS',
-        value: summary.oss,
-        icon: Icons.verified_outlined,
-        color: AppTheme.categoryOss,
-        backgroundColor: AppTheme.categoryOssBg,
-      ),
-      _StatisticData(
-        title: 'Data Non-OSS',
-        value: summary.nonOss,
-        icon: Icons.domain_add_outlined,
-        color: AppTheme.categoryNonOss,
-        backgroundColor: AppTheme.categoryNonOssBg,
-      ),
-      _StatisticData(
-        title: 'Terdaftar OTA',
-        value: summary.ota,
-        icon: Icons.travel_explore_rounded,
-        color: AppTheme.categoryOta,
-        backgroundColor: AppTheme.categoryOtaBg,
-      ),
-    ];
-
-    return SizedBox(
-      height: 128,
-      child: Row(
-        children: [
-          for (int i = 0; i < statistics.length; i++) ...[
-            if (i > 0) const SizedBox(width: 12),
-            Expanded(child: _StatisticCard(data: statistics[i])),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDataCompositionSection(DashboardSummary summary) {
-    final double ossPercentage = _percentage(summary.oss, summary.total);
-
-    final double nonOssPercentage = _percentage(summary.nonOss, summary.total);
-
-    final double otaPercentage = _percentage(summary.ota, summary.total);
+    int nibYa = 0;
+    int nibTotal = 0;
+    int otaYa = 0;
+    int otaTotal = 0;
+    for (final Map<String, dynamic> row in dashboard.districtRecap) {
+      final int ya = asInt(row['nib_ya']);
+      nibYa += ya;
+      nibTotal += ya + asInt(row['nib_tidak']) + asInt(row['nib_tidak_tahu']);
+      final int oya = asInt(row['ota_ya']);
+      otaYa += oya;
+      otaTotal += oya + asInt(row['ota_tidak']);
+    }
 
     return _DashboardPanel(
-      title: 'Komposisi Data',
-      subtitle: 'Distribusi berdasarkan sumber data pengawasan.',
+      title: 'Ringkasan',
+      subtitle: 'Sumber data dan tingkat kepatuhan pada periode terpilih.',
       icon: Icons.donut_large_rounded,
       iconColor: AppTheme.categoryTotal,
       child: Column(
-        children: [
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (dasar > 0) ...<Widget>[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: SizedBox(
+                height: 10,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    if (s.oss > 0)
+                      Expanded(
+                        flex: s.oss,
+                        child: const ColoredBox(color: AppTheme.categoryOss),
+                      ),
+                    if (s.nonOss > 0)
+                      Expanded(
+                        flex: s.nonOss,
+                        child: const ColoredBox(color: AppTheme.categoryNonOss),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
           _CompositionRow(
             label: 'OSS',
-            value: summary.oss,
-            percentage: ossPercentage,
+            value: s.oss,
+            percentage: _percentage(s.oss, dasar),
             color: AppTheme.categoryOss,
           ),
-          const SizedBox(height: 17),
+          const SizedBox(height: 12),
           _CompositionRow(
             label: 'Non-OSS',
-            value: summary.nonOss,
-            percentage: nonOssPercentage,
+            value: s.nonOss,
+            percentage: _percentage(s.nonOss, dasar),
             color: AppTheme.categoryNonOss,
           ),
-          const SizedBox(height: 17),
-          _CompositionRow(
-            label: 'Terdaftar OTA',
-            value: summary.ota,
-            percentage: otaPercentage,
+          const SizedBox(height: 18),
+          Divider(height: 1, color: AppTheme.border(context)),
+          const SizedBox(height: 18),
+          _IndikatorRow(
+            label: 'Memiliki NIB',
+            nilai: nibYa,
+            total: nibTotal,
+            color: AppTheme.answerYes,
+          ),
+          const SizedBox(height: 16),
+          _IndikatorRow(
+            label: 'Terdaftar di platform OTA',
+            nilai: otaYa,
+            total: otaTotal,
             color: AppTheme.categoryOta,
           ),
         ],
@@ -1106,84 +1144,6 @@ class _InsightTile extends StatelessWidget {
 // Kartu & panel
 // ======================================================================
 
-class _StatisticData {
-  final String title;
-  final int value;
-  final IconData icon;
-  final Color color;
-  final Color backgroundColor;
-
-  const _StatisticData({
-    required this.title,
-    required this.value,
-    required this.icon,
-    required this.color,
-    required this.backgroundColor,
-  });
-}
-
-class _StatisticCard extends StatelessWidget {
-  final _StatisticData data;
-
-  const _StatisticCard({required this.data});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(13),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
-        border: Border.all(color: AppTheme.border(context), width: 0.5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: AppTheme.tintBackground(
-                context,
-                data.color,
-                data.backgroundColor,
-              ),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(data.icon, color: data.color, size: 21),
-          ),
-          const Spacer(),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: CountUpText(
-              value: data.value,
-              style: TextStyle(
-                color: AppTheme.textColor(context),
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            data.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppTheme.textSecondary(context),
-              fontSize: AppTheme.fontKeterangan,
-              fontWeight: FontWeight.w600,
-              height: 1.25,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _DashboardPanel extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -1316,6 +1276,169 @@ class _CompositionRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Satu indikator kepatuhan: persentase, batang tipis, dan angka asli.
+class _IndikatorRow extends StatelessWidget {
+  const _IndikatorRow({
+    required this.label,
+    required this.nilai,
+    required this.total,
+    required this.color,
+  });
+
+  final String label;
+  final int nilai;
+  final int total;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final double rasio = total <= 0 ? 0 : (nilai / total).clamp(0.0, 1.0);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontIsi,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Text(
+              '${(rasio * 100).round()}%',
+              style: TextStyle(
+                color: AppTheme.tintForeground(context, color),
+                fontSize: AppTheme.fontJudulKartu,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 8,
+            width: double.infinity,
+            child: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: ColoredBox(color: AppTheme.surfaceMuted(context)),
+                ),
+                Positioned.fill(
+                  child: FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: rasio,
+                    heightFactor: 1,
+                    child: ColoredBox(color: color),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${formatNumber(nilai)} dari ${formatNumber(total)} usaha',
+          style: TextStyle(
+            color: AppTheme.textSecondary(context),
+            fontSize: AppTheme.fontKeterangan,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Kartu ringkas: judul, teaser, dan petunjuk "Lihat rincian". Sentuh di
+/// mana saja pada kartu untuk membuka [detail] di halaman sendiri.
+class _KartuRingkas extends StatelessWidget {
+  const _KartuRingkas({
+    required this.title,
+    required this.subtitle,
+    required this.preview,
+    required this.dataset,
+  });
+
+  final String title;
+  final String subtitle;
+  final Widget preview;
+  final RankDataset dataset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppTheme.surface(context),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
+        side: BorderSide(color: AppTheme.border(context), width: 0.5),
+      ),
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => DashboardDetailPage(dataset: dataset),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(19),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title,
+                style: TextStyle(
+                  color: AppTheme.textColor(context),
+                  fontSize: AppTheme.fontJudulKartu,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  color: AppTheme.textSecondary(context),
+                  fontSize: AppTheme.fontIsiKecil,
+                  height: 1.35,
+                ),
+              ),
+              const SizedBox(height: 14),
+              preview,
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      'Lihat rincian',
+                      style: TextStyle(
+                        color: AppTheme.primaryColor,
+                        fontSize: AppTheme.fontIsiKecil,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 18,
+                      color: AppTheme.primaryColor,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
