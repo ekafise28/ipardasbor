@@ -10,11 +10,6 @@ class DashboardData {
   final List<Map<String, dynamic>> districtRecap;
   final List<Map<String, dynamic>> platformRecap;
   final List<Map<String, dynamic>> productTypeRecap;
-  final List<Map<String, dynamic>> legalitasNibRecap;
-
-  final int totalDistrict;
-  final int totalPlatform;
-  final int totalProductType;
 
   final DashboardCharts charts;
   final DashboardMapData map;
@@ -28,10 +23,7 @@ class DashboardData {
     required this.districtRecap,
     required this.platformRecap,
     required this.productTypeRecap,
-    required this.legalitasNibRecap,
-    required this.totalDistrict,
-    required this.totalPlatform,
-    required this.totalProductType,
+
     required this.charts,
     required this.map,
   });
@@ -50,10 +42,6 @@ class DashboardData {
       districtRecap: _asMapList(json['rekap_kabupaten']),
       platformRecap: _asMapList(json['rekap_platform']),
       productTypeRecap: _asMapList(json['rekap_jenis_produk']),
-      legalitasNibRecap: _asMapList(json['rekap_legalitas_nib']),
-      totalDistrict: asInt(json['total_kabupaten']),
-      totalPlatform: asInt(json['total_platform']),
-      totalProductType: asInt(json['total_jenis_produk']),
       charts: DashboardCharts.fromJson(_asMap(json['chart'])),
       map: DashboardMapData.fromJson(_asMap(json['peta'])),
     );
@@ -221,15 +209,11 @@ class DashboardCharts {
   final dynamic district;
   final dynamic platform;
   final dynamic productType;
-  final dynamic statusOta;
-  final dynamic legalitasNib;
 
   const DashboardCharts({
     required this.district,
     required this.platform,
     required this.productType,
-    required this.statusOta,
-    required this.legalitasNib,
   });
 
   factory DashboardCharts.fromJson(Map<String, dynamic> json) {
@@ -237,8 +221,6 @@ class DashboardCharts {
       district: json['kabupaten'],
       platform: json['platform'],
       productType: json['jenis_produk'],
-      statusOta: json['status_ota'],
-      legalitasNib: json['legalitas_nib'],
     );
   }
 }

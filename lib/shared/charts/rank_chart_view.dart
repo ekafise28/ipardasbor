@@ -71,11 +71,7 @@ class RankChartView extends StatelessWidget {
     );
   }
 
-  Widget _isi(
-    BuildContext context,
-    RankResult result,
-    List<BarSeries> series,
-  ) {
+  Widget _isi(BuildContext context, RankResult result, List<BarSeries> series) {
     List<double> nilai(RankRow r) => <double>[
       for (final int i in result.visible) r.values[i],
     ];
@@ -100,10 +96,7 @@ class RankChartView extends StatelessWidget {
       case RankChartShape.daftar:
         final double maks = result.rows.fold<double>(
           0,
-          (double m, RankRow r) => math.max(
-            m,
-            nilai(r).fold<double>(0, (double a, double b) => a + b),
-          ),
+          (double m, RankRow r) => math.max(m, series.nilaiSkala(nilai(r))),
         );
         return Column(
           children: <Widget>[

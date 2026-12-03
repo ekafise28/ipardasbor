@@ -1,3 +1,5 @@
+import 'dart:math' as math show max;
+
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_series.dart';
@@ -25,8 +27,7 @@ class DashboardRowList extends StatelessWidget {
       i < s.values.length ? s.values[i] : 0.0,
   ];
 
-  double _total(int i) =>
-      _nilai(i).fold<double>(0, (double a, double b) => a + b);
+  double _total(int i) => data.series.nilaiUrut(_nilai(i));
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,9 @@ class DashboardRowList extends StatelessWidget {
     if (ada.isEmpty) return const SizedBox.shrink();
 
     final List<int> tampil = ada.take(topN).toList();
-    final double maks = _total(tampil.first);
+    final double maks = tampil
+        .map((int i) => data.series.nilaiSkala(_nilai(i)))
+        .reduce(math.max);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

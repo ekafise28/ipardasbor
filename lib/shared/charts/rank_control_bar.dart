@@ -40,9 +40,7 @@ class RankControlBar extends StatelessWidget {
         },
         onReset: () {
           Navigator.of(sheet).pop();
-          onChanged(
-            grafik ? RankOptions(shape: options.shape) : _bersih,
-          );
+          onChanged(grafik ? RankOptions(shape: options.shape) : _bersih);
         },
       ),
     );
@@ -136,17 +134,21 @@ class RankControlBar extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   for (final RankChartShape s in RankChartShape.values)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        showCheckmark: false,
-                        avatar: Icon(s.icon, size: 16),
-                        label: Text(s.label),
-                        selected: options.shape == s,
-                        onSelected: (_) =>
-                            onChanged(options.copyWith(shape: s)),
+                    if ((dataset.data.series.length > 1 &&
+                            dataset.data.series.bolehDijumlah) ||
+                        (s != RankChartShape.donat &&
+                            s != RankChartShape.tumpuk))
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          showCheckmark: false,
+                          avatar: Icon(s.icon, size: 16),
+                          label: Text(s.label),
+                          selected: options.shape == s,
+                          onSelected: (_) =>
+                              onChanged(options.copyWith(shape: s)),
+                        ),
                       ),
-                    ),
                 ],
               ),
             ),

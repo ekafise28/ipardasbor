@@ -95,7 +95,7 @@ class CompareView extends StatelessWidget {
             _grup(context, series[s].name, item, <double>[
               for (final List<double> v in nilai) v[s],
             ], maksKategori),
-          if (series.length > 1) ...<Widget>[
+          if (series.length > 1 && series.bolehDijumlah) ...<Widget>[
             Divider(height: 1, color: AppTheme.border(context)),
             const SizedBox(height: 14),
             _grup(context, 'Total', item, total, maksTotal),

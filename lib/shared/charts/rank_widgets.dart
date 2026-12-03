@@ -144,12 +144,25 @@ class RankItemTile extends StatelessWidget {
                     style: tebal,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text(formatNumber(_jumlah(nilai).round()), style: tebal),
+                if (series.bolehDijumlah) ...<Widget>[
+                  const SizedBox(width: 8),
+                  Text(formatNumber(_jumlah(nilai).round()), style: tebal),
+                ],
               ],
             ),
             const SizedBox(height: 5),
-            StackedBar(series: series, nilai: nilai, maks: maks),
+            if (series.bolehDijumlah)
+              StackedBar(series: series, nilai: nilai, maks: maks)
+            else
+              for (int i = 0; i < series.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: StackedBar(
+                    series: <BarSeries>[series[i]],
+                    nilai: <double>[nilai[i]],
+                    maks: maks,
+                  ),
+                ),
             const SizedBox(height: 4),
             Text(
               _rincianTeks(series, nilai),
@@ -191,7 +204,8 @@ class RankTotal extends StatelessWidget {
         Row(
           children: <Widget>[
             Expanded(child: Text(judul, style: tebal)),
-            Text(formatNumber(_jumlah(nilai).round()), style: tebal),
+            if (series.bolehDijumlah)
+              Text(formatNumber(_jumlah(nilai).round()), style: tebal),
           ],
         ),
         const SizedBox(height: 2),
@@ -269,7 +283,8 @@ class RankDetail extends StatelessWidget {
         ),
         for (int i = 0; i < series.length; i++)
           _baris(context, series[i].name, nilai[i], series[i].color),
-        _baris(context, 'Total', _jumlah(nilai), null),
+        if (series.length > 1 && series.bolehDijumlah)
+          _baris(context, 'Total', _jumlah(nilai), null),
       ],
     );
   }

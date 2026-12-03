@@ -327,6 +327,19 @@ class _DashboardPageState extends State<DashboardPage>
       },
     );
 
+    final ChartSeriesData platformChart = ChartSeriesData.fromDynamic(
+      dashboard.charts.platform,
+      seriesConfig: const [
+        MapEntry('jumlah_usaha', AppTheme.categoryOta),
+        MapEntry('jumlah_listing', AppTheme.categoryOss),
+      ],
+      seriesLabelOverride: const {
+        'jumlah_usaha': 'Jumlah Usaha',
+        'jumlah_listing': 'Jumlah Listing',
+      },
+      bisaDijumlah: false,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -456,6 +469,35 @@ class _DashboardPageState extends State<DashboardPage>
             ),
           ),
         ),
+
+        // SEBARAN PLATFORM OTA (grafik | tabel)
+        // ============================================================
+        if (platformChart.labels.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          staggered(
+            _ringkas(
+              DashboardChartTableCard(
+                title: 'Sebaran Platform OTA',
+                subtitle: 'Jumlah usaha dan listing pada setiap platform.',
+                chartData: platformChart,
+                columns: const ['Platform', 'Jumlah Usaha', 'Jumlah Listing'],
+                columnColors: const [
+                  null,
+                  AppTheme.categoryOta,
+                  AppTheme.categoryOss,
+                ],
+                rows: dashboard.platformRecap.map((row) {
+                  return [
+                    row['nama_platform']?.toString() ?? '-',
+                    row['jumlah_usaha']?.toString() ?? '0',
+                    row['jumlah_listing']?.toString() ?? '0',
+                  ];
+                }).toList(),
+              ),
+              itemLabel: 'platform',
+            ),
+          ),
+        ],
 
         // JENIS PRODUK (grafik | tabel)
         // ============================================================
