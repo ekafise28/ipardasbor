@@ -329,6 +329,8 @@ typedef MuatOpsi = Future<HasilOpsi> Function(String query);
 ///   itu, dan sebelumnya tampil [petunjukAwal].
 /// - [single] true = ketuk satu baris langsung menutup sheet dengan satu
 ///   nilai (tanpa tombol Pilih).
+/// - [maksPilih] membatasi jumlah pilihan (mode pilih-beberapa). Setelah
+///   batas tercapai, baris lain tidak bisa dicentang sampai ada yang dilepas.
 Future<List<String>?> showMultiSelectSheet(
   BuildContext context, {
   required String title,
@@ -339,6 +341,7 @@ Future<List<String>?> showMultiSelectSheet(
   int minKarakter = 0,
   String? petunjukAwal,
   String hintCari = 'Cari...',
+  int? maksPilih,
 }) {
   return showAppSheet<List<String>>(
     context,
@@ -353,6 +356,7 @@ Future<List<String>?> showMultiSelectSheet(
       minKarakter: minKarakter,
       petunjukAwal: petunjukAwal,
       hintCari: hintCari,
+      maksPilih: maksPilih,
     ),
   );
 }
@@ -367,6 +371,7 @@ class _MultiSelectSheet extends StatefulWidget {
     required this.minKarakter,
     required this.petunjukAwal,
     required this.hintCari,
+    this.maksPilih,
   });
 
   final String title;
@@ -377,13 +382,18 @@ class _MultiSelectSheet extends StatefulWidget {
   final int minKarakter;
   final String? petunjukAwal;
   final String hintCari;
+  final int? maksPilih;
 
   @override
   State<_MultiSelectSheet> createState() => _MultiSelectSheetState();
 }
 
 class _MultiSelectSheetState extends State<_MultiSelectSheet> {
-  late final Set<String> _dipilih = <String>{...widget.selected};
+  late final Set<String> _dipilih = <String>{
+    ...(widget.maksPilih == null
+        ? widget.selected
+        : widget.selected.take(widget.maksPilih!)),
+  };
   Timer? _debounce;
   int _req = 0;
 
@@ -479,9 +489,13 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
     ];
   }
 
+  bool get _penuh =>
+      widget.maksPilih != null && _dipilih.length >= widget.maksPilih!;
+
   void _toggle(OpsiPilihan o, bool? centang) {
     setState(() {
       if (centang == true) {
+        if (_penuh) return;
         _dipilih.add(o.value);
       } else {
         _dipilih.remove(o.value);
@@ -577,7 +591,8 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
             o.label,
             style: const TextStyle(fontSize: AppTheme.fontIsi),
           ),
-          onChanged: (bool? c) => _toggle(o, c),
+          // Batas tercapai: baris yang belum dicentang dikunci.
+          onChanged: !aktif && _penuh ? null : (bool? c) => _toggle(o, c),
         );
       },
     );
@@ -626,6 +641,23 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                 ),
               ),
             ),
+            if (widget.maksPilih != null && !widget.single)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _penuh
+                        ? 'Batas ${widget.maksPilih} pilihan tercapai. '
+                              'Lepas satu untuk mengganti.'
+                        : 'Pilih maksimal ${widget.maksPilih}.',
+                    style: TextStyle(
+                      color: AppTheme.textSecondary(context),
+                      fontSize: AppTheme.fontKeterangan,
+                    ),
+                  ),
+                ),
+              ),
             Expanded(child: _isi(context)),
             if (!widget.single)
               SafeArea(
@@ -638,8 +670,12 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                       onPressed: () => Navigator.of(context).pop(_hasil()),
                       child: Text(
                         _dipilih.isEmpty
-                            ? 'Tampilkan semua data'
-                            : 'Pilih (${_dipilih.length})',
+                            ? (widget.maksPilih != null
+                                  ? 'Simpan'
+                                  : 'Tampilkan semua data')
+                            : (widget.maksPilih != null
+                                  ? 'Pilih (${_dipilih.length}/${widget.maksPilih})'
+                                  : 'Pilih (${_dipilih.length})'),
                       ),
                     ),
                   ),

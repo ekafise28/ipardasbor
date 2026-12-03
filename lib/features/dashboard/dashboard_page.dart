@@ -282,15 +282,10 @@ class _DashboardPageState extends State<DashboardPage>
     final ChartSeriesData districtChart = ChartSeriesData.fromDynamic(
       dashboard.charts.district,
       seriesConfig: const [
-        MapEntry('total', AppTheme.categoryTotal),
         MapEntry('oss', AppTheme.categoryOss),
         MapEntry('non_oss', AppTheme.categoryNonOss),
       ],
-      seriesLabelOverride: const {
-        'total': 'Total Pengawasan',
-        'oss': 'OSS',
-        'non_oss': 'Non OSS',
-      },
+      seriesLabelOverride: const {'oss': 'OSS', 'non_oss': 'Non OSS'},
     );
 
     final ChartSeriesData nibChart = ChartSeriesData.fromDynamic(
@@ -322,7 +317,6 @@ class _DashboardPageState extends State<DashboardPage>
     final ChartSeriesData produkChart = ChartSeriesData.fromDynamic(
       dashboard.charts.productType,
       seriesConfig: const [
-        MapEntry('total', AppTheme.categoryTotal),
         MapEntry('oss', AppTheme.categoryOss),
         MapEntry('non_oss', AppTheme.categoryNonOss),
       ],
@@ -399,11 +393,8 @@ class _DashboardPageState extends State<DashboardPage>
               title: 'Legalitas NIB $_labelBidang',
               subtitle: 'Kepemilikan NIB berdasarkan Kabupaten/Kota.',
               chartData: nibChart,
-              chartBuilder: (context, showTable) => DashboardRowList(
-                data: nibChart,
-                sebagian: true,
-                onShowAll: showTable,
-              ),
+              chartBuilder: (context, showTable) =>
+                  DashboardRowList(data: nibChart, onShowAll: showTable),
               columns: const [
                 'Kabupaten',
                 'Memiliki NIB',
@@ -428,7 +419,6 @@ class _DashboardPageState extends State<DashboardPage>
                 ];
               }).toList(),
             ),
-            sebagian: true,
           ),
         ),
 
@@ -441,11 +431,8 @@ class _DashboardPageState extends State<DashboardPage>
               title: 'Status Pendaftaran Platform OTA',
               subtitle: 'Perbandingan usaha terdaftar dan tidak terdaftar OTA.',
               chartData: otaChart,
-              chartBuilder: (context, showTable) => DashboardRowList(
-                data: otaChart,
-                sebagian: true,
-                onShowAll: showTable,
-              ),
+              chartBuilder: (context, showTable) =>
+                  DashboardRowList(data: otaChart, onShowAll: showTable),
               columns: const [
                 'Kabupaten',
                 'Terdaftar OTA',
@@ -467,7 +454,6 @@ class _DashboardPageState extends State<DashboardPage>
                 ];
               }).toList(),
             ),
-            sebagian: true,
           ),
         ),
 
@@ -520,7 +506,6 @@ class _DashboardPageState extends State<DashboardPage>
   /// membuka [kartu] utuh di halaman rinci.
   Widget _ringkas(
     DashboardChartTableCard kartu, {
-    bool sebagian = false,
     String itemLabel = 'kabupaten/kota',
   }) {
     return _KartuRingkas(
@@ -528,7 +513,6 @@ class _DashboardPageState extends State<DashboardPage>
       subtitle: kartu.subtitle,
       preview: DashboardRowList(
         data: kartu.chartData,
-        sebagian: sebagian,
         itemLabel: itemLabel,
         topN: 3,
         ringkas: true,
@@ -540,7 +524,6 @@ class _DashboardPageState extends State<DashboardPage>
         columns: kartu.columns,
         rows: kartu.rows,
         columnColors: kartu.columnColors,
-        sebagian: sebagian,
         itemLabel: itemLabel,
       ),
     );

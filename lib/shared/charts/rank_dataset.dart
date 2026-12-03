@@ -11,7 +11,6 @@ class RankDataset {
     required this.columns,
     required this.rows,
     this.columnColors,
-    this.sebagian = false,
     this.itemLabel = 'kabupaten/kota',
   });
 
@@ -27,10 +26,6 @@ class RankDataset {
 
   /// Warna batang mini di tabel per kolom (lihat DashboardDataTable).
   final List<Color?>? columnColors;
-
-  /// true = nilai utama adalah persentase satu seri terhadap jumlah semua
-  /// seri di baris itu (mis. memiliki NIB). false = jumlah mentah satu seri.
-  final bool sebagian;
 
   /// Kata benda item, mis. "kabupaten/kota" atau "jenis produk".
   final String itemLabel;

@@ -1,114 +1,67 @@
 import 'package:flutter/material.dart';
 
-/// Ukuran yang dipakai untuk mengurutkan.
-enum RankSortBy { nilai, persen, nama }
+enum RankSort {
+  terbesar('Terbesar'),
+  terkecil('Terkecil'),
+  az('Nama A → Z'),
+  za('Nama Z → A');
 
-/// Bentuk tampilan grafik.
-enum RankChartShape { daftar, horizontal }
-
-extension RankChartShapeX on RankChartShape {
-  String get label {
-    switch (this) {
-      case RankChartShape.daftar:
-        return 'Daftar';
-      case RankChartShape.horizontal:
-        return 'Batang';
-    }
-  }
-
-  IconData get icon {
-    switch (this) {
-      case RankChartShape.daftar:
-        return Icons.view_list_rounded;
-      case RankChartShape.horizontal:
-        return Icons.align_horizontal_left_rounded;
-    }
-  }
+  const RankSort(this.label);
+  final String label;
 }
 
-/// State tampilan halaman rincian. Hanya hidup di memori (reset tiap dibuka).
+enum RankChartShape {
+  daftar('Daftar', Icons.view_list_rounded),
+  horizontal('Batang', Icons.align_horizontal_left_rounded),
+  vertikal('Vertikal', Icons.bar_chart_rounded),
+  tumpuk('Tumpuk', Icons.stacked_bar_chart_rounded),
+  donat('Donat', Icons.donut_large_rounded);
+
+  const RankChartShape(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
+/// State tampilan halaman rincian. Hanya hidup di memori.
 @immutable
 class RankOptions {
   const RankOptions({
-    this.sortBy = RankSortBy.nilai,
-    this.sortSeries = 0,
-    this.ascending = false,
+    this.sort = RankSort.terbesar,
     this.query = '',
-    this.minValue,
     this.hideZero = false,
     this.hiddenSeries = const <int>{},
-    this.limit,
+    this.pilihan = const <String>{},
     this.shape = RankChartShape.daftar,
   });
 
-  /// Bawaan: jumlah terbesar dulu; mode persentase = persentase terendah dulu.
-  factory RankOptions.defaults({bool sebagian = false}) => RankOptions(
-    sortBy: sebagian ? RankSortBy.persen : RankSortBy.nilai,
-    ascending: sebagian,
-  );
-
-  final RankSortBy sortBy;
-
-  /// Indeks seri yang dipakai mengurutkan dan menjadi fokus.
-  final int sortSeries;
-  final bool ascending;
-
-  /// Cari nama item.
+  final RankSort sort;
   final String query;
-
-  /// Nilai minimum seri fokus. Null = tanpa batas.
-  final double? minValue;
-
-  /// Sembunyikan item yang nilai utamanya nol.
   final bool hideZero;
-
-  /// Indeks seri yang disembunyikan dari tampilan.
   final Set<int> hiddenSeries;
 
-  /// Jumlah item grafik. Null = semua.
-  final int? limit;
+  /// Item yang dipilih untuk grafik. Kosong = otomatis.
+  final Set<String> pilihan;
   final RankChartShape shape;
 
-  int get activeFilterCount {
-    int n = 0;
-    if (query.trim().isNotEmpty) n++;
-    if (minValue != null) n++;
-    if (hideZero) n++;
-    if (hiddenSeries.isNotEmpty) n++;
-    if (limit != null) n++;
-    return n;
-  }
+  /// Tabel hanya memakai pencarian dan sembunyikan nol.
+  RankOptions untukTabel() => RankOptions(query: query, hideZero: hideZero);
 
-  /// Menghapus semua filter, urutan dan bentuk grafik tetap.
-  RankOptions clearFilters() => RankOptions(
-    sortBy: sortBy,
-    sortSeries: sortSeries,
-    ascending: ascending,
-    shape: shape,
-  );
+  RankOptions clearFilters() => RankOptions(sort: sort, shape: shape);
 
   RankOptions copyWith({
-    RankSortBy? sortBy,
-    int? sortSeries,
-    bool? ascending,
+    RankSort? sort,
     String? query,
-    double? minValue,
-    bool clearMinValue = false,
     bool? hideZero,
     Set<int>? hiddenSeries,
-    int? limit,
-    bool clearLimit = false,
+    Set<String>? pilihan,
     RankChartShape? shape,
   }) {
     return RankOptions(
-      sortBy: sortBy ?? this.sortBy,
-      sortSeries: sortSeries ?? this.sortSeries,
-      ascending: ascending ?? this.ascending,
+      sort: sort ?? this.sort,
       query: query ?? this.query,
-      minValue: clearMinValue ? null : (minValue ?? this.minValue),
       hideZero: hideZero ?? this.hideZero,
       hiddenSeries: hiddenSeries ?? this.hiddenSeries,
-      limit: clearLimit ? null : (limit ?? this.limit),
+      pilihan: pilihan ?? this.pilihan,
       shape: shape ?? this.shape,
     );
   }
