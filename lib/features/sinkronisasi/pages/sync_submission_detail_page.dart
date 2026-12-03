@@ -465,7 +465,20 @@ class _SubmissionDetailPageState extends State<SubmissionDetailPage> {
   }
 }
 
-/// Checklist bagian form yang masih perlu dilengkapi.
+/// Ikon tiap bagian formulir, mengikuti urutan dari
+/// [DraftCompletenessChecker.checkModules].
+const List<IconData> _ikonDraftBagian = <IconData>[
+  Icons.store_outlined,
+  Icons.location_city_outlined,
+  Icons.gps_fixed_rounded,
+  Icons.contact_phone_outlined,
+  Icons.travel_explore_rounded,
+  Icons.fact_check_outlined,
+  Icons.photo_camera_outlined,
+];
+
+/// Ringkasan kelengkapan draft pada halaman Detail Ajuan.
+/// Menggunakan pemeriksaan modul yang sama dengan SyncDraftCard.
 class _DraftChecklistCard extends StatelessWidget {
   const _DraftChecklistCard({required this.data});
 
@@ -473,36 +486,193 @@ class _DraftChecklistCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<DraftMissingItem> missing = DraftCompletenessChecker.check(
+    final List<DraftModule> modules = DraftCompletenessChecker.checkModules(
       data.payload,
       data.photoPaths,
     );
+    final int total = modules.length;
+    final int lengkap = modules.where((DraftModule m) => m.isComplete).length;
+    final int tertunda = total - lengkap;
+    final int persen = total == 0 ? 0 : ((lengkap / total) * 100).round();
+    final bool semuaLengkap = total > 0 && lengkap == total;
+    final Color progressColor = semuaLengkap
+        ? AppTheme.success
+        : AppTheme.primaryColor;
 
     return DetailCard(
       icon: Icons.checklist_rounded,
       title: 'Data Yang Belum Lengkap',
-      child: missing.isEmpty
-          ? Row(
-              children: <Widget>[
-                const Icon(
-                  Icons.check_circle_rounded,
-                  size: 16,
-                  color: AppTheme.success,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  'Progres Kelengkapan Formulir',
+                  style: TextStyle(
+                    color: AppTheme.textColor(context),
+                    fontSize: AppTheme.fontIsiKecil,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Semua data sudah lengkap. Tekan "Lanjutkan Isi" untuk '
-                    'meninjau kembali sebelum dikirim.',
-                    style: TextStyle(
-                      fontSize: AppTheme.fontIsiKecil,
-                      color: AppTheme.textSecondary(context),
-                    ),
+              ),
+              Text(
+                '$persen%',
+                style: TextStyle(
+                  color: progressColor,
+                  fontSize: AppTheme.fontIsi,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: total == 0 ? 0 : lengkap / total,
+              minHeight: 7,
+              color: progressColor,
+              backgroundColor: AppTheme.border(context),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '$lengkap dari $total bagian lengkap',
+                  style: TextStyle(
+                    color: AppTheme.textSecondary(context),
+                    fontSize: AppTheme.fontKeterangan,
+                  ),
+                ),
+              ),
+              Text(
+                '$tertunda bagian tertunda',
+                style: TextStyle(
+                  color: AppTheme.textSecondary(context),
+                  fontSize: AppTheme.fontKeterangan,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            'RINCIAN BAGIAN FORMULIR',
+            style: TextStyle(
+              color: AppTheme.textSecondary(context),
+              fontSize: AppTheme.fontKeterangan,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.3,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (int i = 0; i < modules.length; i++)
+            _DraftModuleRow(
+              nomor: i + 1,
+              module: modules[i],
+              icon: i < _ikonDraftBagian.length
+                  ? _ikonDraftBagian[i]
+                  : Icons.circle_outlined,
+            ),
+          if (semuaLengkap) ...<Widget>[
+            const SizedBox(height: 4),
+            Text(
+              'Semua bagian sudah lengkap. Tekan "Lanjutkan Isi" untuk '
+              'meninjau kembali sebelum data dikirim.',
+              style: TextStyle(
+                color: AppTheme.textSecondary(context),
+                fontSize: AppTheme.fontKeterangan,
+                height: 1.35,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DraftModuleRow extends StatelessWidget {
+  const _DraftModuleRow({
+    required this.nomor,
+    required this.module,
+    required this.icon,
+  });
+
+  final int nomor;
+  final DraftModule module;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool lengkap = module.isComplete;
+    final Color color = lengkap ? AppTheme.success : AppTheme.warning;
+    final String keterangan = lengkap
+        ? (module.completeNote ?? 'Sudah lengkap')
+        : 'Belum diisi: ${module.missing.join(', ')}';
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+      decoration: BoxDecoration(
+        color: lengkap
+            ? AppTheme.tintBackground(
+                context,
+                AppTheme.success,
+                AppTheme.menuKeamananBg,
+              )
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Container(
+            width: 26,
+            height: 26,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              lengkap ? Icons.check_rounded : icon,
+              size: 15,
+              color: color,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '$nomor. ${module.title}',
+                  style: TextStyle(
+                    color: AppTheme.textColor(context),
+                    fontSize: AppTheme.fontIsiKecil,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  keterangan,
+                  style: TextStyle(
+                    color: lengkap
+                        ? AppTheme.textSecondary(context)
+                        : AppTheme.tintForeground(context, AppTheme.warning),
+                    fontSize: AppTheme.fontKeterangan,
+                    height: 1.3,
                   ),
                 ),
               ],
-            )
-          : DraftMissingList(items: missing),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
