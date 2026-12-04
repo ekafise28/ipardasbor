@@ -1,6 +1,5 @@
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart';
-import 'package:ipardasbor/features/hotel/data_hotel/models/hotel_page_result.dart'
-    show HotelPagination;
+import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
@@ -97,7 +96,7 @@ class WismanBpsResult {
   final List<WismanBpsPintuTotal> perPintu;
   final List<WismanBpsGrup> grup;
   final List<WismanBpsRow> items;
-  final HotelPagination pagination;
+  final PaginationInfo pagination;
 
   factory WismanBpsResult.fromJson(Map<String, dynamic> j) {
     final Map<String, dynamic> meta = asMap(j['meta']);
@@ -117,7 +116,7 @@ class WismanBpsResult {
       ).map(WismanBpsPintuTotal.fromJson).toList(),
       grup: asMapList(chart['groups']).map(WismanBpsGrup.fromJson).toList(),
       items: asMapList(j['items']).map(WismanBpsRow.fromJson).toList(),
-      pagination: HotelPagination.fromJson(asMap(j['pagination'])),
+      pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }
 }

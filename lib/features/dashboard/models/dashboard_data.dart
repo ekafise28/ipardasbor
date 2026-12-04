@@ -1,4 +1,5 @@
-import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt;
+import 'package:ipardasbor/shared/utils/json_parse.dart'
+    show asInt, asMap, asMapList;
 
 class DashboardData {
   final DashboardProvince province;
@@ -30,20 +31,18 @@ class DashboardData {
 
   factory DashboardData.fromJson(Map<String, dynamic> json) {
     return DashboardData(
-      province: DashboardProvince.fromJson(_asMap(json['provinsi'])),
-      period: DashboardPeriod.fromJson(_asMap(json['periode'])),
-      activeFilter: DashboardActiveFilter.fromJson(
-        _asMap(json['filter_aktif']),
-      ),
+      province: DashboardProvince.fromJson(asMap(json['provinsi'])),
+      period: DashboardPeriod.fromJson(asMap(json['periode'])),
+      activeFilter: DashboardActiveFilter.fromJson(asMap(json['filter_aktif'])),
       filterOptions: DashboardFilterOptions.fromJson(
-        _asMap(json['opsi_filter']),
+        asMap(json['opsi_filter']),
       ),
-      summary: DashboardSummary.fromJson(_asMap(json['ringkasan'])),
-      districtRecap: _asMapList(json['rekap_kabupaten']),
-      platformRecap: _asMapList(json['rekap_platform']),
-      productTypeRecap: _asMapList(json['rekap_jenis_produk']),
-      charts: DashboardCharts.fromJson(_asMap(json['chart'])),
-      map: DashboardMapData.fromJson(_asMap(json['peta'])),
+      summary: DashboardSummary.fromJson(asMap(json['ringkasan'])),
+      districtRecap: asMapList(json['rekap_kabupaten']),
+      platformRecap: asMapList(json['rekap_platform']),
+      productTypeRecap: asMapList(json['rekap_jenis_produk']),
+      charts: DashboardCharts.fromJson(asMap(json['chart'])),
+      map: DashboardMapData.fromJson(asMap(json['peta'])),
     );
   }
 }
@@ -123,10 +122,10 @@ class DashboardFilterOptions {
 
   factory DashboardFilterOptions.fromJson(Map<String, dynamic> json) {
     return DashboardFilterOptions(
-      provinces: _asMapList(
+      provinces: asMapList(
         json['provinsi'],
       ).map(ProvinceOption.fromJson).toList(),
-      districts: _asMapList(
+      districts: asMapList(
         json['kabupaten'],
       ).map(DistrictOption.fromJson).toList(),
       dataSources: _asStringList(json['sumber_data']),
@@ -239,8 +238,8 @@ class DashboardMapData {
   factory DashboardMapData.fromJson(Map<String, dynamic> json) {
     return DashboardMapData(
       displayed: _asBool(json['ditampilkan']),
-      configuration: _asMap(json['konfigurasi']),
-      points: _asMapList(json['titik']),
+      configuration: asMap(json['konfigurasi']),
+      points: asMapList(json['titik']),
     );
   }
 }
@@ -250,26 +249,6 @@ class DashboardMapData {
 | JSON HELPERS
 |--------------------------------------------------------------------------
 */
-
-Map<String, dynamic> _asMap(dynamic value) {
-  if (value is Map<String, dynamic>) {
-    return value;
-  }
-
-  if (value is Map) {
-    return value.map((key, item) => MapEntry(key.toString(), item));
-  }
-
-  return <String, dynamic>{};
-}
-
-List<Map<String, dynamic>> _asMapList(dynamic value) {
-  if (value is! List) {
-    return <Map<String, dynamic>>[];
-  }
-
-  return value.map(_asMap).toList();
-}
 
 List<String> _asStringList(dynamic value) {
   if (value is! List) {

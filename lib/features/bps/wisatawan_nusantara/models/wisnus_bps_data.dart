@@ -1,6 +1,5 @@
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart';
-import 'package:ipardasbor/features/hotel/data_hotel/models/hotel_page_result.dart'
-    show HotelPagination;
+import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
@@ -60,7 +59,7 @@ class WisnusBpsResult {
   /// (skalanya jauh di atas provinsi); tampilkan catatan di layar.
   final bool nasionalTidakIkut;
   final List<WisnusBpsRow> items;
-  final HotelPagination pagination;
+  final PaginationInfo  pagination;
 
   factory WisnusBpsResult.fromJson(Map<String, dynamic> j) {
     final Map<String, dynamic> meta = asMap(j['meta']);
@@ -77,7 +76,7 @@ class WisnusBpsResult {
       totalSeries: asInt(chart['total_series']),
       nasionalTidakIkut: chart['nasional_tidak_ikut'] == true,
       items: asMapList(j['items']).map(WisnusBpsRow.fromJson).toList(),
-      pagination: HotelPagination.fromJson(asMap(j['pagination'])),
+      pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }
 }

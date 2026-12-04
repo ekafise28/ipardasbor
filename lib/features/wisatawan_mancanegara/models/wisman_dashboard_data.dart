@@ -1,23 +1,8 @@
 // Model data dashboard Wisman. Bentuknya mengikuti JSON dari
 // DashboardOperasionalWismanController@data (isi kunci "data").
 
+import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasInt;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
-
-String _str(dynamic v, [String fallback = '']) =>
-    v == null ? fallback : v.toString();
-
-List<dynamic> _list(dynamic v) => v is List ? v : const <dynamic>[];
-
-Map<String, dynamic> _map(dynamic v) =>
-    v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
-
-List<int?> _bulan12(dynamic v) {
-  final List<int?> out = _list(v).map(asIntOrNull).toList();
-  while (out.length < 12) {
-    out.add(null);
-  }
-  return out;
-}
 
 class WismanSummary {
   const WismanSummary({
@@ -37,15 +22,12 @@ class WismanSummary {
   final int topGateTotal;
 
   factory WismanSummary.fromJson(Map<String, dynamic> json) {
-    final dynamic gate = json['top_gate'];
     return WismanSummary(
       total: asInt(json['total']),
       ytd: asInt(json['ytd']),
       ytdYear: asInt(json['ytd_year']),
       ytdMonth: asInt(json['ytd_month']),
-      topGate: gate == null || gate.toString().trim().isEmpty
-          ? null
-          : gate.toString(),
+      topGate: asStringOrNull(json['top_gate']),
       topGateTotal: asInt(json['top_gate_total']),
     );
   }
@@ -63,7 +45,7 @@ class WismanMonthlySeries {
   factory WismanMonthlySeries.fromJson(Map<String, dynamic> json) {
     return WismanMonthlySeries(
       tahun: asInt(json['tahun']),
-      data: _bulan12(json['data']),
+      data: duaBelasInt(json['data']),
     );
   }
 }
@@ -84,10 +66,10 @@ class WismanGateSeries {
 
   factory WismanGateSeries.fromJson(Map<String, dynamic> json) {
     return WismanGateSeries(
-      province: _str(json['province'], '-'),
+      province: asString(json['province'], '-'),
       year: asInt(json['year']),
-      label: _str(json['label'], '-'),
-      months: _bulan12(json['months']),
+      label: asString(json['label'], '-'),
+      months: duaBelasInt(json['months']),
     );
   }
 }
@@ -100,7 +82,7 @@ class WismanRank {
 
   factory WismanRank.fromJson(Map<String, dynamic> json) {
     return WismanRank(
-      label: _str(json['label'], '-'),
+      label: asString(json['label'], '-'),
       total: asInt(json['total']),
     );
   }
@@ -128,21 +110,21 @@ class WismanDashboardData {
   final List<WismanRank> topProvinces;
 
   static List<WismanGateSeries> _gate(dynamic v) =>
-      _list(v).map((dynamic e) => WismanGateSeries.fromJson(_map(e))).toList();
+      asMapList(v).map(WismanGateSeries.fromJson).toList();
 
   static List<WismanRank> _rank(dynamic v) =>
-      _list(v).map((dynamic e) => WismanRank.fromJson(_map(e))).toList();
+      asMapList(v).map(WismanRank.fromJson).toList();
 
   factory WismanDashboardData.fromJson(Map<String, dynamic> json) {
-    final Map<String, dynamic> charts = _map(json['charts']);
-    final Map<String, dynamic> gates = _map(charts['gate_comparisons']);
+    final Map<String, dynamic> charts = asMap(json['charts']);
+    final Map<String, dynamic> gates = asMap(charts['gate_comparisons']);
 
     return WismanDashboardData(
-      summary: WismanSummary.fromJson(_map(json['summary'])),
-      updatedAt: _str(_map(json['meta'])['updated_at'], '-'),
-      monthly: _list(
+      summary: WismanSummary.fromJson(asMap(json['summary'])),
+      updatedAt: asString(asMap(json['meta'])['updated_at'], '-'),
+      monthly: asMapList(
         charts['monthly'],
-      ).map((dynamic e) => WismanMonthlySeries.fromJson(_map(e))).toList(),
+      ).map(WismanMonthlySeries.fromJson).toList(),
       gateLand: _gate(gates['darat']),
       gateSea: _gate(gates['laut']),
       gateAir: _gate(gates['udara']),

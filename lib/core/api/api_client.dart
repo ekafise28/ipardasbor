@@ -3,14 +3,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-
-import '../../app/app_navigator.dart';
-import '../storage/secure_storage.dart';
-import 'api_endpoints.dart';
-import 'api_exception.dart';
-
-import '../cache/api_cache.dart';
-import '../cache/cache_status.dart';
+import 'package:ipardasbor/app/app_navigator.dart';
+import 'package:ipardasbor/core/api/api_endpoints.dart';
+import 'package:ipardasbor/core/api/api_exception.dart';
+import 'package:ipardasbor/core/cache/api_cache.dart';
+import 'package:ipardasbor/core/cache/cache_status.dart';
+import 'package:ipardasbor/core/storage/secure_storage.dart';
 
 class ApiClient {
   ApiClient({http.Client? client})

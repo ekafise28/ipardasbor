@@ -1,5 +1,5 @@
-import 'package:ipardasbor/features/hotel/data_hotel/models/hotel_page_result.dart'
-    show HotelPagination;
+import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Satu baris grafik batang: satu provinsi, satu nilai per tahun.
 /// [values] sejajar dengan [OkupansiNonBintangChart.tahun];
@@ -13,9 +13,7 @@ class OkupansiNonBintangBaris {
   factory OkupansiNonBintangBaris.fromJson(Map<String, dynamic> j) =>
       OkupansiNonBintangBaris(
         provinsi: '${j['provinsi'] ?? '-'}',
-        values: (j['values'] as List<dynamic>? ?? const <dynamic>[])
-            .map((dynamic e) => e == null ? null : (e as num).toDouble())
-            .toList(),
+        values: asList(j['values']).map(asDoubleOrNull).toList(),
       );
 }
 
@@ -28,13 +26,10 @@ class OkupansiNonBintangChart {
 
   factory OkupansiNonBintangChart.fromJson(Map<String, dynamic> j) =>
       OkupansiNonBintangChart(
-        tahun: (j['tahun'] as List<dynamic>? ?? const <dynamic>[])
-            .map((dynamic e) => (e as num).toInt())
-            .toList(),
-        baris: (j['baris'] as List<dynamic>? ?? const <dynamic>[])
-            .whereType<Map<String, dynamic>>()
-            .map(OkupansiNonBintangBaris.fromJson)
-            .toList(),
+        tahun: asIntList(j['tahun']),
+        baris: asMapList(
+          j['baris'],
+        ).map(OkupansiNonBintangBaris.fromJson).toList(),
       );
 }
 
@@ -56,8 +51,8 @@ class OkupansiNonBintangRow {
   factory OkupansiNonBintangRow.fromJson(Map<String, dynamic> j) =>
       OkupansiNonBintangRow(
         provinsi: '${j['provinsi'] ?? '-'}',
-        tahun: (j['tahun'] as num?)?.toInt() ?? 0,
-        persentase: (j['persentase'] as num?)?.toDouble() ?? 0,
+        tahun: asInt(j['tahun']),
+        persentase: asDouble(j['persentase']),
       );
 }
 
@@ -75,29 +70,19 @@ class OkupansiNonBintangResult {
   final List<String> provinsi;
   final OkupansiNonBintangChart chart;
   final List<OkupansiNonBintangRow> items;
-  final HotelPagination pagination;
+  final PaginationInfo pagination;
 
   factory OkupansiNonBintangResult.fromJson(Map<String, dynamic> j) {
-    final Map<String, dynamic> meta =
-        (j['meta'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+    final Map<String, dynamic> meta = asMap(j['meta']);
 
     return OkupansiNonBintangResult(
-      tahun: (meta['tahun'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => (e as num).toInt())
-          .toList(),
-      provinsi: (meta['provinsi'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => '$e')
-          .toList(),
-      chart: OkupansiNonBintangChart.fromJson(
-        (j['chart'] as Map<String, dynamic>?) ?? <String, dynamic>{},
-      ),
-      items: (j['items'] as List<dynamic>? ?? const <dynamic>[])
-          .whereType<Map<String, dynamic>>()
-          .map(OkupansiNonBintangRow.fromJson)
-          .toList(),
-      pagination: HotelPagination.fromJson(
-        (j['pagination'] as Map<String, dynamic>?) ?? <String, dynamic>{},
-      ),
+      tahun: asIntList(meta['tahun']),
+      provinsi: asStringList(meta['provinsi']),
+      chart: OkupansiNonBintangChart.fromJson(asMap(j['chart'])),
+      items: asMapList(
+        j['items'],
+      ).map(OkupansiNonBintangRow.fromJson).toList(),
+      pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }
 }

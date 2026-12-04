@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ipardasbor/shared/widgets/dashboard_parts.dart' show KpiGrid;
 
 import '../../app/app_theme.dart';
 
@@ -1248,75 +1249,66 @@ class _KelolaAkunCardSkeleton extends StatelessWidget {
   }
 }
 
-/// Meniru IndustriKpiCards
-/// (features/industri_pariwisata/widgets/industri_kpi_cards.dart):
-/// 3 kartu ringkasan, bertumpuk di HP dan sejajar di layar lebar.
-class IndustriKpiSkeleton extends StatelessWidget {
-  const IndustriKpiSkeleton({super.key});
+/// Kerangka kartu KPI dashboard ([count] kartu), memakai [KpiGrid] supaya
+/// susunannya sama dengan kartu aslinya.
+class KpiSkeleton extends StatelessWidget {
+  const KpiSkeleton({super.key, this.count = 3});
+
+  final int count;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Memuat ringkasan usaha',
+      label: 'Memuat ringkasan',
       child: ExcludeSemantics(
-        child: LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            if (constraints.maxWidth >= 700) {
-              return const Row(
-                children: <Widget>[
-                  Expanded(child: _IndustriKpiCardSkeleton()),
-                  SizedBox(width: 12),
-                  Expanded(child: _IndustriKpiCardSkeleton()),
-                  SizedBox(width: 12),
-                  Expanded(child: _IndustriKpiCardSkeleton()),
-                ],
-              );
-            }
-            return const Column(
-              children: <Widget>[
-                _IndustriKpiCardSkeleton(),
-                SizedBox(height: 12),
-                _IndustriKpiCardSkeleton(),
-                SizedBox(height: 12),
-                _IndustriKpiCardSkeleton(),
-              ],
-            );
-          },
+        child: SkeletonShimmer(
+          child: KpiGrid(
+            children: <Widget>[
+              for (int i = 0; i < count; i++)
+                const SkeletonBox(height: 118, radius: 16),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _IndustriKpiCardSkeleton extends StatelessWidget {
-  const _IndustriKpiCardSkeleton();
+/// Kerangka kartu grafik dashboard (judul, grafik, tabel), sebanyak [count].
+/// Tanpa SkeletonShimmer di luar: SkeletonCard sudah membungkus isinya
+/// sendiri, dan shimmer di luarnya akan ikut mewarnai latar kartu.
+class ChartCardSkeleton extends StatelessWidget {
+  const ChartCardSkeleton({super.key, this.count = 2});
+
+  final int count;
 
   @override
   Widget build(BuildContext context) {
-    return SkeletonCard(
-      radius: 18,
-      padding: const EdgeInsets.all(18),
-      margin: EdgeInsets.zero,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 82),
-        child: const Row(
+    return Semantics(
+      label: 'Memuat grafik',
+      child: ExcludeSemantics(
+        child: Column(
           children: <Widget>[
-            // Kotak ikon
-            SkeletonBox(width: 48, height: 48, radius: 14),
-            SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  SkeletonBar(widthFactor: 0.5, height: 12),
-                  SizedBox(height: 8),
-                  SkeletonBox(width: 120, height: 26, radius: 6),
-                  SizedBox(height: 8),
-                  SkeletonBar(widthFactor: 0.85, height: 10),
-                ],
+            for (int i = 0; i < count; i++) ...<Widget>[
+              if (i > 0) const SizedBox(height: 14),
+              const SkeletonCard(
+                radius: 12,
+                padding: EdgeInsets.all(18),
+                margin: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    SkeletonBox(height: 12, radius: 6),
+                    SizedBox(height: 8),
+                    SkeletonBox(height: 16, radius: 6),
+                    SizedBox(height: 16),
+                    SkeletonBox(height: 190, radius: 14),
+                    SizedBox(height: 16),
+                    SkeletonBox(height: 70, radius: 10),
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

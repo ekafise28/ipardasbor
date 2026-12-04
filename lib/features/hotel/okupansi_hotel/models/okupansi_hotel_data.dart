@@ -1,6 +1,6 @@
-import 'package:ipardasbor/shared/utils/formatters.dart';
-
-import '../../data_hotel/models/hotel_page_result.dart' show HotelPagination;
+import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Satu deret grafik: satu provinsi (atau INDONESIA) pada satu tahun.
 /// [values] selalu 12 elemen, null = belum ada data bulan itu.
@@ -27,9 +27,9 @@ class OkupansiSeries {
   factory OkupansiSeries.fromJson(Map<String, dynamic> j) => OkupansiSeries(
     label: '${j['label'] ?? ''}',
     provinsi: '${j['provinsi'] ?? ''}',
-    tahun: (j['tahun'] as num?)?.toInt() ?? 0,
+    tahun: asInt(j['tahun']),
     values: duaBelasDouble(j['values']),
-    rataRata: (j['rata_rata'] as num?)?.toDouble() ?? 0,
+    rataRata: asDouble(j['rata_rata']),
     nasional: j['nasional'] == true,
   );
 }
@@ -55,13 +55,13 @@ class OkupansiHotelRow {
   final double? rataRata;
 
   factory OkupansiHotelRow.fromJson(Map<String, dynamic> j) => OkupansiHotelRow(
-    hotelId: (j['hotel_id'] as num?)?.toInt() ?? 0,
+    hotelId: asInt(j['hotel_id']),
     namaHotel: '${j['nama_hotel'] ?? '-'}',
     provinsi: '${j['provinsi'] ?? '-'}',
     kabKota: '${j['kab_kota'] ?? '-'}',
-    tahun: (j['tahun'] as num?)?.toInt() ?? 0,
+    tahun: asInt(j['tahun']),
     bulan: duaBelasDouble(j['bulan']),
-    rataRata: (j['rata_rata'] as num?)?.toDouble(),
+    rataRata: asDoubleOrNull(j['rata_rata']),
   );
 }
 
@@ -87,37 +87,23 @@ class OkupansiHotelResult {
   final bool seriesDipotong;
   final int totalSeries;
   final List<OkupansiHotelRow> items;
-  final HotelPagination pagination;
+  final PaginationInfo pagination;
 
   factory OkupansiHotelResult.fromJson(Map<String, dynamic> j) {
-    List<Map<String, dynamic>> daftar(dynamic v) =>
-        (v as List<dynamic>? ?? const <dynamic>[])
-            .whereType<Map<String, dynamic>>()
-            .toList();
-
-    final Map<String, dynamic> meta =
-        (j['meta'] as Map<String, dynamic>?) ?? <String, dynamic>{};
-    final Map<String, dynamic> sum =
-        (j['summary'] as Map<String, dynamic>?) ?? <String, dynamic>{};
-    final Map<String, dynamic> chart =
-        (j['chart'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+    final Map<String, dynamic> meta = asMap(j['meta']);
+    final Map<String, dynamic> sum = asMap(j['summary']);
+    final Map<String, dynamic> chart = asMap(j['chart']);
 
     return OkupansiHotelResult(
-      tahun: (meta['tahun'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => (e as num).toInt())
-          .toList(),
-      provinsi: (meta['provinsi'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => '$e')
-          .toList(),
-      rataRata: (sum['rata_rata'] as num?)?.toDouble() ?? 0,
-      jumlahHotel: (sum['jumlah_hotel'] as num?)?.toInt() ?? 0,
-      series: daftar(chart['series']).map(OkupansiSeries.fromJson).toList(),
+      tahun: asIntList(meta['tahun']),
+      provinsi: asStringList(meta['provinsi']),
+      rataRata: asDouble(sum['rata_rata']),
+      jumlahHotel: asInt(sum['jumlah_hotel']),
+      series: asMapList(chart['series']).map(OkupansiSeries.fromJson).toList(),
       seriesDipotong: chart['series_dipotong'] == true,
-      totalSeries: (chart['total_series'] as num?)?.toInt() ?? 0,
-      items: daftar(j['items']).map(OkupansiHotelRow.fromJson).toList(),
-      pagination: HotelPagination.fromJson(
-        (j['pagination'] as Map<String, dynamic>?) ?? <String, dynamic>{},
-      ),
+      totalSeries: asInt(chart['total_series']),
+      items: asMapList(j['items']).map(OkupansiHotelRow.fromJson).toList(),
+      pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }
 }

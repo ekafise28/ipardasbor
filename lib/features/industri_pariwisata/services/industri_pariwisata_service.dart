@@ -1,11 +1,10 @@
+import 'package:ipardasbor/core/api/api_client.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-
-import '../../../core/api/api_client.dart';
-import '../models/industri_dashboard_data.dart';
-import '../models/industri_filter.dart';
-import '../models/industri_option.dart';
-import '../models/industri_parse.dart';
-import '../models/industri_ranking.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_filter.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_option.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class IndustriPariwisataService {
   IndustriPariwisataService(this._api);
@@ -17,9 +16,9 @@ class IndustriPariwisataService {
   Future<IndustriFilterOptions> fetchFilterOptions() async {
     final dynamic json = await _api.get(
       ApiEndpoints.dashboardPariwisataSummary,
-      queryParameters: {'section': 'filters'},
+      queryParameters: <String, dynamic>{'section': 'filters'},
     );
-    return IndustriFilterOptions.fromJson(parseMap(parseMap(json)['filters']));
+    return IndustriFilterOptions.fromJson(asMap(asMap(json)['filters']));
   }
 
   /// 3 kartu KPI + 4 grafik, sesuai filter.
@@ -29,10 +28,10 @@ class IndustriPariwisataService {
       ApiEndpoints.dashboardPariwisataFilter,
       body: filter.toJson(),
     );
-    return IndustriDashboardData.fromJson(parseMap(json));
+    return IndustriDashboardData.fromJson(asMap(json));
   }
 
-  /// Satu tabel peringkat Top 20 (dipakai di tahap berikutnya).
+  /// Satu tabel peringkat Top 20.
   /// GET `/summary?section=<pariwisata|kbli|provinsi|kota>&tahun[0]=...`
   Future<List<IndustriRankingRow>> fetchRanking(
     IndustriRankingSection section,
@@ -40,16 +39,16 @@ class IndustriPariwisataService {
   ) async {
     final dynamic json = await _api.get(
       ApiEndpoints.dashboardPariwisataSummary,
-      queryParameters: {...filter.toQueryParams(), 'section': section.key},
+      queryParameters: <String, dynamic>{
+        ...filter.toQueryParams(),
+        'section': section.key,
+      },
     );
 
-    return parseList(parseMap(json)[section.key])
-        .whereType<Map>()
+    return asMapList(asMap(json)[section.key])
         .map(
-          (row) => IndustriRankingRow.fromJson(
-            section,
-            Map<String, dynamic>.from(row),
-          ),
+          (Map<String, dynamic> row) =>
+              IndustriRankingRow.fromJson(section, row),
         )
         .toList();
   }
@@ -61,18 +60,10 @@ class IndustriPariwisataService {
     );
 
     // Server bisa membalas langsung berupa list, atau dibungkus {"data": [...]}.
-    final List<dynamic> rows = json is List
-        ? json
-        : parseList(parseMap(json)['data']);
+    final dynamic rows = json is List ? json : asMap(json)['data'];
 
-    final List<IndustriOption> result = [];
-    for (final dynamic row in rows) {
-      if (row is! Map) continue;
-      final IndustriOption? option = IndustriOption.kotaFromJson(
-        Map<String, dynamic>.from(row),
-      );
-      if (option != null) result.add(option);
-    }
-    return result;
+    return asMapList(
+      rows,
+    ).map(IndustriOption.kotaFromJson).whereType<IndustriOption>().toList();
   }
 }

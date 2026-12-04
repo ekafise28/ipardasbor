@@ -5,6 +5,8 @@
 // Objek ini "immutable" (tidak diubah setelah dibuat). Kalau ada perubahan,
 // kita membuat objek baru lewat copyWith(). Ini pola standar Flutter.
 
+import 'package:ipardasbor/shared/utils/query_params.dart';
+
 class IndustriFilter {
   const IndustriFilter({
     this.tahun = const [],
@@ -46,27 +48,11 @@ class IndustriFilter {
     'kbli': kbli,
   };
 
-  /// Untuk request GET /summary (query string).
-  ///
-  /// ApiClient.get hanya menerima SATU nilai per kunci, lalu memakai
-  /// toString(). List yang dikirim langsung akan menjadi teks "[2025, 2026]"
-  /// yang tidak terbaca Laravel. Jadi list dikirim dengan kunci berindeks:
-  ///   tahun[0]=2025&tahun[1]=2026
-  /// PHP/Laravel membacanya sebagai array biasa: $request->input('tahun').
-  Map<String, dynamic> toQueryParams() {
-    final Map<String, dynamic> params = {};
-
-    // Fungsi kecil di dalam fungsi: mengubah satu list jadi kunci berindeks.
-    void tambah(String nama, List<String> values) {
-      for (int i = 0; i < values.length; i++) {
-        params['$nama[$i]'] = values[i];
-      }
-    }
-
-    tambah('tahun', tahun);
-    tambah('provinsi', provinsi);
-    tambah('kota', kota);
-    tambah('kbli', kbli);
-    return params;
-  }
+  /// Untuk request GET /summary (query string berindeks, lihat [indexedQuery]).
+  Map<String, String> toQueryParams() => indexedQuery(<String, List<String>>{
+    'tahun': tahun,
+    'provinsi': provinsi,
+    'kota': kota,
+    'kbli': kbli,
+  });
 }

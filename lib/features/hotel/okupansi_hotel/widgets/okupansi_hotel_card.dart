@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/hotel/okupansi_hotel/widgets/okupansi_bulan_grid.dart'
-    show OkupansiBulanGrid;
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
+import 'package:ipardasbor/shared/widgets/month_grid.dart';
 
 import '../models/okupansi_hotel_data.dart';
 
@@ -53,7 +52,7 @@ class OkupansiHotelCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          OkupansiBulanGrid(bulan: item.bulan),
+          MonthGrid.persen(bulan: item.bulan),
         ],
       ),
     );

@@ -1,3 +1,5 @@
+import 'package:ipardasbor/shared/utils/json_parse.dart' show asData;
+
 import '../../../../core/api/api_client.dart';
 import '../../../../core/api/api_endpoints.dart';
 import '../models/hotel_filter.dart';
@@ -11,12 +13,7 @@ class DataHotelService {
 
   final ApiClient _api;
 
-  Map<String, dynamic> _data(dynamic r) {
-    final Map<String, dynamic> body = r is Map<String, dynamic>
-        ? r
-        : <String, dynamic>{};
-    return (body['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
-  }
+
 
   Future<HotelPageResult> fetch({
     required HotelFilter filter,
@@ -26,12 +23,12 @@ class DataHotelService {
       ApiEndpoints.dataHotel,
       queryParameters: filter.toQueryParameters(page),
     );
-    return HotelPageResult.fromJson(_data(r));
+    return HotelPageResult.fromJson(asData(r));
   }
 
   Future<HotelItem> detail(int id) async {
     final dynamic r = await _api.get(ApiEndpoints.dataHotelDetail(id));
-    return HotelItem.fromJson(_data(r));
+    return HotelItem.fromJson(asData(r));
   }
 
   // ---- CRUD (dipakai Batch 3, hanya tampil untuk Admin) ----

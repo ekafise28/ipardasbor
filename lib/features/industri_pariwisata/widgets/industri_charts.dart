@@ -1,24 +1,18 @@
 // Seksi "Ikhtisar Strategis": 4 grafik + tabel data + tombol salin + perbesar.
 // Padanan blok chart-wrap, chart-data-panel, dan modal detail di
 // resources/views/dashboard/pariwisata/index.blade.php.
-//
-// Grafik memakai paket fl_chart (sudah dipakai di fitur Dashboard).
 
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
-import 'package:ipardasbor/shared/widgets/app_sheet.dart';
-
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/shared/charts/chart_table_card.dart';
+import 'package:ipardasbor/shared/charts/donut_chart.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show SkeletonCard, SkeletonBox, SkeletonShimmer;
-
-/// 12.5 -> "12,5"
-String _persen(double v) => v.toStringAsFixed(1).replaceFirst('.', ',');
+    show ChartCardSkeleton;
 
 // ======================================================================
 // Judul seksi (dipakai juga oleh tabel peringkat)
@@ -86,11 +80,7 @@ class IndustriChartSection extends StatelessWidget {
     if (data == null && loading) {
       return const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          judul,
-          SizedBox(height: 14),
-          IndustriChartSkeleton(),
-        ],
+        children: <Widget>[judul, SizedBox(height: 14), ChartCardSkeleton()],
       );
     }
 
@@ -162,133 +152,42 @@ class IndustriChartCard extends StatelessWidget {
   /// true = grafik batang (Tahun), false = donat.
   final bool bar;
 
-  void _openDetail(BuildContext context) {
-    showTitledSheet<void>(
-      context,
-      title: title,
-      builder: (BuildContext _) =>
-          _ChartView(data: data, bar: bar, height: bar ? 340 : 300),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
-        border: Border.all(color: AppTheme.border(context), width: 0.5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      kicker.toUpperCase(),
-                      style: const TextStyle(
-                        color: AppTheme.primaryColor,
-                        fontSize: AppTheme.fontSumbu,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: AppTheme.textColor(context),
-                        fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Tooltip(
-                message: 'Perbesar grafik',
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () => _openDetail(context),
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: AppTheme.border(context),
-                        width: 0.5,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.open_in_full_rounded,
-                      size: 16,
-                      color: AppTheme.textSecondary(context),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 13),
-          _ChartView(data: data, bar: bar, height: bar ? 260 : 210),
-          _DataPanel(title: tableTitle, labelHeader: labelHeader, data: data),
-        ],
-      ),
-    );
-  }
-}
-
-// ======================================================================
-// Grafik
-// ======================================================================
-
-class _ChartView extends StatelessWidget {
-  const _ChartView({
-    required this.data,
-    required this.bar,
-    required this.height,
-  });
-
-  final IndustriChartData? data;
-  final bool bar;
-  final double height;
-
   @override
   Widget build(BuildContext context) {
     final IndustriChartData? d = data;
     final bool kosong = d == null || d.isEmpty || (!bar && d.total == 0);
+    final List<String> labels = d?.labels ?? const <String>[];
+    final List<int> values = d?.values ?? const <int>[];
+    int nilai(int i) => i < values.length ? values[i] : 0;
 
-    if (kosong) {
-      return SizedBox(
-        height: height,
-        child: Center(
-          child: Text(
-            'Tidak ada data untuk filter ini.',
-            style: TextStyle(
-              color: AppTheme.textSecondary(context),
-              fontSize: AppTheme.fontIsiKecil,
+    return ChartTableCard(
+      kicker: kicker,
+      title: title,
+      tableTitle: tableTitle,
+      note: 'Sesuai grafik dan filter aktif',
+      kosong: kosong,
+      chart: (bool besar) => bar
+          ? SizedBox(
+              height: besar ? 340 : 260,
+              child: _BarView(data: d!),
+            )
+          : DonutChart(
+              height: besar ? 300 : 210,
+              labels: d!.labels,
+              values: <double>[for (final int v in d.values) v.toDouble()],
             ),
-          ),
-        ),
-      );
-    }
-
-    if (bar) {
-      return SizedBox(
-        height: height,
-        child: _BarView(data: d),
-      );
-    }
-    return _DoughnutView(data: d, height: height);
+      headers: <String>[labelHeader, 'Jumlah Usaha'],
+      columnWidths: const <double>[100],
+      valueColor: AppTheme.primaryColor,
+      rows: <List<String>>[
+        for (int i = 0; i < labels.length; i++)
+          <String>[labels[i], formatNumber(nilai(i))],
+      ],
+      // Angka disalin mentah (tanpa titik ribuan) supaya rapi di Excel.
+      copyRows: <List<String>>[
+        for (int i = 0; i < labels.length; i++) <String>[labels[i], '${nilai(i)}'],
+      ],
+    );
   }
 }
 
@@ -395,392 +294,6 @@ class _BarView extends StatelessWidget {
             ],
           );
         }),
-      ),
-    );
-  }
-}
-
-class _DoughnutView extends StatefulWidget {
-  const _DoughnutView({required this.data, required this.height});
-
-  final IndustriChartData data;
-  final double height;
-
-  @override
-  State<_DoughnutView> createState() => _DoughnutViewState();
-}
-
-class _DoughnutViewState extends State<_DoughnutView> {
-  int _touched = -1;
-
-  @override
-  Widget build(BuildContext context) {
-    final IndustriChartData data = widget.data;
-    final double h = widget.height;
-    final int total = data.total;
-
-    final bool terpilih =
-        _touched >= 0 &&
-        _touched < data.labels.length &&
-        _touched < data.values.length;
-    final String judul = terpilih ? data.labels[_touched] : 'Total';
-    final int nilai = terpilih ? data.values[_touched] : total;
-    final String? persen = terpilih && total > 0
-        ? '${_persen(nilai / total * 100)}%'
-        : null;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        SizedBox(
-          height: h,
-          child: Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              PieChart(
-                PieChartData(
-                  sectionsSpace: 3,
-                  centerSpaceRadius: h * 0.28,
-                  pieTouchData: PieTouchData(
-                    touchCallback:
-                        (FlTouchEvent event, PieTouchResponse? response) {
-                          final int index =
-                              (!event.isInterestedForInteractions ||
-                                  response == null ||
-                                  response.touchedSection == null)
-                              ? -1
-                              : response.touchedSection!.touchedSectionIndex;
-                          if (index != _touched) {
-                            setState(() => _touched = index);
-                          }
-                        },
-                  ),
-                  sections: <PieChartSectionData>[
-                    for (int i = 0; i < data.values.length; i++)
-                      PieChartSectionData(
-                        value: data.values[i].toDouble(),
-                        color: AppTheme.warnaDeret(i),
-                        radius: h * (i == _touched ? 0.17 : 0.15),
-                        showTitle: false,
-                      ),
-                  ],
-                ),
-              ),
-              // Teks di tengah donat: total, atau irisan yang disentuh.
-              IgnorePointer(
-                child: SizedBox(
-                  width: h * 0.42,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        judul,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppTheme.textSecondary(context),
-                          fontSize: AppTheme.fontSumbu,
-                        ),
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          formatNumber(nilai),
-                          style: TextStyle(
-                            color: AppTheme.textColor(context),
-                            fontSize: AppTheme.fontJudulHalaman,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      if (persen != null)
-                        Text(
-                          persen,
-                          style: const TextStyle(
-                            color: AppTheme.primaryColor,
-                            fontSize: AppTheme.fontSumbu,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        // Legenda di bawah grafik (sama seperti web).
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 14,
-          runSpacing: 6,
-          children: <Widget>[
-            for (int i = 0; i < data.labels.length; i++)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: AppTheme.warnaDeret(i),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 150),
-                    child: Text(
-                      data.labels[i],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppTheme.textSecondary(context),
-                        fontSize: AppTheme.fontSumbu,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-// ======================================================================
-// Tabel data di bawah grafik + tombol "Salin ke Excel"
-// ======================================================================
-
-class _DataPanel extends StatelessWidget {
-  const _DataPanel({
-    required this.title,
-    required this.labelHeader,
-    required this.data,
-  });
-
-  final String title;
-  final String labelHeader;
-  final IndustriChartData? data;
-
-  /// Teks yang disalin: kolom dipisah tab, supaya langsung rapi saat
-  /// ditempel ke Excel. Angka disalin mentah (tanpa titik ribuan).
-  String _tsv() {
-    final StringBuffer b = StringBuffer('$labelHeader\tJumlah Usaha');
-    final IndustriChartData? d = data;
-    if (d != null) {
-      for (int i = 0; i < d.labels.length; i++) {
-        final int v = i < d.values.length ? d.values[i] : 0;
-        b.write('\n${d.labels[i]}\t$v');
-      }
-    }
-    return b.toString();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 18),
-      padding: const EdgeInsets.only(top: 16),
-      decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: AppTheme.border(context), width: 0.5),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: AppTheme.textColor(context),
-                        fontSize: AppTheme.fontIsiKecil,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Sesuai grafik dan filter aktif',
-                      style: TextStyle(
-                        color: AppTheme.textSecondary(context),
-                        fontSize: AppTheme.fontSumbu,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              TextButton.icon(
-                onPressed: () => salinKeClipboard(context, _tsv(), 'Tabel'),
-                icon: const Icon(Icons.content_paste_rounded, size: 15),
-                label: const Text('Salin ke Excel'),
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 11),
-          _DataTable(labelHeader: labelHeader, data: data),
-        ],
-      ),
-    );
-  }
-}
-
-class _DataTable extends StatelessWidget {
-  const _DataTable({required this.labelHeader, required this.data});
-
-  final String labelHeader;
-  final IndustriChartData? data;
-
-  @override
-  Widget build(BuildContext context) {
-    final IndustriChartData? d = data;
-    final List<String> labels = d?.labels ?? const <String>[];
-    final List<int> values = d?.values ?? const <int>[];
-    final Color border = AppTheme.border(context);
-    final TextStyle styleHeader = TextStyle(
-      color: AppTheme.textSecondary(context),
-      fontSize: AppTheme.fontMikro,
-      fontWeight: FontWeight.w700,
-      letterSpacing: 0.4,
-    );
-
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: border, width: 0.5),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxHeight: 230),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Container(
-              color: AppTheme.surfaceMuted(context),
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(labelHeader.toUpperCase(), style: styleHeader),
-                  ),
-                  Text('JUMLAH USAHA', style: styleHeader),
-                ],
-              ),
-            ),
-            Flexible(
-              child: labels.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.all(22),
-                      child: Center(
-                        child: Text(
-                          'Tidak ada data untuk filter ini.',
-                          style: TextStyle(
-                            color: AppTheme.textSecondary(context),
-                            fontSize: AppTheme.fontKeterangan,
-                          ),
-                        ),
-                      ),
-                    )
-                  : SingleChildScrollView(
-                      child: Column(
-                        children: <Widget>[
-                          for (int i = 0; i < labels.length; i++)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 11,
-                                vertical: 9,
-                              ),
-                              decoration: BoxDecoration(
-                                border: i == labels.length - 1
-                                    ? null
-                                    : Border(
-                                        bottom: BorderSide(
-                                          color: border,
-                                          width: 0.5,
-                                        ),
-                                      ),
-                              ),
-                              child: Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Text(
-                                      labels[i],
-                                      style: TextStyle(
-                                        color: AppTheme.textColor(context),
-                                        fontSize: AppTheme.fontKeterangan,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    formatNumber(
-                                      i < values.length ? values[i] : 0,
-                                    ),
-                                    style: const TextStyle(
-                                      color: AppTheme.primaryColor,
-                                      fontSize: AppTheme.fontKeterangan,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ======================================================================
-// Skeleton seksi grafik (dipakai saat data pertama belum datang)
-// ======================================================================
-
-class IndustriChartSkeleton extends StatelessWidget {
-  const IndustriChartSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SkeletonShimmer(
-      child: Column(
-        children: <Widget>[
-          for (int i = 0; i < 2; i++) ...<Widget>[
-            if (i > 0) const SizedBox(height: 14),
-            SkeletonCard(
-              radius: 12,
-              padding: const EdgeInsets.all(18),
-              margin: EdgeInsets.zero,
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SkeletonBox(height: 12, radius: 6),
-                  SizedBox(height: 8),
-                  SkeletonBox(height: 16, radius: 6),
-                  SizedBox(height: 16),
-                  SkeletonBox(height: 190, radius: 14),
-                  SizedBox(height: 16),
-                  SkeletonBox(height: 70, radius: 10),
-                ],
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }

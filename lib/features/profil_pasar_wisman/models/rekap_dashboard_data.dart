@@ -1,18 +1,8 @@
 // Model data dashboard Profil Pasar Wisman. Bentuknya mengikuti JSON dari
 // DashboardWismanRekapController@data (isi kunci "data").
 
+import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasInt;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
-
-String _str(dynamic v, [String fallback = '']) =>
-    v == null ? fallback : v.toString();
-
-List<dynamic> _list(dynamic v) => v is List ? v : const <dynamic>[];
-
-Map<String, dynamic> _map(dynamic v) =>
-    v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
-
-String? _strN(dynamic v) =>
-    v == null || v.toString().trim().isEmpty ? null : v.toString();
 
 class RekapSummary {
   const RekapSummary({
@@ -32,9 +22,9 @@ class RekapSummary {
   factory RekapSummary.fromJson(Map<String, dynamic> json) {
     return RekapSummary(
       total: asInt(json['total']),
-      topNationality: _strN(json['top_nationality']),
+      topNationality: asStringOrNull(json['top_nationality']),
       topNationalityTotal: asInt(json['top_nationality_total']),
-      topPort: _strN(json['top_port']),
+      topPort: asStringOrNull(json['top_port']),
       topPortTotal: asInt(json['top_port_total']),
     );
   }
@@ -49,7 +39,7 @@ class RekapPoint {
 
   factory RekapPoint.fromJson(Map<String, dynamic> json) {
     return RekapPoint(
-      label: _str(json['label'], '-'),
+      label: asString(json['label'], '-'),
       total: asInt(json['total']),
     );
   }
@@ -65,11 +55,10 @@ class RekapMonthlySeries {
   final List<int?> data;
 
   factory RekapMonthlySeries.fromJson(Map<String, dynamic> json) {
-    final List<int?> out = _list(json['data']).map(asIntOrNull).toList();
-    while (out.length < 12) {
-      out.add(null);
-    }
-    return RekapMonthlySeries(tahun: asInt(json['tahun']), data: out);
+    return RekapMonthlySeries(
+      tahun: asInt(json['tahun']),
+      data: duaBelasInt(json['data']),
+    );
   }
 }
 
@@ -93,18 +82,18 @@ class RekapDashboardData {
   final List<RekapPoint> ports;
 
   static List<RekapPoint> _points(dynamic v) =>
-      _list(v).map((dynamic e) => RekapPoint.fromJson(_map(e))).toList();
+      asMapList(v).map(RekapPoint.fromJson).toList();
 
   factory RekapDashboardData.fromJson(Map<String, dynamic> json) {
-    final Map<String, dynamic> charts = _map(json['charts']);
+    final Map<String, dynamic> charts = asMap(json['charts']);
 
     return RekapDashboardData(
-      summary: RekapSummary.fromJson(_map(json['summary'])),
-      updatedAt: _str(_map(json['meta'])['updated_at'], '-'),
+      summary: RekapSummary.fromJson(asMap(json['summary'])),
+      updatedAt: asString(asMap(json['meta'])['updated_at'], '-'),
       annual: _points(charts['annual']),
-      monthly: _list(
+      monthly: asMapList(
         charts['monthly'],
-      ).map((dynamic e) => RekapMonthlySeries.fromJson(_map(e))).toList(),
+      ).map(RekapMonthlySeries.fromJson).toList(),
       nationalities: _points(charts['nationalities']),
       marketShare: _points(charts['market_share']),
       ports: _points(charts['ports']),

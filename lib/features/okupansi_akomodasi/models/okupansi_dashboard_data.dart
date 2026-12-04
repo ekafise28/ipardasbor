@@ -1,21 +1,8 @@
 // Model data dashboard Okupansi. Bentuknya mengikuti JSON dari
 // DashboardOkupansiController@data (isi kunci "data").
 
+import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
-
-int? _intN(dynamic v) {
-  if (v == null) return null;
-  if (v is num) return v.toInt();
-  return int.tryParse('$v');
-}
-
-String _str(dynamic v, [String fallback = '']) =>
-    v == null ? fallback : v.toString();
-
-List<dynamic> _list(dynamic v) => v is List ? v : const <dynamic>[];
-
-Map<String, dynamic> _map(dynamic v) =>
-    v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
 
 class OkupansiSummary {
   const OkupansiSummary({
@@ -43,18 +30,15 @@ class OkupansiSummary {
   final double peakValue;
 
   factory OkupansiSummary.fromJson(Map<String, dynamic> json) {
-    final dynamic top = json['top_province'];
     return OkupansiSummary(
       average: asDouble(json['average']),
       latestAverage: asDouble(json['latest_average']),
       previousAverage: asDouble(json['previous_average']),
       changePoint: asDoubleOrNull(json['change_point']),
       growthYoy: asDoubleOrNull(json['growth_yoy']),
-      topProvince: top == null || top.toString().trim().isEmpty
-          ? null
-          : top.toString(),
+      topProvince: asStringOrNull(json['top_province']),
       topValue: asDouble(json['top_value']),
-      peakMonth: _intN(json['peak_month']),
+      peakMonth: asIntOrNull(json['peak_month']),
       peakValue: asDouble(json['peak_value']),
     );
   }
@@ -69,7 +53,7 @@ class OkupansiPoint {
 
   factory OkupansiPoint.fromJson(Map<String, dynamic> json) {
     return OkupansiPoint(
-      label: _str(json['label'], '-'),
+      label: asString(json['label'], '-'),
       value: asDouble(json['value']),
     );
   }
@@ -92,17 +76,11 @@ class OkupansiSeries {
   final List<double?> months;
 
   factory OkupansiSeries.fromJson(Map<String, dynamic> json) {
-    final List<double?> out = _list(
-      json['months'] ?? json['values'],
-    ).map(asDoubleOrNull).toList();
-    while (out.length < 12) {
-      out.add(null);
-    }
     return OkupansiSeries(
-      province: _str(json['province'], 'Provinsi'),
-      year: _str(json['year']),
-      label: _str(json['label'], '-'),
-      months: out,
+      province: asString(json['province'], 'Provinsi'),
+      year: asString(json['year']),
+      label: asString(json['label'], '-'),
+      months: duaBelasDouble(json['months'] ?? json['values']),
     );
   }
 }
@@ -125,20 +103,20 @@ class OkupansiDashboardData {
   final List<OkupansiSeries> comparison;
 
   static List<OkupansiPoint> _points(dynamic v) =>
-      _list(v).map((dynamic e) => OkupansiPoint.fromJson(_map(e))).toList();
+      asMapList(v).map(OkupansiPoint.fromJson).toList();
 
   factory OkupansiDashboardData.fromJson(Map<String, dynamic> json) {
-    final Map<String, dynamic> charts = _map(json['charts']);
+    final Map<String, dynamic> charts = asMap(json['charts']);
 
     return OkupansiDashboardData(
-      summary: OkupansiSummary.fromJson(_map(json['summary'])),
-      updatedAt: _str(_map(json['meta'])['updated_at'], '-'),
+      summary: OkupansiSummary.fromJson(asMap(json['summary'])),
+      updatedAt: asString(asMap(json['meta'])['updated_at'], '-'),
       annual: _points(charts['annual']),
       ranking: _points(charts['ranking']),
       bottom: _points(charts['bottom']),
       // Seri yang seluruh bulannya kosong dibuang (sama seperti web).
-      comparison: _list(charts['province_comparison'])
-          .map((dynamic e) => OkupansiSeries.fromJson(_map(e)))
+      comparison: asMapList(charts['province_comparison'])
+          .map(OkupansiSeries.fromJson)
           .where((OkupansiSeries s) => s.months.any((double? v) => v != null))
           .toList(),
     );

@@ -1,3 +1,4 @@
+import 'package:ipardasbor/shared/utils/json_parse.dart' show asData;
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 
 import '../../../../core/api/api_client.dart';
@@ -12,12 +13,7 @@ class OkupansiHotelService {
 
   final ApiClient _api;
 
-  Map<String, dynamic> _data(dynamic r) {
-    final Map<String, dynamic> body = r is Map<String, dynamic>
-        ? r
-        : <String, dynamic>{};
-    return (body['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
-  }
+
 
   Future<OkupansiHotelResult> fetch({
     required OkupansiHotelFilter filter,
@@ -27,11 +23,11 @@ class OkupansiHotelService {
       ApiEndpoints.okupansiHotel,
       queryParameters: filter.toQueryParameters(page),
     );
-    return OkupansiHotelResult.fromJson(_data(r));
+    return OkupansiHotelResult.fromJson(asData(r));
   }
 
   Future<FilterOptions> fetchOptions() async {
     final dynamic r = await _api.get(ApiEndpoints.okupansiHotelFilters);
-    return FilterOptions.fromJson(_data(r));
+    return FilterOptions.fromJson(asData(r));
   }
 }

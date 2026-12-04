@@ -1,9 +1,4 @@
-import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt;
-
-String? _str(dynamic v) {
-  final String s = '${v ?? ''}'.trim();
-  return s.isEmpty ? null : s;
-}
+import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt, asStringOrNull;
 
 /// Satu jenis karyawan: jumlah sebelumnya dan yang terdampak.
 class HotelKaryawan {
@@ -64,10 +59,10 @@ class HotelItem {
   factory HotelItem.fromJson(Map<String, dynamic> j) {
     return HotelItem(
       id: asInt(j['id']),
-      namaHotel: _str(j['nama_hotel']) ?? '-',
-      provinsi: _str(j['provinsi']) ?? '-',
-      kabKota: _str(j['kab_kota']) ?? '-',
-      statusHotel: _str(j['status_hotel']),
+      namaHotel: asStringOrNull(j['nama_hotel']) ?? '-',
+      provinsi: asStringOrNull(j['provinsi']) ?? '-',
+      kabKota: asStringOrNull(j['kab_kota']) ?? '-',
+      statusHotel: asStringOrNull(j['status_hotel']),
       karyawan: <HotelKaryawan>[
         for (final MapEntry<String, String> e in _jenis.entries)
           HotelKaryawan(
@@ -79,11 +74,11 @@ class HotelItem {
       kamar: asInt(j['kapasitas_total_kamar']),
       meetingMice: asInt(j['kapasitas_meeting_mice']),
       pelayananDapur: asInt(j['kapasitas_pelayanan_dapur']),
-      alamat: _str(j['alamat']),
-      kondisiDanDampak: _str(j['kondisi_dan_dampak']),
-      picEmail: _str(j['pic_email']),
-      picWhatsapp: _str(j['pic_whatsapp']),
-      alatTransportasi: _str(j['kapasitas_alat_transportasi']),
+      alamat: asStringOrNull(j['alamat']),
+      kondisiDanDampak: asStringOrNull(j['kondisi_dan_dampak']),
+      picEmail: asStringOrNull(j['pic_email']),
+      picWhatsapp: asStringOrNull(j['pic_whatsapp']),
+      alatTransportasi: asStringOrNull(j['kapasitas_alat_transportasi']),
     );
   }
 }

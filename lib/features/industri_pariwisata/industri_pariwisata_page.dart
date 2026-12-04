@@ -1,7 +1,6 @@
 // Halaman Dashboard Industri Pariwisata (padanan index.blade.php di web).
 
 import 'package:flutter/material.dart';
-import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 import 'package:ipardasbor/core/api/api_client.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
 import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
@@ -16,9 +15,9 @@ import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_kpi_car
 import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_ranking_tables.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
+import 'package:ipardasbor/shared/widgets/dashboard_parts.dart' show DashboardHero;
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
-import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show IndustriKpiSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show KpiSkeleton;
 
 class IndustriPariwisataPage extends StatefulWidget {
   const IndustriPariwisataPage({super.key});
@@ -242,7 +241,13 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                   children: [
-                    _HeroCard(status: _statusText),
+                    DashboardHero(
+                      title: 'Dashboard Usaha Pariwisata Nasional',
+                      description:
+                          'Ringkasan perkembangan, skala, tingkat risiko, dan persebaran '
+                          'usaha pariwisata Indonesia.',
+                      status: _statusText,
+                    ),
                     const SizedBox(height: 14),
                     IndustriFilterPanel(
                       filter: _filter,
@@ -261,7 +266,7 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
                     ),
                     const SizedBox(height: 14),
                     if (_data == null && _loading)
-                      const IndustriKpiSkeleton()
+                      const KpiSkeleton()
                     else
                       IndustriKpiCards(kpi: _data?.kpi),
                     // grafik dan tabel
@@ -279,71 +284,6 @@ class _IndustriPariwisataPageState extends State<IndustriPariwisataPage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Kartu judul di atas (padanan "hero" di web).
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({required this.status});
-
-  final String status;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        gradient: AppTheme.brandGradient,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Dashboard Usaha Pariwisata Nasional',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: AppTheme.fontJudulKartu,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Ringkasan perkembangan, skala, tingkat risiko, dan persebaran '
-            'usaha pariwisata Indonesia.',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.85),
-              fontSize: AppTheme.fontIsiKecil,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: AppTheme.hijauMint,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  status,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: AppTheme.fontIsiKecil,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

@@ -1,6 +1,6 @@
 // Hasil POST /filter: 3 kartu KPI + 4 grafik + waktu pembaruan data.
 
-import 'industri_parse.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// 3 kartu ringkasan di bagian atas dashboard.
 class IndustriKpi {
@@ -20,15 +20,15 @@ class IndustriKpi {
 
   factory IndustriKpi.fromJson(Map<String, dynamic> json) {
     return IndustriKpi(
-      totalUsaha: parseInt(json['total_usaha']),
-      usahaBaru: parseInt(json['usaha_baru']),
+      totalUsaha: asInt(json['total_usaha']),
+      usahaBaru: asInt(json['usaha_baru']),
       // Nilai bawaan sama persis dengan di web (updateSummary)
-      usahaBaruLabel: parseString(json['usaha_baru_label'], 'Usaha Baru YTD'),
-      usahaBaruDetail: parseString(
+      usahaBaruLabel: asString(json['usaha_baru_label'], 'Usaha Baru YTD'),
+      usahaBaruDetail: asString(
         json['usaha_baru_detail'],
         '1 Januari sampai hari ini',
       ),
-      totalNib: parseInt(json['total_nib']),
+      totalNib: asInt(json['total_nib']),
     );
   }
 }
@@ -36,9 +36,9 @@ class IndustriKpi {
 /// Data satu grafik: label (sumbu X / irisan) + nilainya.
 class IndustriChartData {
   const IndustriChartData({
-    this.labels = const [],
-    this.values = const [],
-    this.percentages = const [],
+    this.labels = const <String>[],
+    this.values = const <int>[],
+    this.percentages = const <double?>[],
   });
 
   final List<String> labels;
@@ -51,16 +51,16 @@ class IndustriChartData {
   bool get isEmpty => labels.isEmpty;
 
   /// Jumlah seluruh nilai (dipakai untuk baris total di tabel).
-  int get total => values.fold(0, (sum, v) => sum + v);
+  int get total => values.fold(0, (int sum, int v) => sum + v);
 
   factory IndustriChartData.fromJson(Map<String, dynamic> json) {
     return IndustriChartData(
-      labels: parseList(json['labels']).map((e) => parseString(e)).toList(),
+      labels: asList(
+        json['labels'],
+      ).map((dynamic e) => asString(e, '-')).toList(),
       // Di JSON, nilai grafik ada di kunci "data"
-      values: parseList(json['data']).map(parseInt).toList(),
-      percentages: parseList(
-        json['percentages'],
-      ).map((e) => e == null ? null : double.tryParse('$e')).toList(),
+      values: asList(json['data']).map(asInt).toList(),
+      percentages: asList(json['percentages']).map(asDoubleOrNull).toList(),
     );
   }
 }
@@ -87,23 +87,23 @@ class IndustriDashboardData {
   final DateTime? lastUpdated;
 
   factory IndustriDashboardData.fromJson(Map<String, dynamic> json) {
-    final Map<String, dynamic> charts = parseMap(json['charts']);
+    final Map<String, dynamic> charts = asMap(json['charts']);
 
     IndustriChartData chart(String key) =>
-        IndustriChartData.fromJson(parseMap(charts[key]));
+        IndustriChartData.fromJson(asMap(charts[key]));
 
-    final String? rawUpdated = json['last_updated']?.toString();
+    final String rawUpdated = asString(json['last_updated']);
 
     return IndustriDashboardData(
-      kpi: IndustriKpi.fromJson(parseMap(json['summary'])),
+      kpi: IndustriKpi.fromJson(asMap(json['summary'])),
       // Nama kunci harus SAMA dengan getCharts() di controller
       tahun: chart('tahun'),
       skala: chart('uraian_skala_usaha'),
       risiko: chart('uraian_risiko_proyek'),
       modal: chart('status_penanaman_modal'),
       // Server mengirim "2026-10-20 08:00:00"; spasi diganti 'T' agar bisa
-      // dibaca DateTime.tryParse (sama seperti di JavaScript web).
-      lastUpdated: rawUpdated == null || rawUpdated.isEmpty
+      // dibaca DateTime.tryParse.
+      lastUpdated: rawUpdated.isEmpty
           ? null
           : DateTime.tryParse(rawUpdated.replaceFirst(' ', 'T')),
     );

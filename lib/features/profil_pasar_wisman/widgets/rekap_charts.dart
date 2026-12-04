@@ -6,28 +6,17 @@
 //   4. Komposisi Kewarganegaraan   (donat)
 //   5. 10 Pintu Masuk Terbesar     (batang horizontal)
 
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart';
-
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
-import '../../../shared/widgets/skeleton.dart';
+import 'package:ipardasbor/shared/charts/chart_table_card.dart';
+import 'package:ipardasbor/shared/charts/dashboard_line_chart.dart';
+import 'package:ipardasbor/shared/charts/donut_chart.dart';
+import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/skeleton.dart'
+    show ChartCardSkeleton;
+
 import '../models/rekap_dashboard_data.dart';
-
-String _persen(double v) => v.toStringAsFixed(1).replaceFirst('.', ',');
-
-class _Seri {
-  const _Seri(this.label, this.color, this.values);
-
-  final String label;
-  final Color color;
-  final List<int?> values;
-}
-
-// ======================================================================
-// Seksi
-// ======================================================================
 
 class RekapChartSection extends StatelessWidget {
   const RekapChartSection({
@@ -70,7 +59,7 @@ class RekapChartSection extends StatelessWidget {
         children: <Widget>[
           judul,
           const SizedBox(height: 14),
-          const RekapChartSkeleton(),
+          const ChartCardSkeleton(),
         ],
       );
     }
@@ -90,22 +79,22 @@ class RekapChartSection extends StatelessWidget {
         const SizedBox(height: 14),
 
         // 1. Tren historis
-        _ChartCard(
+        ChartTableCard(
           kicker: 'Tren Historis',
           title: 'Total Kunjungan per Tahun',
           kosong: annual.isEmpty,
-          chart: _LineView(
+          chart: (bool besar) => DashboardLineChart(
             labels: <String>[for (final RekapPoint p in annual) p.label],
-            series: <_Seri>[
-              _Seri('Kunjungan', AppTheme.chartBar, <int?>[
+            height: besar ? 340 : 260,
+            fill: true,
+            showLegend: false,
+            series: <LineSeriesData>[
+              LineSeriesData.ints('Kunjungan', AppTheme.chartBar, <int?>[
                 for (final RekapPoint p in annual) p.total,
               ]),
             ],
-            fill: true,
-            showLegend: false,
           ),
           headers: const <String>['Tahun', 'Jumlah'],
-          minWidths: const <double>[84],
           rows: <List<String>>[
             for (final RekapPoint p in annual)
               <String>[p.label, formatNumber(p.total)],
@@ -114,17 +103,18 @@ class RekapChartSection extends StatelessWidget {
 
         // 2. Tren bulanan antar-tahun
         const SizedBox(height: 14),
-        _ChartCard(
+        ChartTableCard(
           kicker: 'Tren Bulanan',
           title: 'Perbandingan Bulanan Antar-Tahun',
           kosong: monthly.every(
             (RekapMonthlySeries s) => s.data.every((int? v) => v == null),
           ),
-          chart: _LineView(
+          chart: (bool besar) => DashboardLineChart(
             labels: bulanSingkat,
-            series: <_Seri>[
+            height: besar ? 340 : 260,
+            series: <LineSeriesData>[
               for (int i = 0; i < monthly.length; i++)
-                _Seri(
+                LineSeriesData.ints(
                   '${monthly[i].tahun}',
                   AppTheme.warnaDeret(i),
                   monthly[i].data,
@@ -132,7 +122,7 @@ class RekapChartSection extends StatelessWidget {
             ],
           ),
           headers: const <String>['Tahun', 'Bulan', 'Jumlah'],
-          minWidths: const <double>[80, 76],
+          columnWidths: const <double>[80, 76],
           rows: <List<String>>[
             for (final RekapMonthlySeries s in monthly)
               for (int i = 0; i < 12; i++)
@@ -147,28 +137,20 @@ class RekapChartSection extends StatelessWidget {
 
         // 3. Peringkat pasar
         const SizedBox(height: 14),
-        _ChartCard(
-          kicker: 'Peringkat Pasar',
-          title: '10 Kewarganegaraan Terbesar',
-          kosong: countries.isEmpty,
-          chart: _RankView(rows: countries),
-          headers: const <String>['Kategori', 'Jumlah'],
-          minWidths: const <double>[84],
-          rows: <List<String>>[
-            for (final RekapPoint p in countries)
-              <String>[p.label, formatNumber(p.total)],
-          ],
-        ),
+        _rankCard('Peringkat Pasar', '10 Kewarganegaraan Terbesar', countries),
 
         // 4. Pangsa pasar
         const SizedBox(height: 14),
-        _ChartCard(
+        ChartTableCard(
           kicker: 'Pangsa Pasar',
           title: 'Komposisi Kewarganegaraan',
           kosong: share.isEmpty || share.every((RekapPoint p) => p.total == 0),
-          chart: _DoughnutView(rows: share),
+          chart: (bool besar) => DonutChart(
+            height: besar ? 300 : 250,
+            labels: <String>[for (final RekapPoint p in share) p.label],
+            values: <double>[for (final RekapPoint p in share) p.total.toDouble()],
+          ),
           headers: const <String>['Negara', 'Jumlah'],
-          minWidths: const <double>[84],
           rows: <List<String>>[
             for (final RekapPoint p in share)
               <String>[p.label, formatNumber(p.total)],
@@ -177,701 +159,26 @@ class RekapChartSection extends StatelessWidget {
 
         // 5. Pintu kanonik
         const SizedBox(height: 14),
-        _ChartCard(
-          kicker: 'Pintu Kanonik',
-          title: '10 Pintu Masuk Terbesar',
-          kosong: ports.isEmpty,
-          chart: _RankView(rows: ports),
-          headers: const <String>['Kategori', 'Jumlah'],
-          minWidths: const <double>[84],
-          rows: <List<String>>[
-            for (final RekapPoint p in ports)
-              <String>[p.label, formatNumber(p.total)],
-          ],
-        ),
+        _rankCard('Pintu Kanonik', '10 Pintu Masuk Terbesar', ports),
       ],
     );
   }
-}
 
-// ======================================================================
-// Kartu grafik
-// ======================================================================
-
-class _ChartCard extends StatelessWidget {
-  const _ChartCard({
-    required this.kicker,
-    required this.title,
-    required this.kosong,
-    required this.chart,
-    required this.headers,
-    required this.minWidths,
-    required this.rows,
-  });
-
-  final String kicker;
-  final String title;
-  final bool kosong;
-  final Widget chart;
-  final List<String> headers;
-
-  /// Lebar minimum kolom ke-2 dan seterusnya.
-  final List<double> minWidths;
-  final List<List<String>> rows;
-
-  String _tsv() {
-    final StringBuffer b = StringBuffer(headers.join('\t'));
-    for (final List<String> row in rows) {
-      b.write('\n${row.join('\t')}');
-    }
-    return b.toString();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: AppTheme.surface(context),
-        borderRadius: BorderRadius.circular(AppTheme.radiusKartu),
-        border: Border.all(color: AppTheme.border(context), width: 0.5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      kicker.toUpperCase(),
-                      style: const TextStyle(
-                        color: AppTheme.primaryColor,
-                        fontSize: AppTheme.fontSumbu,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: AppTheme.textColor(context),
-                        fontSize: AppTheme.fontJudulKartu,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              TextButton.icon(
-                onPressed: () => salinKeClipboard(context, _tsv(), 'Tabel'),
-                icon: const Icon(Icons.content_paste_rounded, size: 15),
-                label: const Text('Salin'),
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 13),
-          if (kosong)
-            SizedBox(
-              height: 180,
-              child: Center(
-                child: Text(
-                  'Tidak ada data untuk filter ini.',
-                  style: TextStyle(
-                    color: AppTheme.textSecondary(context),
-                    fontSize: AppTheme.fontIsiKecil,
-                  ),
-                ),
-              ),
-            )
-          else
-            chart,
-          const SizedBox(height: 16),
-          _GridTable(headers: headers, rows: rows, minWidths: minWidths),
+  Widget _rankCard(String kicker, String title, List<RekapPoint> rows) {
+    return ChartTableCard(
+      kicker: kicker,
+      title: title,
+      kosong: rows.isEmpty,
+      chart: (bool besar) => RankBars(
+        items: <RankBarItem>[
+          for (final RekapPoint p in rows) RankBarItem(p.label, p.total.toDouble()),
         ],
       ),
-    );
-  }
-}
-
-// ======================================================================
-// Grafik garis
-// ======================================================================
-
-class _LineView extends StatelessWidget {
-  const _LineView({
-    required this.labels,
-    required this.series,
-    this.fill = false,
-    this.showLegend = true,
-  });
-
-  /// Label sumbu X (satu per titik).
-  final List<String> labels;
-  final List<_Seri> series;
-
-  /// true = area di bawah garis diwarnai (grafik tahunan).
-  final bool fill;
-  final bool showLegend;
-
-  @override
-  Widget build(BuildContext context) {
-    double maxValue = 0;
-    for (final _Seri s in series) {
-      for (final int? v in s.values) {
-        if (v != null && v > maxValue) maxValue = v.toDouble();
-      }
-    }
-    final double interval = niceInterval(maxValue);
-    final double maxY = maxValue <= 0
-        ? interval * 4
-        : ((maxValue * 1.1) / interval).ceil() * interval;
-    final Color muted = AppTheme.textSecondary(context);
-    final double maxX = labels.length < 2 ? 1 : (labels.length - 1).toDouble();
-
-    final Widget chart = SizedBox(
-      height: 260,
-      child: LineChart(
-        LineChartData(
-          minX: 0,
-          maxX: maxX,
-          minY: 0,
-          maxY: maxY,
-          lineTouchData: LineTouchData(
-            touchTooltipData: LineTouchTooltipData(
-              getTooltipItems: (List<LineBarSpot> spots) {
-                return spots.map((LineBarSpot s) {
-                  final String nama = s.barIndex < series.length
-                      ? series[s.barIndex].label
-                      : '';
-                  final int i = s.x.toInt();
-                  final String waktu = i >= 0 && i < labels.length
-                      ? labels[i]
-                      : '';
-                  return LineTooltipItem(
-                    '$nama\n$waktu: ${formatNumber(s.y.round())}',
-                    const TextStyle(
-                      color: Colors.white,
-                      fontSize: AppTheme.fontKeterangan,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  );
-                }).toList();
-              },
-            ),
-          ),
-          titlesData: FlTitlesData(
-            topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 40,
-                interval: interval,
-                getTitlesWidget: (double value, TitleMeta meta) => Text(
-                  formatRingkas(value),
-                  style: TextStyle(color: muted, fontSize: AppTheme.fontSumbu),
-                ),
-              ),
-            ),
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 26,
-                interval: 1,
-                getTitlesWidget: (double value, TitleMeta meta) {
-                  final int i = value.toInt();
-                  if (value != i.toDouble() || i < 0 || i >= labels.length) {
-                    return const SizedBox.shrink();
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      labels[i],
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: AppTheme.fontMikro,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-          gridData: FlGridData(
-            show: true,
-            drawVerticalLine: false,
-            horizontalInterval: interval,
-            getDrawingHorizontalLine: (double value) =>
-                FlLine(color: AppTheme.border(context), strokeWidth: 0.5),
-          ),
-          borderData: FlBorderData(show: false),
-          lineBarsData: <LineChartBarData>[
-            for (final _Seri s in series)
-              LineChartBarData(
-                spots: <FlSpot>[
-                  for (int i = 0; i < labels.length; i++)
-                    if (i < s.values.length && s.values[i] != null)
-                      FlSpot(i.toDouble(), s.values[i]!.toDouble())
-                    else
-                      FlSpot.nullSpot,
-                ],
-                isCurved: true,
-                curveSmoothness: 0.25,
-                color: s.color,
-                barWidth: 2.5,
-                dotData: FlDotData(
-                  show: true,
-                  getDotPainter:
-                      (
-                        FlSpot spot,
-                        double percent,
-                        LineChartBarData bar,
-                        int i,
-                      ) => FlDotCirclePainter(
-                        radius: 3,
-                        color: Colors.white,
-                        strokeWidth: 2,
-                        strokeColor: s.color,
-                      ),
-                ),
-                belowBarData: BarAreaData(
-                  show: fill,
-                  color: s.color.withValues(alpha: 0.12),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-
-    if (!showLegend) return chart;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        chart,
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 14,
-          runSpacing: 6,
-          children: <Widget>[
-            for (final _Seri s in series)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: s.color,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    s.label,
-                    style: TextStyle(
-                      color: AppTheme.textSecondary(context),
-                      fontSize: AppTheme.fontSumbu,
-                    ),
-                  ),
-                ],
-              ),
-          ],
-        ),
+      headers: const <String>['Kategori', 'Jumlah'],
+      rows: <List<String>>[
+        for (final RekapPoint p in rows)
+          <String>[p.label, formatNumber(p.total)],
       ],
-    );
-  }
-}
-
-// ======================================================================
-// Peringkat (batang horizontal)
-// ======================================================================
-
-class _RankView extends StatelessWidget {
-  const _RankView({required this.rows});
-
-  final List<RekapPoint> rows;
-
-  @override
-  Widget build(BuildContext context) {
-    int maxValue = 0;
-    for (final RekapPoint r in rows) {
-      if (r.total > maxValue) maxValue = r.total;
-    }
-
-    return Column(
-      children: <Widget>[
-        for (int i = 0; i < rows.length; i++)
-          Padding(
-            padding: EdgeInsets.only(bottom: i == rows.length - 1 ? 0 : 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Text(
-                        '${i + 1}. ${rows[i].label}',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppTheme.textColor(context),
-                          fontSize: AppTheme.fontKeterangan,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      formatNumber(rows[i].total),
-                      style: const TextStyle(
-                        color: AppTheme.chartBar,
-                        fontSize: AppTheme.fontKeterangan,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: Stack(
-                    children: <Widget>[
-                      Container(
-                        height: 10,
-                        color: AppTheme.surfaceMuted(context),
-                      ),
-                      FractionallySizedBox(
-                        widthFactor: maxValue <= 0
-                            ? 0
-                            : (rows[i].total / maxValue).clamp(0.0, 1.0),
-                        child: Container(height: 10, color: AppTheme.chartBar),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-// ======================================================================
-// Donat
-// ======================================================================
-
-class _DoughnutView extends StatefulWidget {
-  const _DoughnutView({required this.rows});
-
-  final List<RekapPoint> rows;
-
-  @override
-  State<_DoughnutView> createState() => _DoughnutViewState();
-}
-
-class _DoughnutViewState extends State<_DoughnutView> {
-  static const double _tinggi = 250;
-  int _touched = -1;
-
-  @override
-  Widget build(BuildContext context) {
-    final List<RekapPoint> rows = widget.rows;
-    int total = 0;
-    for (final RekapPoint r in rows) {
-      total += r.total;
-    }
-
-    final bool terpilih = _touched >= 0 && _touched < rows.length;
-    final String judul = terpilih ? rows[_touched].label : 'Total';
-    final int nilai = terpilih ? rows[_touched].total : total;
-    final String? persen = terpilih && total > 0
-        ? '${_persen(nilai / total * 100)}%'
-        : null;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        SizedBox(
-          height: _tinggi,
-          child: Stack(
-            alignment: Alignment.center,
-            children: <Widget>[
-              PieChart(
-                PieChartData(
-                  sectionsSpace: 3,
-                  centerSpaceRadius: _tinggi * 0.28,
-                  pieTouchData: PieTouchData(
-                    touchCallback:
-                        (FlTouchEvent event, PieTouchResponse? response) {
-                          final int index =
-                              (!event.isInterestedForInteractions ||
-                                  response == null ||
-                                  response.touchedSection == null)
-                              ? -1
-                              : response.touchedSection!.touchedSectionIndex;
-                          if (index != _touched) {
-                            setState(() => _touched = index);
-                          }
-                        },
-                  ),
-                  sections: <PieChartSectionData>[
-                    for (int i = 0; i < rows.length; i++)
-                      PieChartSectionData(
-                        value: rows[i].total.toDouble(),
-                        color: AppTheme.warnaDeret(i),
-                        radius: _tinggi * (i == _touched ? 0.17 : 0.15),
-                        showTitle: false,
-                      ),
-                  ],
-                ),
-              ),
-              IgnorePointer(
-                child: SizedBox(
-                  width: _tinggi * 0.42,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        judul,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppTheme.textSecondary(context),
-                          fontSize: AppTheme.fontSumbu,
-                        ),
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          formatNumber(nilai),
-                          style: TextStyle(
-                            color: AppTheme.textColor(context),
-                            fontSize: AppTheme.fontJudulHalaman,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      if (persen != null)
-                        Text(
-                          persen,
-                          style: const TextStyle(
-                            color: AppTheme.primaryColor,
-                            fontSize: AppTheme.fontSumbu,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 14,
-          runSpacing: 6,
-          children: <Widget>[
-            for (int i = 0; i < rows.length; i++)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: AppTheme.warnaDeret(i),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 150),
-                    child: Text(
-                      rows[i].label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppTheme.textSecondary(context),
-                        fontSize: AppTheme.fontSumbu,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-// ======================================================================
-// Tabel + tombol salin
-// ======================================================================
-
-class _GridTable extends StatelessWidget {
-  const _GridTable({
-    required this.headers,
-    required this.rows,
-    required this.minWidths,
-  });
-
-  final List<String> headers;
-  final List<List<String>> rows;
-
-  /// Lebar kolom ke-2 dan seterusnya; kolom pertama mengisi sisa ruang.
-  final List<double> minWidths;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color border = AppTheme.border(context);
-
-    Widget baris(List<String> cells, TextStyle style) {
-      return Row(
-        children: <Widget>[
-          for (int c = 0; c < cells.length; c++)
-            if (c == 0)
-              Expanded(child: Text(cells[c], style: style))
-            else
-              Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: SizedBox(
-                  width: minWidths[c - 1],
-                  child: Text(cells[c], style: style, textAlign: TextAlign.end),
-                ),
-              ),
-        ],
-      );
-    }
-
-    final TextStyle styleHeader = TextStyle(
-      color: AppTheme.textSecondary(context),
-      fontSize: AppTheme.fontMikro,
-      fontWeight: FontWeight.w700,
-    );
-    final TextStyle styleIsi = TextStyle(
-      color: AppTheme.textColor(context),
-      fontSize: AppTheme.fontKeterangan,
-    );
-
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: border, width: 0.5),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxHeight: 230),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Container(
-              color: AppTheme.surfaceMuted(context),
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
-              child: baris(
-                headers.map((String h) => h.toUpperCase()).toList(),
-                styleHeader,
-              ),
-            ),
-            Flexible(
-              child: rows.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.all(22),
-                      child: Center(
-                        child: Text(
-                          'Tidak ada data untuk filter ini.',
-                          style: TextStyle(
-                            color: AppTheme.textSecondary(context),
-                            fontSize: AppTheme.fontKeterangan,
-                          ),
-                        ),
-                      ),
-                    )
-                  : SingleChildScrollView(
-                      child: Column(
-                        children: <Widget>[
-                          for (int i = 0; i < rows.length; i++)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 11,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                border: i == rows.length - 1
-                                    ? null
-                                    : Border(
-                                        bottom: BorderSide(
-                                          color: border,
-                                          width: 0.5,
-                                        ),
-                                      ),
-                              ),
-                              child: baris(rows[i], styleIsi),
-                            ),
-                        ],
-                      ),
-                    ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ======================================================================
-// Kerangka loading
-// ======================================================================
-
-class RekapChartSkeleton extends StatelessWidget {
-  const RekapChartSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SkeletonShimmer(
-      child: Column(
-        children: <Widget>[
-          for (int i = 0; i < 2; i++) ...<Widget>[
-            if (i > 0) const SizedBox(height: 14),
-            SkeletonCard(
-              radius: 12,
-              padding: const EdgeInsets.all(18),
-              margin: EdgeInsets.zero,
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SkeletonBox(height: 12, radius: 6),
-                  SizedBox(height: 8),
-                  SkeletonBox(height: 16, radius: 6),
-                  SizedBox(height: 16),
-                  SkeletonBox(height: 190, radius: 14),
-                  SizedBox(height: 16),
-                  SkeletonBox(height: 70, radius: 10),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
     );
   }
 }

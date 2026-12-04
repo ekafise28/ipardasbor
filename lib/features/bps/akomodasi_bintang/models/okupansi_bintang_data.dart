@@ -1,8 +1,8 @@
-import 'package:ipardasbor/features/hotel/data_hotel/models/hotel_page_result.dart'
-    show HotelPagination;
 import 'package:ipardasbor/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart'
     show OkupansiSeries;
-import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Satu kartu rincian: satu provinsi pada satu tahun, 12 bulan.
 /// [bulan] selalu 12 elemen, null = belum ada data bulan itu.
@@ -27,10 +27,10 @@ class OkupansiBintangRow {
   factory OkupansiBintangRow.fromJson(Map<String, dynamic> j) =>
       OkupansiBintangRow(
         provinsi: '${j['provinsi'] ?? '-'}',
-        tahun: (j['tahun'] as num?)?.toInt() ?? 0,
+        tahun: asInt(j['tahun']),
         nasional: j['nasional'] == true,
         bulan: duaBelasDouble(j['bulan']),
-        rataRata: (j['rata_rata'] as num?)?.toDouble(),
+        rataRata: asDoubleOrNull(j['rata_rata']),
       );
 }
 
@@ -54,33 +54,20 @@ class OkupansiBintangResult {
   /// Jumlah deret selain INDONESIA sebelum dipotong.
   final int totalSeries;
   final List<OkupansiBintangRow> items;
-  final HotelPagination pagination;
+  final PaginationInfo pagination;
 
   factory OkupansiBintangResult.fromJson(Map<String, dynamic> j) {
-    List<Map<String, dynamic>> daftar(dynamic v) =>
-        (v as List<dynamic>? ?? const <dynamic>[])
-            .whereType<Map<String, dynamic>>()
-            .toList();
-
-    final Map<String, dynamic> meta =
-        (j['meta'] as Map<String, dynamic>?) ?? <String, dynamic>{};
-    final Map<String, dynamic> chart =
-        (j['chart'] as Map<String, dynamic>?) ?? <String, dynamic>{};
+    final Map<String, dynamic> meta = asMap(j['meta']);
+    final Map<String, dynamic> chart = asMap(j['chart']);
 
     return OkupansiBintangResult(
-      tahun: (meta['tahun'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => (e as num).toInt())
-          .toList(),
-      provinsi: (meta['provinsi'] as List<dynamic>? ?? const <dynamic>[])
-          .map((dynamic e) => '$e')
-          .toList(),
-      series: daftar(chart['series']).map(OkupansiSeries.fromJson).toList(),
+      tahun: asIntList(meta['tahun']),
+      provinsi: asStringList(meta['provinsi']),
+      series: asMapList(chart['series']).map(OkupansiSeries.fromJson).toList(),
       seriesDipotong: chart['series_dipotong'] == true,
-      totalSeries: (chart['total_series'] as num?)?.toInt() ?? 0,
-      items: daftar(j['items']).map(OkupansiBintangRow.fromJson).toList(),
-      pagination: HotelPagination.fromJson(
-        (j['pagination'] as Map<String, dynamic>?) ?? <String, dynamic>{},
-      ),
+      totalSeries: asInt(chart['total_series']),
+      items: asMapList(j['items']).map(OkupansiBintangRow.fromJson).toList(),
+      pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }
 }

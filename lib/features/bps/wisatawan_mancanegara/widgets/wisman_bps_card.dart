@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/bps/shared/widgets/wisatawan_bulan_grid.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart' show formatNumber;
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
+import 'package:ipardasbor/shared/widgets/month_grid.dart';
 
 import '../models/wisman_bps_data.dart';
 
@@ -64,7 +64,7 @@ class WismanBpsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          WisatawanBulanGrid(bulan: item.bulan),
+          MonthGrid.jumlah(bulan: item.bulan),
         ],
       ),
     );

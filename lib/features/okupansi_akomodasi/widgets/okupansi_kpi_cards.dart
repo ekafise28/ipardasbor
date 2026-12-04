@@ -4,8 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
+import 'package:ipardasbor/shared/widgets/dashboard_parts.dart';
 
-import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import '../models/okupansi_dashboard_data.dart';
 
 class OkupansiKpiCards extends StatelessWidget {
@@ -26,185 +26,41 @@ class OkupansiKpiCards extends StatelessWidget {
 
     final int? bulan = s?.peakMonth;
 
-    final List<Widget> cards = <Widget>[
-      _KpiCard(
-        icon: Icons.percent_rounded,
-        label: 'Rata-rata Okupansi',
-        value: s == null ? '—' : formatPersen(s.average),
-        detail: 'Sesuai filter aktif',
-        colors: AppTheme.kpiBiru,
-      ),
-      _KpiCard(
-        icon: Icons.trending_up_rounded,
-        label: 'Perubahan YoY',
-        value: s == null ? '—' : formatPertumbuhan(s.growthYoy),
-        detail: info,
-        colors: AppTheme.kpiTeal,
-        negative: turun,
-      ),
-      _KpiCard(
-        icon: Icons.emoji_events_rounded,
-        label: 'Provinsi Tertinggi',
-        value: s == null ? '—' : (s.topProvince ?? '—'),
-        detail: s == null ? '—' : formatPersen(s.topValue),
-        colors: AppTheme.kpiUngu,
-        compactValue: true,
-      ),
-      _KpiCard(
-        icon: Icons.event_rounded,
-        label: 'Bulan Puncak',
-        value: bulan == null || bulan < 1 || bulan > 12
-            ? '—'
-            : namaBulan[bulan - 1],
-        detail: s == null ? '—' : formatPersen(s.peakValue),
-        colors: AppTheme.kpiAmber,
-      ),
-    ];
-
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints c) {
-        if (c.maxWidth >= 700) {
-          return Column(
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Expanded(child: cards[0]),
-                  const SizedBox(width: 12),
-                  Expanded(child: cards[1]),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Expanded(child: cards[2]),
-                  const SizedBox(width: 12),
-                  Expanded(child: cards[3]),
-                ],
-              ),
-            ],
-          );
-        }
-        return Column(
-          children: <Widget>[
-            for (int i = 0; i < cards.length; i++) ...<Widget>[
-              if (i > 0) const SizedBox(height: 12),
-              cards[i],
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _KpiCard extends StatelessWidget {
-  const _KpiCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.detail,
-    required this.colors,
-    this.compactValue = false,
-    this.negative = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final String detail;
-  final List<Color> colors;
-
-  /// true = teks nilai lebih kecil (untuk nama negara/pintu yang panjang).
-  final bool compactValue;
-
-  /// true = nilai ditandai merah muda (penurunan).
-  final bool negative;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      constraints: const BoxConstraints(minHeight: 118),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: colors,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+    return KpiGrid(
+      children: <Widget>[
+        GradientKpiCard(
+          icon: Icons.percent_rounded,
+          label: 'Rata-rata Okupansi',
+          value: s == null ? '—' : formatPersen(s.average),
+          detail: 'Sesuai filter aktif',
+          colors: AppTheme.kpiBiru,
         ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 46,
-            height: 46,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: Icon(icon, color: Colors.white, size: 24),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  label.toUpperCase(),
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  value,
-                  maxLines: compactValue ? 2 : 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: negative ? const Color(0xFFFFC9C9) : Colors.white,
-                    fontSize: compactValue ? 16 : 24,
-                    fontWeight: FontWeight.w700,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  detail,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.80),
-                    fontSize: AppTheme.fontKeterangan,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Kerangka loading 4 kartu KPI.
-class OkupansiKpiSkeleton extends StatelessWidget {
-  const OkupansiKpiSkeleton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SkeletonShimmer(
-      child: Column(
-        children: <Widget>[
-          for (int i = 0; i < 4; i++) ...<Widget>[
-            if (i > 0) const SizedBox(height: 12),
-            const SkeletonBox(height: 110, radius: 16),
-          ],
-        ],
-      ),
+        GradientKpiCard(
+          icon: Icons.trending_up_rounded,
+          label: 'Perubahan YoY',
+          value: s == null ? '—' : formatPertumbuhan(s.growthYoy),
+          detail: info,
+          colors: AppTheme.kpiTeal,
+          negative: turun,
+        ),
+        GradientKpiCard(
+          icon: Icons.emoji_events_rounded,
+          label: 'Provinsi Tertinggi',
+          value: s == null ? '—' : (s.topProvince ?? '—'),
+          detail: s == null ? '—' : formatPersen(s.topValue),
+          colors: AppTheme.kpiUngu,
+          compactValue: true,
+        ),
+        GradientKpiCard(
+          icon: Icons.event_rounded,
+          label: 'Bulan Puncak',
+          value: bulan == null || bulan < 1 || bulan > 12
+              ? '—'
+              : namaBulan[bulan - 1],
+          detail: s == null ? '—' : formatPersen(s.peakValue),
+          colors: AppTheme.kpiAmber,
+        ),
+      ],
     );
   }
 }

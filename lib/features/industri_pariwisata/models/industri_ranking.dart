@@ -1,7 +1,7 @@
 // 4 tabel peringkat Top 20. Masing-masing diambil lewat request sendiri
 // (GET /summary?section=...) supaya yang lambat tidak menahan yang lain.
 
-import 'industri_parse.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 enum IndustriRankingSection {
   pariwisata('pariwisata'), // Jenis Usaha Pariwisata
@@ -32,28 +32,28 @@ class IndustriRankingRow {
     IndustriRankingSection section,
     Map<String, dynamic> json,
   ) {
-    final int total = parseInt(json['total_usaha']);
+    final int total = asInt(json['total_usaha']);
 
     switch (section) {
       case IndustriRankingSection.pariwisata:
         return IndustriRankingRow(
-          label: parseString(json['judul_kbli']),
+          label: asString(json['judul_kbli'], '-'),
           total: total,
         );
       case IndustriRankingSection.kbli:
         return IndustriRankingRow(
-          code: parseString(json['kbli']),
-          label: parseString(json['judul_kbli']),
+          code: asString(json['kbli'], '-'),
+          label: asString(json['judul_kbli'], '-'),
           total: total,
         );
       case IndustriRankingSection.provinsi:
         return IndustriRankingRow(
-          label: parseString(json['provinsi']),
+          label: asString(json['provinsi'], '-'),
           total: total,
         );
       case IndustriRankingSection.kota:
         return IndustriRankingRow(
-          label: parseString(json['kota']),
+          label: asString(json['kota'], '-'),
           total: total,
         );
     }
