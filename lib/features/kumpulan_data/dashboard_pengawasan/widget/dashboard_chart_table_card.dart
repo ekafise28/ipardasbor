@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
-import 'package:ipardasbor/features/dashboard/widget/dashboard_bar_chart.dart';
-import 'package:ipardasbor/shared/charts/dashboard_data_table.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/widget/dashboard_bar_chart.dart';
+import 'package:ipardasbor/shared/charts/widgets/dashboard_data_table.dart';
 
 /// Satu kartu per topik: judul + toggle **Grafik | Tabel**.
 ///

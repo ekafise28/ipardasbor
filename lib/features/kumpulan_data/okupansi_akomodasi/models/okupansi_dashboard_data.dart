@@ -1,7 +1,7 @@
 // Model data dashboard Okupansi. Bentuknya mengikuti JSON dari
 // DashboardOkupansiController@data (isi kunci "data").
 
-import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/charts/widgets/line_chart.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class OkupansiSummary {

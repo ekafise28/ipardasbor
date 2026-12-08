@@ -3,9 +3,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
-import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_charts.dart';
-import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart';
+import 'package:ipardasbor/features/kumpulan_data/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/wisatawan_mancanegara/widgets/wisman_charts.dart';
+import 'package:ipardasbor/features/kumpulan_data/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_controller.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_page.dart';
 

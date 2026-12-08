@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
-import 'package:ipardasbor/features/dashboard/dashboard_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/dashboard_page.dart'
     show DashboardPage;
 import 'package:ipardasbor/features/home/models/menu_data.dart';
 import 'package:ipardasbor/features/home/widgets/menu_list_tile.dart';
-import 'package:ipardasbor/features/industri_pariwisata/industri_pariwisata_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/industri_pariwisata_page.dart'
     show IndustriPariwisataPage;
-import 'package:ipardasbor/features/okupansi_akomodasi/okupansi_akomodasi_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/okupansi_akomodasi/okupansi_akomodasi_page.dart'
     show OkupansiAkomodasiPage;
-import 'package:ipardasbor/features/profil_pasar_wisman/profil_pasar_wisman_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/profil_pasar_wisman/profil_pasar_wisman_page.dart'
     show ProfilPasarWismanPage;
-import 'package:ipardasbor/features/wisatawan_mancanegara/wisatawan_mancanegara_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/wisatawan_mancanegara/wisatawan_mancanegara_page.dart'
     show WisatawanMancanegaraPage;
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 

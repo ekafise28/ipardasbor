@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
 
 enum RankSort {
   terbesar('Terbesar'),

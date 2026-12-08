@@ -1,7 +1,7 @@
 // dashboard_data_table.dart
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 

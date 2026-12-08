@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/peta_industri/pages/peta_industri_perusahaan_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/peta_industri/pages/peta_industri_perusahaan_page.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart'
     show PaginatedListController, PageChunk;
@@ -19,7 +19,7 @@ import 'package:ipardasbor/shared/widgets/page_states.dart'
     show ConnectionErrorState, EmptyListState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show RekapSkeleton;
 
-import '../../../core/api/api_exception.dart';
+import '../../../../core/api/api_exception.dart';
 import '../models/peta_detail_model.dart';
 import '../services/peta_industri_service.dart';
 

@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:intl/intl.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/peta_industri/pages/peta_industri_detail_page.dart';
-import 'package:ipardasbor/features/peta_industri/pages/peta_industri_grafik_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/peta_industri/pages/peta_industri_detail_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/peta_industri/pages/peta_industri_grafik_page.dart';
 import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../core/api/api_exception.dart';
+import '../../../core/api/api_exception.dart';
 import 'models/peta_industri_model.dart';
 import 'services/peta_industri_service.dart';
 

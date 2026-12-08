@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/cache/cache_status.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
-import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/charts/widgets/line_chart.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_data.dart';
-import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart';
-import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_non_bintang/models/okupansi_non_bintang_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart';
 import 'package:ipardasbor/shared/report/paged_report_data.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 

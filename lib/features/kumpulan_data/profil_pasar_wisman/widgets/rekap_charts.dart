@@ -8,10 +8,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_table_card.dart';
-import 'package:ipardasbor/shared/charts/simple_charts.dart';
-import 'package:ipardasbor/shared/charts/line_chart.dart';
-import 'package:ipardasbor/shared/charts/rank_data.dart';
+import 'package:ipardasbor/shared/charts/widgets/chart_table_card.dart';
+import 'package:ipardasbor/shared/charts/widgets/simple_charts.dart';
+import 'package:ipardasbor/shared/charts/widgets/line_chart.dart';
+import 'package:ipardasbor/shared/charts/models/rank_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 

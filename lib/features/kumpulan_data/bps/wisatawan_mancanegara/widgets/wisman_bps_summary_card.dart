@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart'
+import 'package:ipardasbor/features/kumpulan_data/bps/shared/wisatawan_bulanan.dart'
     show catatanBulanTerakhir;
 import 'package:ipardasbor/shared/utils/formatters.dart'
     show formatNumber, formatPersen;

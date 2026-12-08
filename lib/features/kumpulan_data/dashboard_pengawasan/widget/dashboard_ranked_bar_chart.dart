@@ -2,8 +2,8 @@ import 'dart:math' as math show max;
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
-import 'package:ipardasbor/shared/charts/rank_widgets.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
+import 'package:ipardasbor/shared/charts/widgets/rank_widgets.dart';
 
 /// Daftar item teratas menurut total. [ringkas] = teaser di kartu.
 class DashboardRowList extends StatelessWidget {

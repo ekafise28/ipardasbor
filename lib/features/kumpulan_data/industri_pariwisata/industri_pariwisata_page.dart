@@ -3,16 +3,16 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_client.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_filter.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_option.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
-import 'package:ipardasbor/features/industri_pariwisata/services/industri_pariwisata_service.dart';
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_charts.dart';
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_filter_panel.dart'
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_filter.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_option.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/services/industri_pariwisata_service.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_charts.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_filter_panel.dart'
     show IndustriFilterPanel;
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_kpi_cards.dart';
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_ranking_tables.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_kpi_cards.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_ranking_tables.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart'

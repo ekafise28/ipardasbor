@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/dashboard/models/dashboard_map_model.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/models/dashboard_map_model.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:latlong2/latlong.dart';
 

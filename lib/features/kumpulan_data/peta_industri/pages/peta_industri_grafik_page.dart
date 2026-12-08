@@ -12,7 +12,7 @@ import 'package:ipardasbor/shared/widgets/page_states.dart'
     show EmptyListState, ConnectionErrorState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show GrafikSkeleton;
 
-import '../../../core/api/api_exception.dart';
+import '../../../../core/api/api_exception.dart';
 import '../models/peta_grafik_model.dart';
 import '../services/peta_industri_service.dart';
 

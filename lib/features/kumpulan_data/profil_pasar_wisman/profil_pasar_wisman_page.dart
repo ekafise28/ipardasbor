@@ -3,9 +3,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/profil_pasar_wisman/models/rekap_dashboard_data.dart';
-import 'package:ipardasbor/features/profil_pasar_wisman/widgets/rekap_charts.dart';
-import 'package:ipardasbor/features/profil_pasar_wisman/widgets/rekap_kpi_cards.dart';
+import 'package:ipardasbor/features/kumpulan_data/profil_pasar_wisman/models/rekap_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/profil_pasar_wisman/widgets/rekap_charts.dart';
+import 'package:ipardasbor/features/kumpulan_data/profil_pasar_wisman/widgets/rekap_kpi_cards.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_controller.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_page.dart';
 

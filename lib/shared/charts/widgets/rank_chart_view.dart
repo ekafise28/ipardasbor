@@ -2,10 +2,10 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
-import 'package:ipardasbor/shared/charts/rank_data.dart';
-import 'package:ipardasbor/shared/charts/rank_widgets.dart';
-import 'package:ipardasbor/shared/charts/simple_charts.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
+import 'package:ipardasbor/shared/charts/models/rank_data.dart';
+import 'package:ipardasbor/shared/charts/widgets/rank_widgets.dart';
+import 'package:ipardasbor/shared/charts/widgets/simple_charts.dart';
 
 class RankChartView extends StatelessWidget {
   const RankChartView({

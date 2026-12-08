@@ -5,7 +5,7 @@ import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 
-import '../../../core/constants/bidang_usaha_constants.dart';
+import '../../../../core/constants/bidang_usaha_constants.dart';
 import '../models/dashboard_data.dart';
 
 /// Nilai filter yang dipilih user, sebelum ditekan "Tampilkan".

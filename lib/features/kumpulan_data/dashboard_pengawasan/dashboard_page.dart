@@ -4,27 +4,27 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 import 'package:ipardasbor/core/api/api_exception.dart';
-import 'package:ipardasbor/features/dashboard/models/dashboard_data.dart';
-import 'package:ipardasbor/features/dashboard/models/dashboard_map_model.dart';
-import 'package:ipardasbor/features/dashboard/services/dashboard_service.dart';
-import 'package:ipardasbor/features/dashboard/widget/dashboard_chart_table_card.dart';
-import 'package:ipardasbor/features/dashboard/widget/dashboard_filter_panel.dart'
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/models/dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/models/dashboard_map_model.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/services/dashboard_service.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/widget/dashboard_chart_table_card.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/widget/dashboard_filter_panel.dart'
     show DashboardFilterValues, DashboardFilterPanel;
-import 'package:ipardasbor/features/dashboard/widget/dashboard_map_section.dart';
-import 'package:ipardasbor/features/dashboard/widget/dashboard_ranked_bar_chart.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/widget/dashboard_map_section.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/widget/dashboard_ranked_bar_chart.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
-import 'package:ipardasbor/shared/charts/chart_series.dart';
+import 'package:ipardasbor/shared/charts/models/chart_series.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt;
 import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
-import 'package:ipardasbor/features/dashboard/models/dashboard_insight.dart';
+import 'package:ipardasbor/features/kumpulan_data/dashboard_pengawasan/models/dashboard_insight.dart';
 import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart';
-import 'package:ipardasbor/shared/charts/rank_data.dart';
+import 'package:ipardasbor/shared/charts/models/rank_data.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});

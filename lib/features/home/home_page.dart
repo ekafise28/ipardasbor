@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart' show CupertinoIcons, CupertinoTabBar;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
-import 'package:ipardasbor/features/bps/akomodasi_bintang/okupansi_bintang_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_bintang/okupansi_bintang_page.dart'
     show OkupansiBintangPage;
-import 'package:ipardasbor/features/bps/akomodasi_non_bintang/okupansi_non_bintang_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_non_bintang/okupansi_non_bintang_page.dart'
     show OkupansiNonBintangPage;
-import 'package:ipardasbor/features/bps/wisatawan_mancanegara/wisman_bps_page.dart';
-import 'package:ipardasbor/features/bps/wisatawan_nusantara/wisnus_bps_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/wisatawan_mancanegara/wisman_bps_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/wisatawan_nusantara/wisnus_bps_page.dart';
 import 'package:ipardasbor/features/home/widgets/count_badge.dart';
 import 'package:ipardasbor/features/home/widgets/menu_icon_box.dart';
-import 'package:ipardasbor/features/hotel/data_hotel/data_hotel_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/hotel/data_hotel/data_hotel_page.dart'
     show DataHotelPage;
-import 'package:ipardasbor/features/ipar_data/data_proyek_page.dart';
+import 'package:ipardasbor/features/kumpulan_data/ipar_data/data_proyek_page.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
-import 'package:ipardasbor/features/hotel/okupansi_hotel/okupansi_hotel_page.dart'
+import 'package:ipardasbor/features/kumpulan_data/hotel/okupansi_hotel/okupansi_hotel_page.dart'
     show OkupansiHotelPage;
 import 'package:ipardasbor/features/pengawasan/pilih_bidang_page.dart';
 import 'package:ipardasbor/shared/region/region_data.dart';
@@ -24,9 +24,9 @@ import 'package:ipardasbor/features/notifications/notification_page.dart';
 import 'package:ipardasbor/features/notifications/services/notification_service.dart';
 import 'package:ipardasbor/shared/widgets/animation.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-import '../dashboard/dashboard_hub_page.dart';
+import '../kumpulan_data/dashboard_pengawasan/dashboard_hub_page.dart';
 import '../../app/app_theme.dart';
-import '../peta_industri/peta_industri_page.dart';
+import '../kumpulan_data/peta_industri/peta_industri_page.dart';
 
 import '../sinkronisasi/sync_page.dart';
 import '../pengawasan/riwayat/riwayat_page.dart';

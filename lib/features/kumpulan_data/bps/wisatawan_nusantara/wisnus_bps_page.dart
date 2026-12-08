@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart'
+import 'package:ipardasbor/features/kumpulan_data/bps/shared/wisatawan_bulanan.dart'
     show catatanBulanTerakhir;
-import 'package:ipardasbor/features/bps/wisatawan_nusantara/models/wisnus_bps_data.dart';
-import 'package:ipardasbor/features/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart';
-import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/wisatawan_nusantara/models/wisnus_bps_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart';
+import 'package:ipardasbor/shared/charts/widgets/line_chart.dart';
 import 'package:ipardasbor/shared/report/paged_report_data.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/bps/akomodasi_bintang/models/okupansi_bintang_data.dart';
-import 'package:ipardasbor/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart';
-import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_bintang/models/okupansi_bintang_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart';
+import 'package:ipardasbor/shared/charts/widgets/line_chart.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 import 'package:ipardasbor/shared/report/paged_report_data.dart'
     show TahunProvinsiFilter, PagedReportService;

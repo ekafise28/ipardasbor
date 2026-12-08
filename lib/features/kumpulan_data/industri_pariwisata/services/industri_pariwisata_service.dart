@@ -1,9 +1,9 @@
 import 'package:ipardasbor/core/api/api_client.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_filter.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_option.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_filter.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_option.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_ranking.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class IndustriPariwisataService {

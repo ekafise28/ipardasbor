@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart';
 

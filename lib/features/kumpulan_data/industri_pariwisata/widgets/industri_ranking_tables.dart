@@ -5,10 +5,10 @@
 // lambat atau gagal tidak menahan tabel lain dan bisa dicoba lagi sendiri.
 
 import 'package:flutter/material.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_charts.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_ranking.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_charts.dart';
 import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart';
-import 'package:ipardasbor/shared/charts/rank_data.dart';
+import 'package:ipardasbor/shared/charts/models/rank_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
 import 'package:ipardasbor/app/app_theme.dart';

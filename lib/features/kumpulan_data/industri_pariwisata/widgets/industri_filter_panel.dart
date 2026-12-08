@@ -4,9 +4,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_filter.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_option.dart';
-import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_multi_select_sheet.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_filter.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_option.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/widgets/industri_multi_select_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 
 class IndustriFilterPanel extends StatelessWidget {

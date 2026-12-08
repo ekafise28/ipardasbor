@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
-import 'package:ipardasbor/shared/charts/simple_charts.dart';
+import 'package:ipardasbor/shared/charts/widgets/simple_charts.dart';
 
 import '../models/okupansi_hotel_data.dart';
 

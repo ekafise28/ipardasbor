@@ -3,7 +3,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
+import 'package:ipardasbor/features/kumpulan_data/industri_pariwisata/models/industri_dashboard_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart';
 
