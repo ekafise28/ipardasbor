@@ -5,7 +5,7 @@ import '../../../core/cache/api_cache.dart';
 import '../../../core/cache/cache_preferences.dart';
 import '../../../core/cache/cache_status.dart';
 import '../../../shared/utils/formatters.dart';
-import '../../../shared/utils/ui_actions.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/list_parts.dart';
 import '../../home/models/menu_data.dart';

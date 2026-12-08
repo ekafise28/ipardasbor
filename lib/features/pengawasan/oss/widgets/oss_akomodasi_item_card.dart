@@ -3,20 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
-import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
-import 'package:ipardasbor/shared/utils/form_validators.dart';
+import 'package:ipardasbor/shared/gps/gps_capture.dart';
+import 'package:ipardasbor/shared/utils/form_utils.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
-import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
+import 'package:ipardasbor/shared/widgets/form/form_selectors.dart';
 
-import '../../../../shared/region/models/region_option.dart';
-import '../../../../shared/region/services/region_service.dart';
+import 'package:ipardasbor/shared/region/region.dart';
 import '../../../../shared/widgets/form/form_section.dart';
-import '../../../../shared/widgets/form/location_picker.dart';
 import '../../../../shared/widgets/form/photo_picker.dart';
 import '../models/oss_akomodasi_item_data.dart';
 import '../models/oss_jenis_produk_akomodasi.dart';
-import '../../../../shared/widgets/form/ota_platform_selector.dart';
-import '../../../../shared/widgets/form/status_ketidaksesuaian_selector.dart';
 
 /// Satu kartu "Akomodasi yang Dikelola" pada Tahap 2 form Manajemen
 /// Akomodasi. Controlled widget - semua perubahan langsung memutasi [data],

@@ -5,9 +5,9 @@ import 'package:intl/intl.dart';
 import 'package:ipardasbor/core/constants/ota_platform_constants.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
-import 'package:ipardasbor/shared/utils/foto_auth.dart';
+import 'package:ipardasbor/core/api/foto_auth.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart'
     show BarisTile, Baris, KotakBaris;
@@ -18,8 +18,7 @@ import '../../../../core/api/api_client.dart';
 import '../../../../core/api/api_exception.dart';
 import '../../../../core/network/network_status.dart';
 
-import '../../../../shared/region/models/region_option.dart';
-import '../../../../shared/region/services/region_service.dart';
+import 'package:ipardasbor/shared/region/region.dart';
 
 import '../models/oss_akomodasi_item_data.dart';
 import '../models/oss_jenis_produk_akomodasi.dart';

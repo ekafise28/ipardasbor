@@ -13,8 +13,6 @@ class OkupansiHotelService {
 
   final ApiClient _api;
 
-
-
   Future<OkupansiHotelResult> fetch({
     required OkupansiHotelFilter filter,
     int page = 1,

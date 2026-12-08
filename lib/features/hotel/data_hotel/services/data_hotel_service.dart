@@ -13,8 +13,6 @@ class DataHotelService {
 
   final ApiClient _api;
 
-
-
   Future<HotelPageResult> fetch({
     required HotelFilter filter,
     int page = 1,

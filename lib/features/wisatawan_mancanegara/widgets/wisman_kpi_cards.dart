@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/dashboard_parts.dart';
+import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart';
 
 class WismanKpiCards extends StatelessWidget {
   const WismanKpiCards({super.key, required this.summary});

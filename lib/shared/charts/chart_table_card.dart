@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart'
     show DashboardDetailPage;
-import 'package:ipardasbor/shared/charts/rank_dataset.dart';
+import 'package:ipardasbor/shared/charts/rank_data.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
 import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showTitledSheet;
 

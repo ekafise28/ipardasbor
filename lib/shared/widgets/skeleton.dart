@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ipardasbor/shared/widgets/dashboard_parts.dart' show KpiGrid;
+import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart' show KpiGrid;
 
 import '../../app/app_theme.dart';
 

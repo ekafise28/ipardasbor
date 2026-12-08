@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/dashboard_parts.dart';
+import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart';
 
 import '../models/okupansi_dashboard_data.dart';
 

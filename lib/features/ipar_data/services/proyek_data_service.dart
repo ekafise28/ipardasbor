@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:ipardasbor/shared/utils/csv_export.dart' show stempelFile;
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show stempelFile;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../core/api/api_client.dart';

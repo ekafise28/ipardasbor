@@ -6,7 +6,6 @@ import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_charts.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/widgets/wisman_kpi_cards.dart';
-import 'package:ipardasbor/shared/dashboard/field_filter.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_controller.dart';
 import 'package:ipardasbor/shared/dashboard/operational_dashboard_page.dart';
 
@@ -37,7 +36,8 @@ class WisatawanMancanegaraPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return OperationalDashboardPage<WismanDashboardData>(
       spec: _spec,
-      kpiBuilder: (WismanDashboardData? d) => WismanKpiCards(summary: d?.summary),
+      kpiBuilder: (WismanDashboardData? d) =>
+          WismanKpiCards(summary: d?.summary),
       chartsBuilder: (WismanDashboardData? d, bool loading) =>
           WismanChartSection(data: d, loading: loading),
     );

@@ -1,4 +1,4 @@
-import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 import 'hotel_item.dart';

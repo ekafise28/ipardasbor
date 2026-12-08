@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
-import 'package:ipardasbor/shared/ocr/parsing/ocr_parser.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
+import 'package:ipardasbor/shared/ocr/ocr_models.dart';
+import 'package:ipardasbor/shared/ocr/ocr_parser.dart';
 
 List<String> values(Map<OcrFieldType, List<OcrResult>> r, OcrFieldType t) =>
     r[t]!.map((e) => e.value).toList();
@@ -126,10 +125,7 @@ void main() {
     });
 
     test('NIB berlabel tanpa nilai tidak mengambil NKU di baris bawahnya', () {
-      final r = OcrParser.parse([
-        'NIB:',
-        'NKU: 202409301125519904207',
-      ]);
+      final r = OcrParser.parse(['NIB:', 'NKU: 202409301125519904207']);
       expect(values(r, OcrFieldType.nib), isEmpty);
       expect(values(r, OcrFieldType.nku), ['202409301125519904207']);
     });
@@ -152,8 +148,10 @@ void main() {
   });
 
   test('digitsOnly membuang semua selain angka tanpa koreksi huruf', () {
-    expect(OcrParser.digitsOnly('NKU: 2024 0930-1125.5199 04207'),
-        '202409301125519904207');
+    expect(
+      OcrParser.digitsOnly('NKU: 2024 0930-1125.5199 04207'),
+      '202409301125519904207',
+    );
     expect(OcrParser.digitsOnly('NIB 12B'), '12');
   });
 }

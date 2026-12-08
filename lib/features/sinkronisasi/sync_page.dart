@@ -23,7 +23,7 @@ import 'package:ipardasbor/features/sinkronisasi/widgets/sync_formatters.dart'
 import 'package:ipardasbor/features/sinkronisasi/widgets/sync_ready_card.dart';
 import 'package:ipardasbor/features/sinkronisasi/widgets/sync_summary_card.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show SyncReadySkeleton;
 
 class SyncPage extends StatefulWidget {

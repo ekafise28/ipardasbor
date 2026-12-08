@@ -5,7 +5,7 @@ import 'package:ipardasbor/features/notifications/services/notification_category
 import 'package:ipardasbor/features/notifications/services/notification_local_service.dart';
 import 'package:ipardasbor/features/notifications/services/notification_retention_controller.dart';
 import 'package:ipardasbor/features/notifications/services/notification_statusbar_controller.dart';
-import 'package:ipardasbor/shared/screenshot/screenshot_button_controller.dart';
+import 'package:ipardasbor/shared/screenshot/screenshot.dart';
 import 'package:ipardasbor/core/cache/api_cache.dart';
 import 'package:ipardasbor/core/cache/cache_preferences.dart';
 import 'package:ipardasbor/core/network/network_status.dart';

@@ -7,8 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/peta_industri/pages/peta_industri_detail_page.dart';
 import 'package:ipardasbor/features/peta_industri/pages/peta_industri_grafik_page.dart';
-import 'package:ipardasbor/shared/region/data/wilayah_local_database.dart';
-import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
+import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:latlong2/latlong.dart';
 

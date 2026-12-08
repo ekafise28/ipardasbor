@@ -5,9 +5,8 @@ import 'package:ipardasbor/features/pengawasan/oss/models/oss_validasi_result.da
 import 'package:ipardasbor/features/pengawasan/oss/services/oss_service.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/services/riwayat_service.dart';
-import 'package:ipardasbor/shared/region/models/region_option.dart';
-import 'package:ipardasbor/shared/region/services/region_service.dart';
-import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
+import 'package:ipardasbor/shared/region/region.dart';
+import 'package:ipardasbor/shared/screenshot/screenshot.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -15,19 +14,14 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
 import 'package:ipardasbor/features/pengawasan/oss/models/oss_jenis_produk_akomodasi.dart';
 import 'package:ipardasbor/features/pengawasan/oss/pages/oss_akomodasi_form_page.dart';
-import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
+import 'package:ipardasbor/shared/gps/gps_capture.dart';
 import 'package:ipardasbor/core/constants/bidang_usaha_constants.dart';
-import 'package:ipardasbor/shared/utils/form_validators.dart';
-import 'package:ipardasbor/shared/utils/ota_utils.dart';
+import 'package:ipardasbor/shared/utils/form_utils.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/form/form_section.dart';
-import 'package:ipardasbor/shared/widgets/form/jenis_produk_dropdown.dart';
-import 'package:ipardasbor/shared/widgets/form/location_picker.dart'
-    show LocationPicker;
-import 'package:ipardasbor/shared/widgets/form/ota_platform_selector.dart';
+import 'package:ipardasbor/shared/widgets/form/form_selectors.dart';
 import 'package:ipardasbor/shared/widgets/form/photo_picker.dart';
-import 'package:ipardasbor/shared/widgets/form/status_ketidaksesuaian_selector.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 /// Tahap 2: form lanjutan validasi OSS, dibuka setelah [OssValidasiPage]

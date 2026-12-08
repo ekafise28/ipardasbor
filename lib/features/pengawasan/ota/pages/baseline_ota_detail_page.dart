@@ -10,7 +10,7 @@ import 'package:ipardasbor/features/pengawasan/ota/widgets/baseline_ota_card.dar
         OtaVerifButton;
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 

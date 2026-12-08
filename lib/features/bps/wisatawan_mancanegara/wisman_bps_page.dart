@@ -4,10 +4,9 @@ import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/models/wisman_bps_data.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_card.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_summary_card.dart';
-import 'package:ipardasbor/shared/charts/montly_line_card.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/report/paged_report_data.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
-import 'package:ipardasbor/shared/report/paged_report_service.dart';
-import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
 
 /// Wisatawan Mancanegara (padanan web /wisman, menu BPS): ringkasan, grafik
 /// garis per bulan untuk tiap jenis pintu, lalu rincian per nama pintu.

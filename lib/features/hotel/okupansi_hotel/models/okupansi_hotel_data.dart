@@ -1,5 +1,5 @@
-import 'package:ipardasbor/shared/charts/monthly_series.dart';
-import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 

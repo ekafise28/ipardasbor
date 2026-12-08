@@ -1,4 +1,4 @@
-import 'package:ipardasbor/shared/pagination/pagination_info.dart';
+import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Satu baris grafik batang: satu provinsi, satu nilai per tahun.
@@ -79,9 +79,7 @@ class OkupansiNonBintangResult {
       tahun: asIntList(meta['tahun']),
       provinsi: asStringList(meta['provinsi']),
       chart: OkupansiNonBintangChart.fromJson(asMap(j['chart'])),
-      items: asMapList(
-        j['items'],
-      ).map(OkupansiNonBintangRow.fromJson).toList(),
+      items: asMapList(j['items']).map(OkupansiNonBintangRow.fromJson).toList(),
       pagination: PaginationInfo.fromJson(asMap(j['pagination'])),
     );
   }

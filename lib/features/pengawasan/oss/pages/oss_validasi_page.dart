@@ -8,7 +8,7 @@ import 'package:ipardasbor/features/pengawasan/oss/pages/oss_form_page.dart'
     show OssFormPage;
 import 'package:ipardasbor/features/pengawasan/oss/services/oss_service.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/constants/kbli_constants.dart';
 import 'package:ipardasbor/shared/ocr/ocr.dart';

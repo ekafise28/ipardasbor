@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/utils/foto_auth.dart';
+import 'package:ipardasbor/core/api/foto_auth.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
 
 class PhotoPicker extends StatefulWidget {

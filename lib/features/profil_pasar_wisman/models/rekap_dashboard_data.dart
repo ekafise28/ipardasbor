@@ -1,6 +1,6 @@
 // Model data dashboard Profil Pasar Wisman. Bentuknya mengikuti JSON dari
 // DashboardWismanRekapController@data (isi kunci "data").
-import 'package:ipardasbor/shared/charts/monthly_series.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class RekapSummary {

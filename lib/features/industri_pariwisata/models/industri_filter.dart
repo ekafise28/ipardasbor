@@ -5,7 +5,7 @@
 // Objek ini "immutable" (tidak diubah setelah dibuat). Kalau ada perubahan,
 // kita membuat objek baru lewat copyWith(). Ini pola standar Flutter.
 
-import 'package:ipardasbor/shared/utils/query_params.dart';
+import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class IndustriFilter {
   const IndustriFilter({

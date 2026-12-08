@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_series.dart';
-import 'package:ipardasbor/shared/charts/rank_dataset.dart';
-import 'package:ipardasbor/shared/charts/rank_options.dart';
-import 'package:ipardasbor/shared/charts/rank_processor.dart';
+import 'package:ipardasbor/shared/charts/rank_data.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 

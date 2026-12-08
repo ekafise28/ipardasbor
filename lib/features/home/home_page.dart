@@ -17,8 +17,8 @@ import 'package:ipardasbor/features/ipar_data/data_proyek_page.dart';
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
 import 'package:ipardasbor/features/hotel/okupansi_hotel/okupansi_hotel_page.dart'
     show OkupansiHotelPage;
-import 'package:ipardasbor/shared/bidang_usaha/pilih_bidang_page.dart';
-import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
+import 'package:ipardasbor/features/pengawasan/pilih_bidang_page.dart';
+import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/features/pengawasan/ota/baseline_ota_page.dart';
 import 'package:ipardasbor/features/notifications/notification_page.dart';
 import 'package:ipardasbor/features/notifications/services/notification_service.dart';

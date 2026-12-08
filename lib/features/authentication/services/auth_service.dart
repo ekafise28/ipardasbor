@@ -1,5 +1,5 @@
 import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_store.dart';
-import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
+import 'package:ipardasbor/shared/region/region_data.dart';
 
 import '../../../app/app_navigator.dart';
 import '../../../core/api/api_client.dart';

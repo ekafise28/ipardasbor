@@ -6,10 +6,9 @@ import 'package:ipardasbor/features/profile/pages/password_page.dart'
 import 'package:ipardasbor/features/profile/services/profile_service.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart'
     show tampilkanPesan, salinKeClipboard, bukaTautan;
-import 'package:ipardasbor/shared/widgets/app_banner.dart' show OfflineBanner;
-import 'package:ipardasbor/shared/widgets/list_parts.dart' show InsetGroup;
 import 'package:ipardasbor/shared/widgets/page_states.dart'
-    show ConnectionErrorState;
+    show OfflineBanner, ConnectionErrorState;
+import 'package:ipardasbor/shared/widgets/list_parts.dart' show InsetGroup;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show ProfileSkeleton;
 import 'package:package_info_plus/package_info_plus.dart';
 

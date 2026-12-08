@@ -15,7 +15,8 @@ import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_kpi_car
 import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_ranking_tables.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
-import 'package:ipardasbor/shared/widgets/dashboard_parts.dart' show DashboardHero;
+import 'package:ipardasbor/shared/dashboard/dashboard_parts.dart'
+    show DashboardHero;
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show KpiSkeleton;
 

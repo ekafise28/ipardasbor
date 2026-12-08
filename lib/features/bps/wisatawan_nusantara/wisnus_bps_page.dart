@@ -4,10 +4,9 @@ import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart'
     show catatanBulanTerakhir;
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/models/wisnus_bps_data.dart';
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart';
-import 'package:ipardasbor/shared/charts/montly_line_card.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/report/paged_report_data.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
-import 'package:ipardasbor/shared/report/paged_report_service.dart';
-import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
 
 /// Wisatawan Nusantara (padanan web /wisnus, menu BPS): grafik garis per
 /// bulan, lalu rekap per provinsi dan tahun.

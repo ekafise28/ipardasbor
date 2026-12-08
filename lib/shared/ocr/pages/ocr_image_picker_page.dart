@@ -3,10 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_recognition.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
-import 'package:ipardasbor/shared/ocr/parsing/ocr_line_cleaner.dart';
+import 'package:ipardasbor/shared/ocr/ocr_models.dart';
+import 'package:ipardasbor/shared/ocr/ocr_parser.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 
 /// Keluaran layar pilih manual: jenis field yang dipilih dan kandidat

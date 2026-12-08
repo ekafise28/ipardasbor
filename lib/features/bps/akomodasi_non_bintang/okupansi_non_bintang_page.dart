@@ -3,9 +3,8 @@ import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/features/bps/akomodasi_non_bintang/models/okupansi_non_bintang_data.dart';
 import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_card.dart';
 import 'package:ipardasbor/features/bps/akomodasi_non_bintang/widgets/okupansi_non_bintang_chart.dart';
+import 'package:ipardasbor/shared/report/paged_report_data.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
-import 'package:ipardasbor/shared/report/paged_report_service.dart';
-import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
 
 /// Okupansi Akomodasi Non-Bintang (padanan web /okupansinonbintang).
 /// Grafik batang per provinsi dan tahun, lalu rincian berhalaman.

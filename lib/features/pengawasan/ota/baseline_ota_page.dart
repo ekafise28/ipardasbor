@@ -13,22 +13,19 @@ import 'package:ipardasbor/features/pengawasan/ota/services/baseline_ota_service
 import 'package:ipardasbor/features/pengawasan/ota/widgets/baseline_ota_card.dart'
     show BaselineOtaCard;
 import 'package:ipardasbor/features/pengawasan/ota/widgets/baseline_ota_filter_sheet.dart';
-import 'package:ipardasbor/shared/gps/gps_capture_mixin.dart';
-import 'package:ipardasbor/shared/gps/location_fetch_status.dart';
+import 'package:ipardasbor/shared/gps/gps_capture.dart';
+import 'package:ipardasbor/shared/gps/location_service.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
-import 'package:ipardasbor/shared/region/services/region_service.dart';
+import 'package:ipardasbor/shared/region/region.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
+import 'package:ipardasbor/shared/widgets/page_states.dart';
 import 'package:ipardasbor/features/pengawasan/oss/oss_proyek_page.dart';
-import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/widgets/page_states.dart'
-    show ScrollableFill, ConnectionErrorState, EmptyListState;
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show BaselineOtaSkeleton;
 

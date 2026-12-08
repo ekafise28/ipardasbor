@@ -5,10 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
-import 'package:ipardasbor/shared/charts/monthly_series.dart';
-import 'package:ipardasbor/shared/charts/rank_bars.dart';
-import 'package:ipardasbor/shared/charts/rank_dataset.dart';
-import 'package:ipardasbor/shared/charts/series_line_chart.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
+import 'package:ipardasbor/shared/charts/simple_charts.dart';
+import 'package:ipardasbor/shared/charts/rank_data.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 

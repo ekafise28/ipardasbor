@@ -3,7 +3,25 @@ import 'package:geolocator/geolocator.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'location_fetch_status.dart';
+enum LocationFetchStatus {
+  memintaIzin,
+  mencariSinyalGps,
+  memakaiLokasiTersimpanTanpaInternet,
+  memakaiLokasiTersimpanSinyalLemah,
+  berhasil,
+  gagalTanpaCadangan,
+}
+
+/// Sumber koordinat yang berhasil didapat, dipakai untuk menampilkan
+/// keterangan permanen di bawah koordinat (bukan cuma status sementara
+/// selagi loading).
+enum LocationSource {
+  gpsLangsung,
+  tersimpanTanpaInternet,
+  tersimpanSinyalLemah,
+  cacheManual,
+  tersimpanLayananNonaktif,
+}
 
 class LocationResult {
   const LocationResult({

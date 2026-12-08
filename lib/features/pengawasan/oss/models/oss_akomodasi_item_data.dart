@@ -2,7 +2,7 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:ipardasbor/core/constants/ota_platform_constants.dart';
 import 'package:ipardasbor/features/pengawasan/riwayat/models/riwayat_detail.dart';
-import 'package:ipardasbor/shared/utils/ota_utils.dart';
+import 'package:ipardasbor/shared/utils/form_utils.dart';
 
 /// Status live-check NIB/KBLI/NKU satu kartu akomodasi (dipanggil ke
 /// endpoint /mobile/oss/validasi-akomodasi - lihat AkomodasiService).
@@ -75,8 +75,9 @@ class AkomodasiItemData {
     item.keteranganKetidaksesuaian = d.keteranganKetidaksesuaian ?? '';
 
     for (final RiwayatDetailFoto f in d.foto) {
-      if (f.urlTampil.isNotEmpty)
+      if (f.urlTampil.isNotEmpty) {
         item.fotoLama.add((id: f.id, url: f.urlTampil));
+      }
     }
 
     return item;

@@ -4,7 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/screenshot/screenshot_service.dart';
+import 'package:ipardasbor/shared/screenshot/screenshot.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart'
     show StatusFilterOption, StatusFilterBar;
 import 'package:ipardasbor/shared/widgets/list_parts.dart';

@@ -47,7 +47,7 @@ abstract class BoolPref extends PrefNotifier<bool> {
 
 /// Preferensi angka bulat.
 abstract class IntPref extends PrefNotifier<int> {
-  IntPref(int defaultValue) : _default = defaultValue, super(defaultValue);
+  IntPref(super.defaultValue) : _default = defaultValue;
 
   final int _default;
 

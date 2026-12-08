@@ -6,16 +6,12 @@
 library;
 
 // Alur yang dipanggil dari form.
-export 'flows/ocr_paste_flow.dart' show runPaste;
-export 'flows/ocr_scan_flow.dart' show runOcrScan;
+export 'package:ipardasbor/shared/ocr/ocr_flows.dart' show runPaste, runOcrScan;
 
 // Tipe yang dipakai pemanggil untuk menentukan target dan membaca hasil.
-export 'models/ocr_field_type.dart';
-export 'models/ocr_result.dart';
+export 'package:ipardasbor/shared/ocr/ocr_models.dart';
 
 // Widget siap pakai untuk field form.
-export 'widgets/ocr_field_actions.dart';
-export 'widgets/ocr_scan_button.dart';
-export 'widgets/ocr_result_sheet.dart' show OcrSheetResult, showOcrResultSheet;
+export 'package:ipardasbor/shared/ocr/ocr_widgets.dart';
 
-export 'parsing/ocr_paste_cleaner.dart' show OcrPasteCleaner;
+export 'package:ipardasbor/shared/ocr/ocr_parser.dart' show OcrPasteCleaner;

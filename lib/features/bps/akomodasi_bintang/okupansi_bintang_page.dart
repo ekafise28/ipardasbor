@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/features/bps/akomodasi_bintang/models/okupansi_bintang_data.dart';
 import 'package:ipardasbor/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart';
-import 'package:ipardasbor/shared/charts/montly_line_card.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
-import 'package:ipardasbor/shared/report/paged_report_service.dart';
-import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
+import 'package:ipardasbor/shared/report/paged_report_data.dart'
+    show TahunProvinsiFilter, PagedReportService;
 
 /// Okupansi Akomodasi Bintang (padanan web /okupansi, menu BPS).
 /// Grafik garis per bulan, lalu rincian berhalaman.

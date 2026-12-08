@@ -18,9 +18,9 @@ import 'package:ipardasbor/features/profile/profile_page.dart' show ProfilePage;
 import 'package:ipardasbor/features/profile/services/profile_service.dart';
 import 'package:ipardasbor/features/settings/pages/data_offline_page.dart';
 import 'package:ipardasbor/features/settings/widgets/profile_preview_card.dart';
-import 'package:ipardasbor/shared/region/services/wilayah_akses_service.dart';
+import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/features/notifications/pages/notification_settings_page.dart';
-import 'package:ipardasbor/shared/screenshot/screenshot_button_controller.dart';
+import 'package:ipardasbor/shared/screenshot/screenshot.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 

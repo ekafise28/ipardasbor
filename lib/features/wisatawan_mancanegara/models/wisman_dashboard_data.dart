@@ -1,7 +1,7 @@
 // Model data dashboard Wisman. Bentuknya mengikuti JSON dari
 // DashboardOperasionalWismanController@data (isi kunci "data").
 
-import 'package:ipardasbor/shared/charts/monthly_series.dart';
+import 'package:ipardasbor/shared/charts/line_chart.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class WismanSummary {

@@ -3,12 +3,10 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart'
     show PaginationBar;
-import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
-import 'package:ipardasbor/shared/report/paged_report_service.dart';
-import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
+import 'package:ipardasbor/shared/report/paged_report_data.dart'
+    show TahunProvinsiFilter, PagedReportService;
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
-import 'package:ipardasbor/shared/widgets/app_banner.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
@@ -32,7 +30,9 @@ class TahunTerbaruNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (filter.tahun.isNotEmpty || tahun.isEmpty) return const SizedBox.shrink();
+    if (filter.tahun.isNotEmpty || tahun.isEmpty) {
+      return const SizedBox.shrink();
+    }
     return Text(
       'Tahun terbaru: ${tahun.join(', ')}',
       style: TextStyle(

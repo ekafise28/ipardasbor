@@ -5,12 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
-import 'package:ipardasbor/shared/ocr/parsing/ocr_parser.dart';
-import 'package:ipardasbor/shared/ocr/parsing/ocr_stability_tracker.dart';
-import 'package:ipardasbor/shared/ocr/services/ocr_frame_converter.dart';
-import 'package:ipardasbor/shared/ocr/services/ocr_visual_rows.dart';
+import 'package:ipardasbor/shared/ocr/ocr_models.dart';
+import 'package:ipardasbor/shared/ocr/ocr_parser.dart';
+import 'package:ipardasbor/shared/ocr/ocr_services.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:permission_handler/permission_handler.dart';
 

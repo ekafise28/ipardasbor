@@ -9,7 +9,7 @@ import 'package:ipardasbor/shared/widgets/list_parts.dart';
 import '../../../../app/app_theme.dart';
 import '../../../../core/api/api_client.dart';
 import '../../../../core/api/api_exception.dart';
-import '../../../../shared/region/services/region_service.dart';
+import 'package:ipardasbor/shared/region/region.dart';
 import '../models/oss_akomodasi_item_data.dart';
 import '../models/oss_form_data.dart';
 import '../services/oss_akomodasi_service.dart';

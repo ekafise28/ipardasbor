@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_field_type.dart';
-import 'package:ipardasbor/shared/ocr/parsing/ocr_paste_cleaner.dart';
-import 'package:ipardasbor/shared/ocr/models/ocr_result.dart';
+import 'package:ipardasbor/shared/ocr/ocr_models.dart';
+import 'package:ipardasbor/shared/ocr/ocr_parser.dart';
 
 List<String> values(String text, OcrFieldType type) =>
     OcrPasteCleaner.clean(text, type).map((e) => e.value).toList();
@@ -15,17 +14,15 @@ void main() {
     });
 
     test('NKU dengan titik dan strip dibersihkan', () {
-      expect(
-        values('2024.0930-1125.5199 04207', OcrFieldType.nku),
-        ['202409301125519904207'],
-      );
+      expect(values('2024.0930-1125.5199 04207', OcrFieldType.nku), [
+        '202409301125519904207',
+      ]);
     });
 
     test('spasi khusus (NBSP) dan karakter tak terlihat ditangani', () {
-      expect(
-        values('\u200B1305\u00A02200\u00A047596 ', OcrFieldType.nib),
-        ['1305220047596'],
-      );
+      expect(values('\u200B1305\u00A02200\u00A047596 ', OcrFieldType.nib), [
+        '1305220047596',
+      ]);
     });
 
     test('jumlah digit tidak biasa tetap ditempel dengan peringatan', () {
@@ -43,17 +40,15 @@ void main() {
 
   group('teks campuran', () {
     test('NKU dengan label', () {
-      expect(
-        values('NKU: 202409301125519904207', OcrFieldType.nku),
-        ['202409301125519904207'],
-      );
+      expect(values('NKU: 202409301125519904207', OcrFieldType.nku), [
+        '202409301125519904207',
+      ]);
     });
 
     test('NIB dengan label panjang', () {
-      expect(
-        values('Nomor Induk Berusaha: 1305220047596', OcrFieldType.nib),
-        ['1305220047596'],
-      );
+      expect(values('Nomor Induk Berusaha: 1305220047596', OcrFieldType.nib), [
+        '1305220047596',
+      ]);
     });
 
     test('beberapa KBLI dipisah spasi tidak digabung', () {
@@ -61,10 +56,10 @@ void main() {
     });
 
     test('dua NIB di baris berbeda menjadi dua kandidat', () {
-      expect(
-        values('1305220047596\n9120000792674', OcrFieldType.nib),
-        ['1305220047596', '9120000792674'],
-      );
+      expect(values('1305220047596\n9120000792674', OcrFieldType.nib), [
+        '1305220047596',
+        '9120000792674',
+      ]);
     });
   });
 

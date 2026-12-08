@@ -1,4 +1,5 @@
-import 'package:ipardasbor/shared/utils/json_parse.dart' show asInt, asStringOrNull;
+import 'package:ipardasbor/shared/utils/json_parse.dart'
+    show asInt, asStringOrNull;
 
 /// Satu jenis karyawan: jumlah sebelumnya dan yang terdampak.
 class HotelKaryawan {

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/shared/ocr/services/ocr_frame_converter.dart';
+import 'package:ipardasbor/shared/ocr/ocr_services.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show tampilkanPesan;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
