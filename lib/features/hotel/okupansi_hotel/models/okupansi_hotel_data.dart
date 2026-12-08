@@ -1,38 +1,7 @@
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
-
-/// Satu deret grafik: satu provinsi (atau INDONESIA) pada satu tahun.
-/// [values] selalu 12 elemen, null = belum ada data bulan itu.
-class OkupansiSeries {
-  const OkupansiSeries({
-    required this.label,
-    required this.provinsi,
-    required this.tahun,
-    required this.values,
-    required this.rataRata,
-    required this.nasional,
-  });
-
-  final String label;
-  final String provinsi;
-  final int tahun;
-  final List<double?> values;
-  final double rataRata;
-  final bool nasional;
-
-  /// Kunci unik deret (provinsi + tahun), untuk menyembunyikan garis lewat legenda.
-  String get kunci => '$provinsi|$tahun';
-
-  factory OkupansiSeries.fromJson(Map<String, dynamic> j) => OkupansiSeries(
-    label: '${j['label'] ?? ''}',
-    provinsi: '${j['provinsi'] ?? ''}',
-    tahun: asInt(j['tahun']),
-    values: duaBelasDouble(j['values']),
-    rataRata: asDouble(j['rata_rata']),
-    nasional: j['nasional'] == true,
-  );
-}
 
 /// Satu baris tabel pivot web: hotel + tahun + 12 bulan.
 class OkupansiHotelRow {
@@ -83,7 +52,7 @@ class OkupansiHotelResult {
   final List<String> provinsi;
   final double rataRata;
   final int jumlahHotel;
-  final List<OkupansiSeries> series;
+  final List<MonthlySeries> series;
   final bool seriesDipotong;
   final int totalSeries;
   final List<OkupansiHotelRow> items;
@@ -99,7 +68,7 @@ class OkupansiHotelResult {
       provinsi: asStringList(meta['provinsi']),
       rataRata: asDouble(sum['rata_rata']),
       jumlahHotel: asInt(sum['jumlah_hotel']),
-      series: asMapList(chart['series']).map(OkupansiSeries.fromJson).toList(),
+      series: asMapList(chart['series']).map(MonthlySeries.fromJson).toList(),
       seriesDipotong: chart['series_dipotong'] == true,
       totalSeries: asInt(chart['total_series']),
       items: asMapList(j['items']).map(OkupansiHotelRow.fromJson).toList(),

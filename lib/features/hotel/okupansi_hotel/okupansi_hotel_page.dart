@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/cache/cache_status.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:ipardasbor/shared/charts/montly_line_card.dart';
 import 'package:ipardasbor/shared/pagination/back_to_top_mixin.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
@@ -22,7 +23,6 @@ import 'package:ipardasbor/shared/widgets/tahun_provinsi_filter_sheet.dart';
 import 'widgets/okupansi_hotel_card.dart';
 import 'widgets/okupansi_ranking_card.dart';
 import 'widgets/okupansi_summary_card.dart';
-import 'widgets/okupansi_trend_chart.dart';
 
 /// Okupansi hotel (padanan halaman okupansi di web). Tab Ringkasan: angka,
 /// grafik garis per bulan, peringkat. Tab Per Hotel: kartu hotel dengan
@@ -294,7 +294,10 @@ class _OkupansiHotelPageState extends State<OkupansiHotelPage>
         children: <Widget>[
           OkupansiSummaryCard(hasil: h),
           const SizedBox(height: 12),
-          OkupansiTrendChart(
+          MonthlyLineCard(
+            title: 'Okupansi per Bulan',
+            scale: ChartScale.persen,
+            emptyMessage: 'Belum ada data okupansi untuk pilihan ini.',
             series: h.series,
             seriesDipotong: h.seriesDipotong,
             totalSeries: h.totalSeries,

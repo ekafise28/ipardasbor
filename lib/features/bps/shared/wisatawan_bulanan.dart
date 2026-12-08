@@ -1,38 +1,5 @@
-import 'package:ipardasbor/shared/utils/formatters.dart'
-    show bulanSingkat, duaBelasInt;
+import 'package:ipardasbor/shared/utils/formatters.dart' show bulanSingkat;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
-
-/// Satu deret grafik: jumlah wisatawan per bulan untuk satu provinsi pada
-/// satu tahun. [values] selalu 12 elemen, null = belum ada data bulan itu.
-class WisatawanSeries {
-  const WisatawanSeries({
-    required this.label,
-    required this.provinsi,
-    required this.tahun,
-    required this.values,
-    required this.total,
-    required this.nasional,
-  });
-
-  final String label;
-  final String provinsi;
-  final int tahun;
-  final List<int?> values;
-  final int total;
-  final bool nasional;
-
-  /// Kunci unik deret (dipakai untuk menyembunyikan garis lewat legenda).
-  String get kunci => '$provinsi|$tahun';
-
-  factory WisatawanSeries.fromJson(Map<String, dynamic> j) => WisatawanSeries(
-    label: '${j['label'] ?? ''}',
-    provinsi: '${j['provinsi'] ?? ''}',
-    tahun: asInt(j['tahun']),
-    values: duaBelasInt(j['values']),
-    total: asInt(j['total']),
-    nasional: j['nasional'] == true,
-  );
-}
 
 /// Bulan terakhir yang punya data pada satu tahun (2026 -> 6 = baru Juni).
 class WisatawanBulanTerakhir {

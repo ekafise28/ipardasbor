@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/detail_cards.dart' show DetailCard;
-
-import '../models/okupansi_hotel_data.dart';
 
 /// Peringkat rata-rata okupansi (tertinggi ke terendah) dari deret yang
 /// tampil di grafik. Skala batang 0-100%.
@@ -14,7 +13,7 @@ class OkupansiRankingCard extends StatefulWidget {
     this.batasAwal = 8,
   });
 
-  final List<OkupansiSeries> series;
+  final List<MonthlySeries> series;
   final int batasAwal;
 
   @override
@@ -27,16 +26,16 @@ class _OkupansiRankingCardState extends State<OkupansiRankingCard> {
   @override
   Widget build(BuildContext context) {
     // Pertahankan warna yang sama dengan grafik: warna ikut posisi asli.
-    final List<(int, OkupansiSeries)> urut =
-        <(int, OkupansiSeries)>[
+    final List<(int, MonthlySeries)> urut =
+        <(int, MonthlySeries)>[
           for (int i = 0; i < widget.series.length; i++) (i, widget.series[i]),
         ]..sort(
-          ((int, OkupansiSeries) a, (int, OkupansiSeries) b) =>
+          ((int, MonthlySeries) a, (int, MonthlySeries) b) =>
               b.$2.rataRata.compareTo(a.$2.rataRata),
         );
 
     final bool bisaLipat = urut.length > widget.batasAwal;
-    final List<(int, OkupansiSeries)> tampil = _semua || !bisaLipat
+    final List<(int, MonthlySeries)> tampil = _semua || !bisaLipat
         ? urut
         : urut.take(widget.batasAwal).toList();
 

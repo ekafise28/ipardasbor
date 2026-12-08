@@ -1,5 +1,4 @@
-import 'package:ipardasbor/features/hotel/okupansi_hotel/models/okupansi_hotel_data.dart'
-    show OkupansiSeries;
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
@@ -48,7 +47,7 @@ class OkupansiBintangResult {
   /// Tahun yang benar-benar dipakai server (penting saat filter tahun kosong).
   final List<int> tahun;
   final List<String> provinsi;
-  final List<OkupansiSeries> series;
+  final List<MonthlySeries> series;
   final bool seriesDipotong;
 
   /// Jumlah deret selain INDONESIA sebelum dipotong.
@@ -63,7 +62,7 @@ class OkupansiBintangResult {
     return OkupansiBintangResult(
       tahun: asIntList(meta['tahun']),
       provinsi: asStringList(meta['provinsi']),
-      series: asMapList(chart['series']).map(OkupansiSeries.fromJson).toList(),
+      series: asMapList(chart['series']).map(MonthlySeries.fromJson).toList(),
       seriesDipotong: chart['series_dipotong'] == true,
       totalSeries: asInt(chart['total_series']),
       items: asMapList(j['items']).map(OkupansiBintangRow.fromJson).toList(),

@@ -1,4 +1,5 @@
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
@@ -45,7 +46,7 @@ class WismanBpsGrup {
   });
 
   final String pintuMasuk;
-  final List<WisatawanSeries> series;
+  final List<MonthlySeries> series;
 
   /// Jumlah deret sebelum dipotong server.
   final int totalSeries;
@@ -53,7 +54,7 @@ class WismanBpsGrup {
 
   factory WismanBpsGrup.fromJson(Map<String, dynamic> j) => WismanBpsGrup(
     pintuMasuk: '${j['pintu_masuk'] ?? '-'}',
-    series: asMapList(j['series']).map(WisatawanSeries.fromJson).toList(),
+    series: asMapList(j['series']).map(MonthlySeries.fromJson).toList(),
     totalSeries: asInt(j['total_series']),
     seriesDipotong: j['series_dipotong'] == true,
   );

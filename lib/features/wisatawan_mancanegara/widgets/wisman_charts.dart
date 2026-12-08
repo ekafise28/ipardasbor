@@ -4,10 +4,11 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboard_data.dart';
+import 'package:ipardasbor/shared/charts/chart_table_card.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/charts/chart_table_card.dart' show ChartTableCard;
-import 'package:ipardasbor/shared/charts/dashboard_line_chart.dart' show DashboardLineChart, LineSeriesData;
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show ChartCardSkeleton;
 
@@ -59,8 +60,7 @@ class WismanChartSection extends StatelessWidget {
     }
 
     final WismanDashboardData? d = data;
-    final List<WismanMonthlySeries> monthly =
-        d?.monthly ?? const <WismanMonthlySeries>[];
+    final List<MonthlySeries> monthly = d?.monthly ?? const <MonthlySeries>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,30 +73,31 @@ class WismanChartSection extends StatelessWidget {
           kicker: 'Tren Bulanan',
           title: 'Perbandingan Kunjungan Antar-Tahun',
           kosong: monthly.every(
-            (WismanMonthlySeries s) => s.data.every((int? v) => v == null),
+            (MonthlySeries s) => s.values.every((double? v) => v == null),
           ),
-          chart: (bool besar) => DashboardLineChart(
+          chart: (bool besar) => SeriesLineChart(
             labels: bulanSingkat,
+            tooltipLabels: namaBulan,
             height: besar ? 340 : 260,
             series: <LineSeriesData>[
               for (int i = 0; i < monthly.length; i++)
-                LineSeriesData.ints(
-                  '${monthly[i].tahun}',
-                  AppTheme.warnaDeret(i),
-                  monthly[i].data,
+                LineSeriesData(
+                  label: monthly[i].label,
+                  color: AppTheme.warnaDeret(i),
+                  values: monthly[i].values,
                 ),
             ],
           ),
           headers: const <String>['Tahun', 'Bulan', 'Jumlah'],
           columnWidths: const <double>[80, 76],
           rows: <List<String>>[
-            for (final WismanMonthlySeries s in monthly)
+            for (final MonthlySeries s in monthly)
               for (int i = 0; i < 12; i++)
-                if (s.data[i] != null)
+                if (s.values[i] != null)
                   <String>[
                     '${s.tahun}',
                     namaBulan[i],
-                    formatNumber(s.data[i]!),
+                    formatNumber(s.values[i]!.round()),
                   ],
           ],
         ),
@@ -105,17 +106,17 @@ class WismanChartSection extends StatelessWidget {
         const SizedBox(height: 14),
         _gateCard(
           'Perbandingan Pintu Darat',
-          d?.gateLand ?? const <WismanGateSeries>[],
+          d?.gateLand ?? const <MonthlySeries>[],
         ),
         const SizedBox(height: 14),
         _gateCard(
           'Perbandingan Pintu Laut',
-          d?.gateSea ?? const <WismanGateSeries>[],
+          d?.gateSea ?? const <MonthlySeries>[],
         ),
         const SizedBox(height: 14),
         _gateCard(
           'Perbandingan Pintu Udara',
-          d?.gateAir ?? const <WismanGateSeries>[],
+          d?.gateAir ?? const <MonthlySeries>[],
         ),
 
         // 5-6. Peringkat (tetap, tidak ikut filter)
@@ -135,20 +136,22 @@ class WismanChartSection extends StatelessWidget {
     );
   }
 
-  Widget _gateCard(String title, List<WismanGateSeries> rows) {
+  Widget _gateCard(String title, List<MonthlySeries> rows) {
     return ChartTableCard(
       kicker: 'Tren Bulanan',
       title: title,
       kosong: rows.isEmpty,
-      chart: (bool besar) => DashboardLineChart(
+      chart: (bool besar) => SeriesLineChart(
         labels: bulanSingkat,
+        tooltipLabels: namaBulan,
         height: besar ? 340 : 260,
         series: <LineSeriesData>[
           for (int i = 0; i < rows.length; i++)
-            LineSeriesData.ints(
-              rows[i].label,
-              AppTheme.warnaGarisBagiRata(i, rows.length),
-              rows[i].months,
+            LineSeriesData(
+              id: '${rows[i].kunci}|$i',
+              label: rows[i].label,
+              color: AppTheme.warnaGarisBagiRata(i, rows.length),
+              values: rows[i].values,
             ),
         ],
       ),
@@ -157,11 +160,12 @@ class WismanChartSection extends StatelessWidget {
       firstWidth: 150,
       columnWidths: <double>[52, ...List<double>.filled(12, 50)],
       rows: <List<String>>[
-        for (final WismanGateSeries r in rows)
+        for (final MonthlySeries r in rows)
           <String>[
-            r.province,
-            '${r.year}',
-            for (final int? v in r.months) v == null ? '—' : formatNumber(v),
+            r.provinsi,
+            '${r.tahun}',
+            for (final double? v in r.values)
+              v == null ? '—' : formatNumber(v.round()),
           ],
       ],
     );

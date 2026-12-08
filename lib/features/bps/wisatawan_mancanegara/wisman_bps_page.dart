@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/bps/shared/widgets/wisatawan_trend_chart.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/models/wisman_bps_data.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_card.dart';
 import 'package:ipardasbor/features/bps/wisatawan_mancanegara/widgets/wisman_bps_summary_card.dart';
+import 'package:ipardasbor/shared/charts/montly_line_card.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 import 'package:ipardasbor/shared/report/paged_report_service.dart';
 import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
@@ -46,7 +46,7 @@ class WismanBpsPage extends StatelessWidget {
           ) => <Widget>[
             WismanBpsSummaryCard(hasil: h, tahunOtomatis: filter.tahun.isEmpty),
             for (final WismanBpsGrup g in h.grup)
-              WisatawanTrendChart(
+              MonthlyLineCard(
                 key: ValueKey<String>('grafik-${g.pintuMasuk}'),
                 title: '${g.pintuMasuk} per Bulan',
                 icon: AppTheme.ikonPintu(g.pintuMasuk),

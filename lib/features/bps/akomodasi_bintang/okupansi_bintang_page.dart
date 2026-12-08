@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/features/bps/akomodasi_bintang/models/okupansi_bintang_data.dart';
 import 'package:ipardasbor/features/bps/akomodasi_bintang/widgets/okupansi_bintang_card.dart';
-import 'package:ipardasbor/features/hotel/okupansi_hotel/widgets/okupansi_trend_chart.dart';
+import 'package:ipardasbor/shared/charts/montly_line_card.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 import 'package:ipardasbor/shared/report/paged_report_service.dart';
 import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
@@ -44,7 +44,10 @@ class OkupansiBintangPage extends StatelessWidget {
             TahunProvinsiFilter filter,
           ) => <Widget>[
             TahunTerbaruNote(filter: filter, tahun: h.tahun),
-            OkupansiTrendChart(
+            MonthlyLineCard(
+              title: 'Okupansi per Bulan',
+              scale: ChartScale.persen,
+              emptyMessage: 'Belum ada data okupansi untuk pilihan ini.',
               series: h.series,
               seriesDipotong: h.seriesDipotong,
               totalSeries: h.totalSeries,

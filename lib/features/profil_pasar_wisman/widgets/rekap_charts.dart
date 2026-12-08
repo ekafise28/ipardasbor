@@ -9,9 +9,10 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
-import 'package:ipardasbor/shared/charts/dashboard_line_chart.dart';
 import 'package:ipardasbor/shared/charts/donut_chart.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show ChartCardSkeleton;
@@ -66,8 +67,7 @@ class RekapChartSection extends StatelessWidget {
 
     final RekapDashboardData? d = data;
     final List<RekapPoint> annual = d?.annual ?? const <RekapPoint>[];
-    final List<RekapMonthlySeries> monthly =
-        d?.monthly ?? const <RekapMonthlySeries>[];
+    final List<MonthlySeries> monthly = d?.monthly ?? const <MonthlySeries>[];
     final List<RekapPoint> countries = d?.nationalities ?? const <RekapPoint>[];
     final List<RekapPoint> share = d?.marketShare ?? const <RekapPoint>[];
     final List<RekapPoint> ports = d?.ports ?? const <RekapPoint>[];
@@ -83,15 +83,19 @@ class RekapChartSection extends StatelessWidget {
           kicker: 'Tren Historis',
           title: 'Total Kunjungan per Tahun',
           kosong: annual.isEmpty,
-          chart: (bool besar) => DashboardLineChart(
+          chart: (bool besar) => SeriesLineChart(
             labels: <String>[for (final RekapPoint p in annual) p.label],
             height: besar ? 340 : 260,
             fill: true,
             showLegend: false,
             series: <LineSeriesData>[
-              LineSeriesData.ints('Kunjungan', AppTheme.chartBar, <int?>[
-                for (final RekapPoint p in annual) p.total,
-              ]),
+              LineSeriesData(
+                label: 'Kunjungan',
+                color: AppTheme.chartBar,
+                values: <double?>[
+                  for (final RekapPoint p in annual) p.total.toDouble(),
+                ],
+              ),
             ],
           ),
           headers: const <String>['Tahun', 'Jumlah'],
@@ -107,30 +111,31 @@ class RekapChartSection extends StatelessWidget {
           kicker: 'Tren Bulanan',
           title: 'Perbandingan Bulanan Antar-Tahun',
           kosong: monthly.every(
-            (RekapMonthlySeries s) => s.data.every((int? v) => v == null),
+            (MonthlySeries s) => s.values.every((double? v) => v == null),
           ),
-          chart: (bool besar) => DashboardLineChart(
+          chart: (bool besar) => SeriesLineChart(
             labels: bulanSingkat,
+            tooltipLabels: namaBulan,
             height: besar ? 340 : 260,
             series: <LineSeriesData>[
               for (int i = 0; i < monthly.length; i++)
-                LineSeriesData.ints(
-                  '${monthly[i].tahun}',
-                  AppTheme.warnaDeret(i),
-                  monthly[i].data,
+                LineSeriesData(
+                  label: monthly[i].label,
+                  color: AppTheme.warnaDeret(i),
+                  values: monthly[i].values,
                 ),
             ],
           ),
           headers: const <String>['Tahun', 'Bulan', 'Jumlah'],
           columnWidths: const <double>[80, 76],
           rows: <List<String>>[
-            for (final RekapMonthlySeries s in monthly)
+            for (final MonthlySeries s in monthly)
               for (int i = 0; i < 12; i++)
-                if (s.data[i] != null)
+                if (s.values[i] != null)
                   <String>[
                     '${s.tahun}',
                     namaBulan[i],
-                    formatNumber(s.data[i]!),
+                    formatNumber(s.values[i]!.round()),
                   ],
           ],
         ),
@@ -148,7 +153,9 @@ class RekapChartSection extends StatelessWidget {
           chart: (bool besar) => DonutChart(
             height: besar ? 300 : 250,
             labels: <String>[for (final RekapPoint p in share) p.label],
-            values: <double>[for (final RekapPoint p in share) p.total.toDouble()],
+            values: <double>[
+              for (final RekapPoint p in share) p.total.toDouble(),
+            ],
           ),
           headers: const <String>['Negara', 'Jumlah'],
           rows: <List<String>>[
@@ -171,7 +178,8 @@ class RekapChartSection extends StatelessWidget {
       kosong: rows.isEmpty,
       chart: (bool besar) => RankBars(
         items: <RankBarItem>[
-          for (final RekapPoint p in rows) RankBarItem(p.label, p.total.toDouble()),
+          for (final RekapPoint p in rows)
+            RankBarItem(p.label, p.total.toDouble()),
         ],
       ),
       headers: const <String>['Kategori', 'Jumlah'],

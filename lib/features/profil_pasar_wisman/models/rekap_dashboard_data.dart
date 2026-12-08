@@ -1,7 +1,6 @@
 // Model data dashboard Profil Pasar Wisman. Bentuknya mengikuti JSON dari
 // DashboardWismanRekapController@data (isi kunci "data").
-
-import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasInt;
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class RekapSummary {
@@ -45,23 +44,6 @@ class RekapPoint {
   }
 }
 
-/// Satu garis "Perbandingan Bulanan Antar-Tahun".
-class RekapMonthlySeries {
-  const RekapMonthlySeries({required this.tahun, required this.data});
-
-  final int tahun;
-
-  /// 12 nilai (Jan-Des); null = belum ada data bulan itu.
-  final List<int?> data;
-
-  factory RekapMonthlySeries.fromJson(Map<String, dynamic> json) {
-    return RekapMonthlySeries(
-      tahun: asInt(json['tahun']),
-      data: duaBelasInt(json['data']),
-    );
-  }
-}
-
 class RekapDashboardData {
   const RekapDashboardData({
     required this.summary,
@@ -76,7 +58,7 @@ class RekapDashboardData {
   final RekapSummary summary;
   final String updatedAt;
   final List<RekapPoint> annual;
-  final List<RekapMonthlySeries> monthly;
+  final List<MonthlySeries> monthly;
   final List<RekapPoint> nationalities;
   final List<RekapPoint> marketShare;
   final List<RekapPoint> ports;
@@ -91,9 +73,7 @@ class RekapDashboardData {
       summary: RekapSummary.fromJson(asMap(json['summary'])),
       updatedAt: asString(asMap(json['meta'])['updated_at'], '-'),
       annual: _points(charts['annual']),
-      monthly: asMapList(
-        charts['monthly'],
-      ).map(RekapMonthlySeries.fromJson).toList(),
+      monthly: asMapList(charts['monthly']).map(MonthlySeries.tahunan).toList(),
       nationalities: _points(charts['nationalities']),
       marketShare: _points(charts['market_share']),
       ports: _points(charts['ports']),

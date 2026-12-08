@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/core/api/api_endpoints.dart';
-import 'package:ipardasbor/features/bps/shared/widgets/wisatawan_trend_chart.dart';
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart'
     show catatanBulanTerakhir;
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/models/wisnus_bps_data.dart';
 import 'package:ipardasbor/features/bps/wisatawan_nusantara/widgets/wisnus_bps_card.dart';
+import 'package:ipardasbor/shared/charts/montly_line_card.dart';
 import 'package:ipardasbor/shared/report/paged_report_page.dart';
 import 'package:ipardasbor/shared/report/paged_report_service.dart';
 import 'package:ipardasbor/shared/report/tahun_provinsi_filter.dart';
@@ -57,7 +57,7 @@ class WisnusBpsPage extends StatelessWidget {
             TahunProvinsiFilter filter,
           ) => <Widget>[
             TahunTerbaruNote(filter: filter, tahun: h.tahun),
-            WisatawanTrendChart(
+            MonthlyLineCard(
               title: 'Wisatawan Nusantara per Bulan',
               series: h.series,
               seriesDipotong: h.seriesDipotong,

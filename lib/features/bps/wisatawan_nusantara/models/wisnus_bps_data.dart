@@ -1,4 +1,5 @@
 import 'package:ipardasbor/features/bps/shared/wisatawan_bulanan.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/pagination/pagination_info.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
@@ -49,7 +50,7 @@ class WisnusBpsResult {
   final List<int> tahun;
   final List<String> provinsi;
   final List<WisatawanBulanTerakhir> bulanTerakhir;
-  final List<WisatawanSeries> series;
+  final List<MonthlySeries> series;
   final bool seriesDipotong;
 
   /// Jumlah deret selain INDONESIA sebelum dipotong.
@@ -59,7 +60,7 @@ class WisnusBpsResult {
   /// (skalanya jauh di atas provinsi); tampilkan catatan di layar.
   final bool nasionalTidakIkut;
   final List<WisnusBpsRow> items;
-  final PaginationInfo  pagination;
+  final PaginationInfo pagination;
 
   factory WisnusBpsResult.fromJson(Map<String, dynamic> j) {
     final Map<String, dynamic> meta = asMap(j['meta']);
@@ -71,7 +72,7 @@ class WisnusBpsResult {
       bulanTerakhir: asMapList(
         meta['bulan_terakhir'],
       ).map(WisatawanBulanTerakhir.fromJson).toList(),
-      series: asMapList(chart['series']).map(WisatawanSeries.fromJson).toList(),
+      series: asMapList(chart['series']).map(MonthlySeries.fromJson).toList(),
       seriesDipotong: chart['series_dipotong'] == true,
       totalSeries: asInt(chart['total_series']),
       nasionalTidakIkut: chart['nasional_tidak_ikut'] == true,

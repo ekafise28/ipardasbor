@@ -8,10 +8,10 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
-import 'package:ipardasbor/shared/charts/dashboard_line_chart.dart';
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/charts/chart_table_card.dart' show ChartTableCard;
 import 'package:ipardasbor/shared/widgets/skeleton.dart'
     show ChartCardSkeleton;
 
@@ -66,8 +66,8 @@ class OkupansiChartSection extends StatelessWidget {
     }
 
     final OkupansiDashboardData? d = data;
-    final List<OkupansiSeries> comparison =
-        d?.comparison ?? const <OkupansiSeries>[];
+    final List<MonthlySeries> comparison =
+        d?.comparison ?? const <MonthlySeries>[];
     final List<OkupansiPoint> annual = d?.annual ?? const <OkupansiPoint>[];
     final List<OkupansiPoint> ranking = d?.ranking ?? const <OkupansiPoint>[];
     final List<OkupansiPoint> bottom = d?.bottom ?? const <OkupansiPoint>[];
@@ -82,18 +82,18 @@ class OkupansiChartSection extends StatelessWidget {
         ChartTableCard(
           title: 'Okupansi Bulanan',
           kosong: comparison.isEmpty,
-          chart: (bool besar) => DashboardLineChart(
+          chart: (bool besar) => SeriesLineChart(
             labels: bulanSingkat,
-            fixed100: true,
+            tooltipLabels: namaBulan,
+            scale: ChartScale.persen100,
             height: besar ? 380 : 300,
-            valueFormat: _persen,
-            axisFormat: (double v) => '${v.round()}%',
             series: <LineSeriesData>[
               for (int i = 0; i < comparison.length; i++)
                 LineSeriesData(
-                  comparison[i].label,
-                  AppTheme.warnaGarisBagiRata(i, comparison.length),
-                  comparison[i].months,
+                  id: '${comparison[i].kunci}|$i',
+                  label: comparison[i].label,
+                  color: AppTheme.warnaGarisBagiRata(i, comparison.length),
+                  values: comparison[i].values,
                 ),
             ],
           ),
@@ -102,11 +102,11 @@ class OkupansiChartSection extends StatelessWidget {
           firstWidth: 150,
           columnWidths: <double>[52, ...List<double>.filled(12, 58)],
           rows: <List<String>>[
-            for (final OkupansiSeries r in comparison)
+            for (final MonthlySeries r in comparison)
               <String>[
-                r.province,
-                r.year,
-                for (final double? v in r.months) formatPersen(v),
+                r.provinsi,
+                '${r.tahun}',
+                for (final double? v in r.values) formatPersen(v),
               ],
           ],
         ),
@@ -116,17 +116,18 @@ class OkupansiChartSection extends StatelessWidget {
         ChartTableCard(
           title: 'Tren Okupansi Tahunan',
           kosong: annual.isEmpty,
-          chart: (bool besar) => DashboardLineChart(
+          chart: (bool besar) => SeriesLineChart(
             labels: <String>[for (final OkupansiPoint p in annual) p.label],
+            scale: ChartScale.persen,
             fill: true,
             showLegend: false,
             height: besar ? 340 : 260,
-            valueFormat: _persen,
-            axisFormat: (double v) => '${v.round()}%',
             series: <LineSeriesData>[
-              LineSeriesData('Okupansi', AppTheme.chartBar, <double?>[
-                for (final OkupansiPoint p in annual) p.value,
-              ]),
+              LineSeriesData(
+                label: 'Okupansi',
+                color: AppTheme.chartBar,
+                values: <double?>[for (final OkupansiPoint p in annual) p.value],
+              ),
             ],
           ),
           headers: const <String>['Tahun', 'Okupansi'],

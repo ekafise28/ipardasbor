@@ -1,7 +1,7 @@
 // Model data dashboard Okupansi. Bentuknya mengikuti JSON dari
 // DashboardOkupansiController@data (isi kunci "data").
 
-import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasDouble;
+import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class OkupansiSummary {
@@ -59,32 +59,6 @@ class OkupansiPoint {
   }
 }
 
-/// Satu garis grafik "Okupansi Bulanan" (provinsi + tahun).
-class OkupansiSeries {
-  const OkupansiSeries({
-    required this.province,
-    required this.year,
-    required this.label,
-    required this.months,
-  });
-
-  final String province;
-  final String year;
-  final String label;
-
-  /// 12 nilai (Jan-Des); null = belum ada data bulan itu.
-  final List<double?> months;
-
-  factory OkupansiSeries.fromJson(Map<String, dynamic> json) {
-    return OkupansiSeries(
-      province: asString(json['province'], 'Provinsi'),
-      year: asString(json['year']),
-      label: asString(json['label'], '-'),
-      months: duaBelasDouble(json['months'] ?? json['values']),
-    );
-  }
-}
-
 class OkupansiDashboardData {
   const OkupansiDashboardData({
     required this.summary,
@@ -100,7 +74,7 @@ class OkupansiDashboardData {
   final List<OkupansiPoint> annual;
   final List<OkupansiPoint> ranking;
   final List<OkupansiPoint> bottom;
-  final List<OkupansiSeries> comparison;
+  final List<MonthlySeries> comparison;
 
   static List<OkupansiPoint> _points(dynamic v) =>
       asMapList(v).map(OkupansiPoint.fromJson).toList();
@@ -116,8 +90,8 @@ class OkupansiDashboardData {
       bottom: _points(charts['bottom']),
       // Seri yang seluruh bulannya kosong dibuang (sama seperti web).
       comparison: asMapList(charts['province_comparison'])
-          .map(OkupansiSeries.fromJson)
-          .where((OkupansiSeries s) => s.months.any((double? v) => v != null))
+          .map(MonthlySeries.fromJson)
+          .where((MonthlySeries s) => s.values.any((double? v) => v != null))
           .toList(),
     );
   }
