@@ -8,7 +8,6 @@ import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/charts/rank_options.dart';
 import 'package:ipardasbor/shared/charts/rank_processor.dart';
 import 'package:ipardasbor/shared/charts/rank_widgets.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart';
 
 class RankChartView extends StatelessWidget {
   const RankChartView({
@@ -59,14 +58,16 @@ class RankChartView extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _isi(context, result, series),
-        const SizedBox(height: 10),
-        Divider(height: 1, color: AppTheme.border(context)),
-        const SizedBox(height: 10),
-        RankTotal(
-          judul: 'Total semua ${dataset.itemLabel}',
-          series: series,
-          nilai: totalSemua,
-        ),
+        if (dataset.komposisi) ...<Widget>[
+          const SizedBox(height: 10),
+          Divider(height: 1, color: AppTheme.border(context)),
+          const SizedBox(height: 10),
+          RankTotal(
+            judul: 'Total semua ${dataset.itemLabel}',
+            series: series,
+            nilai: totalSemua,
+          ),
+        ],
       ],
     );
   }
@@ -157,7 +158,7 @@ class RankChartView extends StatelessWidget {
                               SizedBox(
                                 width: 56,
                                 child: Text(
-                                  formatNumber(nilai(r)[k].round()),
+                                  series[k].fmt(nilai(r)[k]),
                                   textAlign: TextAlign.right,
                                   style: TextStyle(
                                     color: AppTheme.textColor(context),

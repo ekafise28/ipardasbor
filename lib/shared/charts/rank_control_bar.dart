@@ -134,10 +134,7 @@ class RankControlBar extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   for (final RankChartShape s in RankChartShape.values)
-                    if ((dataset.data.series.length > 1 &&
-                            dataset.data.series.bolehDijumlah) ||
-                        (s != RankChartShape.donat &&
-                            s != RankChartShape.tumpuk))
+                    if (dataset.menyediakan(s))
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(

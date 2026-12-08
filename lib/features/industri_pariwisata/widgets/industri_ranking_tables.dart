@@ -7,6 +7,8 @@
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/features/industri_pariwisata/models/industri_ranking.dart';
 import 'package:ipardasbor/features/industri_pariwisata/widgets/industri_charts.dart';
+import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 
 import 'package:ipardasbor/app/app_theme.dart';
@@ -45,6 +47,7 @@ class IndustriRankingSectionView extends StatelessWidget {
       String kicker,
       String title,
       String header,
+      String itemLabel,
     })
   >
   _configs = [
@@ -53,24 +56,28 @@ class IndustriRankingSectionView extends StatelessWidget {
       kicker: 'Kategori',
       title: 'Jenis Usaha Pariwisata',
       header: 'Jenis Usaha',
+      itemLabel: 'jenis usaha',
     ),
     (
       section: IndustriRankingSection.kbli,
       kicker: 'Klasifikasi',
       title: 'Kode KBLI',
       header: 'KBLI dan Judul',
+      itemLabel: 'KBLI',
     ),
     (
       section: IndustriRankingSection.provinsi,
       kicker: 'Wilayah',
       title: 'Provinsi',
       header: 'Provinsi',
+      itemLabel: 'provinsi',
     ),
     (
       section: IndustriRankingSection.kota,
       kicker: 'Wilayah',
       title: 'Kabupaten/Kota',
       header: 'Kabupaten/Kota',
+      itemLabel: 'kabupaten/kota',
     ),
   ];
 
@@ -88,6 +95,7 @@ class IndustriRankingSectionView extends StatelessWidget {
         for (int i = 0; i < _configs.length; i++) ...<Widget>[
           if (i > 0) const SizedBox(height: 14),
           _RankingCard(
+            itemLabel: _configs[i].itemLabel,
             section: _configs[i].section,
             kicker: _configs[i].kicker,
             title: _configs[i].title,
@@ -109,6 +117,7 @@ class _RankingCard extends StatelessWidget {
     required this.header,
     required this.state,
     required this.onRetry,
+    required this.itemLabel,
   });
 
   final IndustriRankingSection section;
@@ -117,6 +126,23 @@ class _RankingCard extends StatelessWidget {
   final String header;
   final IndustriRankingState state;
   final VoidCallback onRetry;
+  final String itemLabel;
+
+  RankDataset _dataset() => RankDataset.satuSeri(
+    title: title,
+    subtitle:
+        '20 kategori dengan jumlah usaha terbesar berdasarkan filter aktif.',
+    itemLabel: itemLabel,
+    itemHeader: header,
+    valueHeader: 'Jumlah Usaha',
+    labels: <String>[
+      for (final IndustriRankingRow r in state.rows)
+        r.code == null ? r.label : '${r.code} — ${r.label}',
+    ],
+    values: <double>[
+      for (final IndustriRankingRow r in state.rows) r.total.toDouble(),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -159,7 +185,25 @@ class _RankingCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const TintChip(label: 'Top 20', color: AppTheme.primaryColor),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  const TintChip(label: 'Top 20', color: AppTheme.primaryColor),
+                  if (state.status == IndustriRankingStatus.success &&
+                      state.rows.isNotEmpty)
+                    IconButton(
+                      tooltip: 'Lihat rincian',
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.analytics_outlined, size: 20),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              DashboardDetailPage(dataset: _dataset()),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 13),

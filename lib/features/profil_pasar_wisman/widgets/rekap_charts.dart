@@ -12,10 +12,11 @@ import 'package:ipardasbor/shared/charts/chart_table_card.dart';
 import 'package:ipardasbor/shared/charts/donut_chart.dart';
 import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
+import 'package:ipardasbor/shared/charts/rank_options.dart';
 import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show ChartCardSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 
 import '../models/rekap_dashboard_data.dart';
 
@@ -142,7 +143,12 @@ class RekapChartSection extends StatelessWidget {
 
         // 3. Peringkat pasar
         const SizedBox(height: 14),
-        _rankCard('Peringkat Pasar', '10 Kewarganegaraan Terbesar', countries),
+        _rankCard(
+          'Peringkat Pasar',
+          '10 Kewarganegaraan Terbesar',
+          countries,
+          'kewarganegaraan',
+        ),
 
         // 4. Pangsa pasar
         const SizedBox(height: 14),
@@ -150,6 +156,18 @@ class RekapChartSection extends StatelessWidget {
           kicker: 'Pangsa Pasar',
           title: 'Komposisi Kewarganegaraan',
           kosong: share.isEmpty || share.every((RekapPoint p) => p.total == 0),
+          dataset: RankDataset.satuSeri(
+            title: 'Komposisi Kewarganegaraan',
+            subtitle: 'Pangsa pasar menurut kewarganegaraan.',
+            itemLabel: 'kewarganegaraan',
+            itemHeader: 'Negara',
+            valueHeader: 'Jumlah',
+            labels: <String>[for (final RekapPoint p in share) p.label],
+            values: <double>[
+              for (final RekapPoint p in share) p.total.toDouble(),
+            ],
+            shapeAwal: RankChartShape.donat,
+          ),
           chart: (bool besar) => DonutChart(
             height: besar ? 300 : 250,
             labels: <String>[for (final RekapPoint p in share) p.label],
@@ -166,16 +184,35 @@ class RekapChartSection extends StatelessWidget {
 
         // 5. Pintu kanonik
         const SizedBox(height: 14),
-        _rankCard('Pintu Kanonik', '10 Pintu Masuk Terbesar', ports),
+        _rankCard(
+          'Pintu Kanonik',
+          '10 Pintu Masuk Terbesar',
+          ports,
+          'pintu masuk',
+        ),
       ],
     );
   }
 
-  Widget _rankCard(String kicker, String title, List<RekapPoint> rows) {
+  Widget _rankCard(
+    String kicker,
+    String title,
+    List<RekapPoint> rows,
+    String itemLabel,
+  ) {
     return ChartTableCard(
       kicker: kicker,
       title: title,
       kosong: rows.isEmpty,
+      dataset: RankDataset.satuSeri(
+        title: title,
+        subtitle: 'Jumlah kunjungan sesuai filter aktif.',
+        itemLabel: itemLabel,
+        itemHeader: 'Kategori',
+        valueHeader: 'Jumlah',
+        labels: <String>[for (final RekapPoint p in rows) p.label],
+        values: <double>[for (final RekapPoint p in rows) p.total.toDouble()],
+      ),
       chart: (bool besar) => RankBars(
         items: <RankBarItem>[
           for (final RekapPoint p in rows)

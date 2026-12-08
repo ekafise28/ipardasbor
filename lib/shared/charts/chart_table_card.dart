@@ -2,6 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart'
+    show DashboardDetailPage;
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
 import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showTitledSheet;
 
@@ -25,6 +28,7 @@ class ChartTableCard extends StatelessWidget {
     this.tableTitle,
     this.copyRows,
     this.valueColor,
+    this.dataset,
   });
 
   final String? kicker;
@@ -51,7 +55,21 @@ class ChartTableCard extends StatelessWidget {
   /// Warna angka (kolom ke-2 dst). Null = warna teks biasa.
   final Color? valueColor;
 
+  /// Diisi untuk data peringkat/komposisi: tombol di pojok membuka halaman
+  /// rincian (grafik, tabel, bandingkan), menggantikan tampilan diperbesar.
+  final RankDataset? dataset;
+
+  bool get _adaRincian => dataset != null && !kosong;
+
   void _perbesar(BuildContext context) {
+    if (_adaRincian) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => DashboardDetailPage(dataset: dataset!),
+        ),
+      );
+      return;
+    }
     showTitledSheet<void>(
       context,
       title: title,
@@ -113,7 +131,7 @@ class ChartTableCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Tooltip(
-                message: 'Perbesar grafik',
+                message: _adaRincian ? 'Lihat rincian' : 'Perbesar grafik',
                 child: InkWell(
                   borderRadius: BorderRadius.circular(10),
                   onTap: () => _perbesar(context),
@@ -128,7 +146,9 @@ class ChartTableCard extends StatelessWidget {
                       ),
                     ),
                     child: Icon(
-                      Icons.open_in_full_rounded,
+                      _adaRincian
+                          ? Icons.analytics_outlined
+                          : Icons.open_in_full_rounded,
                       size: 16,
                       color: AppTheme.textSecondary(context),
                     ),

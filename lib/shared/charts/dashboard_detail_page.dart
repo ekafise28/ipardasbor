@@ -1,15 +1,25 @@
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
-import 'package:ipardasbor/features/dashboard/widget/dashboard_data_table.dart';
 import 'package:ipardasbor/shared/charts/compare_view.dart';
+import 'package:ipardasbor/shared/charts/dashboard_data_table.dart';
 import 'package:ipardasbor/shared/charts/rank_chart_view.dart';
 import 'package:ipardasbor/shared/charts/rank_control_bar.dart';
 import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/charts/rank_options.dart';
 import 'package:ipardasbor/shared/charts/rank_processor.dart';
+import 'package:ipardasbor/shared/utils/ui_actions.dart' show salinKeClipboard;
 
 enum _Tab { grafik, tabel, bandingkan }
+
+/// Teks yang disalin: kolom dipisah tab supaya rapi saat ditempel ke Excel.
+String _tsv(List<String> kolom, List<List<String>> baris) {
+  final StringBuffer b = StringBuffer(kolom.join('\t'));
+  for (final List<String> row in baris) {
+    b.write('\n${row.join('\t')}');
+  }
+  return b.toString();
+}
 
 /// Halaman rincian satu kartu dashboard. Memakai data yang sudah dimuat,
 /// tidak mengambil ulang dari server. Pengaturan tampilan hanya hidup selama
@@ -24,7 +34,7 @@ class DashboardDetailPage extends StatefulWidget {
 }
 
 class _DashboardDetailPageState extends State<DashboardDetailPage> {
-  RankOptions _options = const RankOptions();
+  late RankOptions _options = widget.dataset.opsiAwal;
 
   _Tab _tab = _Tab.grafik;
 
@@ -123,12 +133,28 @@ class _DashboardDetailPageState extends State<DashboardDetailPage> {
       );
     }
 
-    return DashboardDataTable(
-      embedded: true,
-      title: d.title,
-      columns: d.columns,
-      rows: rows,
-      columnColors: d.columnColors,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: () =>
+                salinKeClipboard(context, _tsv(d.columns, rows), 'Tabel'),
+            icon: const Icon(Icons.content_paste_rounded, size: 15),
+            label: const Text('Salin ke Excel'),
+            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+          ),
+        ),
+        DashboardDataTable(
+          embedded: true,
+          title: d.title,
+          columns: d.columns,
+          rows: rows,
+          columnColors: d.columnColors,
+          columnFormats: d.columnFormats,
+        ),
+      ],
     );
   }
 

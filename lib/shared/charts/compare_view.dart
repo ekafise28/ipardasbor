@@ -92,13 +92,25 @@ class CompareView extends StatelessWidget {
           )
         else ...<Widget>[
           for (int s = 0; s < series.length; s++)
-            _grup(context, series[s].name, item, <double>[
-              for (final List<double> v in nilai) v[s],
-            ], maksKategori),
+            _grup(
+              context,
+              series[s].name,
+              item,
+              <double>[for (final List<double> v in nilai) v[s]],
+              maksKategori,
+              series[s].fmt,
+            ),
           if (series.length > 1 && series.bolehDijumlah) ...<Widget>[
             Divider(height: 1, color: AppTheme.border(context)),
             const SizedBox(height: 14),
-            _grup(context, 'Total', item, total, maksTotal),
+            _grup(
+              context,
+              'Total',
+              item,
+              total,
+              maksTotal,
+              (double v) => formatNumber(v.round()),
+            ),
           ],
         ],
       ],
@@ -112,6 +124,7 @@ class CompareView extends StatelessWidget {
     List<String> item,
     List<double> nilai,
     double maks,
+    ValueFormat fmt,
   ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
@@ -147,7 +160,7 @@ class CompareView extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        formatNumber(nilai[j].round()),
+                        fmt(nilai[j]),
                         style: TextStyle(
                           color: AppTheme.textColor(context),
                           fontSize: AppTheme.fontIsi,

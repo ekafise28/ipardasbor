@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:ipardasbor/app/app_theme.dart' show AppTheme;
 
 import 'package:ipardasbor/shared/gps/location_fetch_status.dart';
 import 'package:ipardasbor/shared/gps/location_service.dart';

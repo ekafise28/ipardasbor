@@ -4,10 +4,10 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_series.dart';
+import 'package:ipardasbor/shared/charts/donut_chart.dart';
 import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/charts/rank_processor.dart';
 import 'package:ipardasbor/shared/charts/rank_widgets.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart';
 
 String _pendek(String s, int maks) =>
     s.length <= maks ? s : '${s.substring(0, maks - 1)}…';
@@ -171,7 +171,7 @@ class _RankBarGraphState extends State<RankBarGraph> {
                           reservedSize: 40,
                           interval: interval,
                           getTitlesWidget: (double value, TitleMeta meta) =>
-                              Text(formatNumber(value.round()), style: sumbu),
+                              Text(series.first.fmt(value), style: sumbu),
                         ),
                       ),
                       bottomTitles: AxisTitles(
@@ -247,15 +247,42 @@ class _RankBarGraphState extends State<RankBarGraph> {
   }
 }
 
-/// Donat komposisi per kategori dari item yang lolos filter.
+/// Donat komposisi. Satu kategori tampil: satu irisan per item. Beberapa
+/// kategori: satu irisan per kategori, dijumlahkan dari item yang lolos.
 class RankDonut extends StatelessWidget {
   const RankDonut({super.key, required this.dataset, required this.result});
 
   final RankDataset dataset;
   final RankResult result;
 
+  Widget _kosong(BuildContext context) {
+    return Center(
+      child: Text(
+        'Tidak ada nilai untuk ditampilkan.',
+        style: TextStyle(
+          color: AppTheme.textSecondary(context),
+          fontSize: AppTheme.fontIsi,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (result.visible.length == 1) {
+      final int k = result.visible.first;
+      final List<RankRow> ada = <RankRow>[
+        for (final RankRow r in result.rows)
+          if (r.values[k] > 0) r,
+      ];
+      if (ada.isEmpty) return _kosong(context);
+
+      return DonutChart(
+        labels: <String>[for (final RankRow r in ada) r.label],
+        values: <double>[for (final RankRow r in ada) r.values[k]],
+      );
+    }
+
     final List<BarSeries> series = <BarSeries>[
       for (final int i in result.visible) dataset.data.series[i],
     ];
@@ -265,17 +292,7 @@ class RankDonut extends StatelessWidget {
     ];
     final double total = nilai.fold<double>(0, (double a, double b) => a + b);
 
-    if (total <= 0) {
-      return Center(
-        child: Text(
-          'Tidak ada nilai untuk ditampilkan.',
-          style: TextStyle(
-            color: AppTheme.textSecondary(context),
-            fontSize: AppTheme.fontIsi,
-          ),
-        ),
-      );
-    }
+    if (total <= 0) return _kosong(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,7 +330,7 @@ class RankDonut extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    formatNumber(total.round()),
+                    series.first.fmt(total),
                     style: TextStyle(
                       color: AppTheme.textColor(context),
                       fontSize: AppTheme.fontJudulHalaman,

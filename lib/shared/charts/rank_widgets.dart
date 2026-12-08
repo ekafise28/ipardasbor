@@ -3,15 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_series.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart' show showInfoSheet;
 
 double _jumlah(List<double> v) =>
     v.fold<double>(0, (double a, double b) => a + b);
 
+// _rincianTeks
 String _rincianTeks(List<BarSeries> series, List<double> nilai) => <String>[
   for (int i = 0; i < series.length; i++)
-    '${series[i].name} ${formatNumber(nilai[i].round())}',
+    '${series[i].name} ${series[i].fmt(nilai[i])}',
 ].join('  •  ');
 
 class ChartLegend extends StatelessWidget {
@@ -146,7 +146,7 @@ class RankItemTile extends StatelessWidget {
                 ),
                 if (series.bolehDijumlah) ...<Widget>[
                   const SizedBox(width: 8),
-                  Text(formatNumber(_jumlah(nilai).round()), style: tebal),
+                  Text(series.first.fmt(_jumlah(nilai)), style: tebal),
                 ],
               ],
             ),
@@ -205,7 +205,7 @@ class RankTotal extends StatelessWidget {
           children: <Widget>[
             Expanded(child: Text(judul, style: tebal)),
             if (series.bolehDijumlah)
-              Text(formatNumber(_jumlah(nilai).round()), style: tebal),
+              Text(series.first.fmt(_jumlah(nilai)), style: tebal),
           ],
         ),
         const SizedBox(height: 2),
@@ -234,7 +234,7 @@ class RankDetail extends StatelessWidget {
   final List<BarSeries> series;
   final List<double> nilai;
 
-  Widget _baris(BuildContext context, String nama, double v, Color? warna) {
+  Widget _baris(BuildContext context, String nama, String teks, Color? warna) {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
@@ -255,7 +255,7 @@ class RankDetail extends StatelessWidget {
             ),
           ),
           Text(
-            formatNumber(v.round()),
+            teks,
             style: TextStyle(
               color: AppTheme.textColor(context),
               fontSize: AppTheme.fontIsi,
@@ -282,9 +282,14 @@ class RankDetail extends StatelessWidget {
           ),
         ),
         for (int i = 0; i < series.length; i++)
-          _baris(context, series[i].name, nilai[i], series[i].color),
+          _baris(
+            context,
+            series[i].name,
+            series[i].fmt(nilai[i]),
+            series[i].color,
+          ),
         if (series.length > 1 && series.bolehDijumlah)
-          _baris(context, 'Total', _jumlah(nilai), null),
+          _baris(context, 'Total', series.first.fmt(_jumlah(nilai)), null),
       ],
     );
   }

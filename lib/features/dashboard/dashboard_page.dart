@@ -24,7 +24,7 @@ import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TwoLineTitle;
 import 'package:ipardasbor/shared/widgets/skeleton.dart';
 import 'package:ipardasbor/shared/widgets/page_states.dart';
-import 'package:ipardasbor/features/dashboard/pages/dashboard_detail_page.dart';
+import 'package:ipardasbor/shared/charts/dashboard_detail_page.dart';
 import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 
 class DashboardPage extends StatefulWidget {

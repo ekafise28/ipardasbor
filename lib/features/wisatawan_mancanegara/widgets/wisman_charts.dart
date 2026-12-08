@@ -7,10 +7,10 @@ import 'package:ipardasbor/features/wisatawan_mancanegara/models/wisman_dashboar
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
 import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show ChartCardSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 
 class WismanChartSection extends StatelessWidget {
   const WismanChartSection({
@@ -125,12 +125,14 @@ class WismanChartSection extends StatelessWidget {
           'Peringkat',
           '10 Pintu Masuk Terbesar',
           d?.topGates ?? const <WismanRank>[],
+          'pintu masuk',
         ),
         const SizedBox(height: 14),
         _rankCard(
           'Persebaran',
           '10 Provinsi/Lokasi Terbesar',
           d?.topProvinces ?? const <WismanRank>[],
+          'provinsi/lokasi',
         ),
       ],
     );
@@ -171,12 +173,26 @@ class WismanChartSection extends StatelessWidget {
     );
   }
 
-  Widget _rankCard(String kicker, String title, List<WismanRank> rows) {
+  Widget _rankCard(
+    String kicker,
+    String title,
+    List<WismanRank> rows,
+    String itemLabel,
+  ) {
     return ChartTableCard(
       kicker: kicker,
       title: title,
       kosong: rows.isEmpty,
       note: 'Peringkat tetap seluruh data',
+      dataset: RankDataset.satuSeri(
+        title: title,
+        subtitle: 'Peringkat tetap seluruh data.',
+        itemLabel: itemLabel,
+        itemHeader: 'Kategori',
+        valueHeader: 'Jumlah',
+        labels: <String>[for (final WismanRank r in rows) r.label],
+        values: <double>[for (final WismanRank r in rows) r.total.toDouble()],
+      ),
       chart: (bool besar) => RankBars(
         items: <RankBarItem>[
           for (final WismanRank r in rows)

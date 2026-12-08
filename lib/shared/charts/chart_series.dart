@@ -1,6 +1,11 @@
 import 'dart:math' as math show max;
-
+import 'package:ipardasbor/shared/utils/formatters.dart' show formatNumber;
 import 'package:flutter/material.dart';
+
+/// Mengubah nilai menjadi teks tampilan (mis. persen).
+typedef ValueFormat = String Function(double value);
+
+String _angkaBulat(double v) => formatNumber(v.round());
 
 class BarSeries {
   final String name;
@@ -10,12 +15,18 @@ class BarSeries {
   /// false = nilai seri ini tidak boleh ditambahkan dengan seri lain.
   final bool bisaDijumlah;
 
+  /// Null = angka bulat dengan titik ribuan.
+  final ValueFormat? format;
+
   const BarSeries({
     required this.name,
     required this.color,
     required this.values,
     this.bisaDijumlah = true,
+    this.format,
   });
+
+  String fmt(double v) => (format ?? _angkaBulat)(v);
 }
 
 extension JumlahSeri on List<BarSeries> {

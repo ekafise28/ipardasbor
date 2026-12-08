@@ -10,9 +10,10 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/features/industri_pariwisata/models/industri_dashboard_data.dart';
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
 import 'package:ipardasbor/shared/charts/donut_chart.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
+import 'package:ipardasbor/shared/charts/rank_options.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show ChartCardSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 
 // ======================================================================
 // Judul seksi (dipakai juga oleh tabel peringkat)
@@ -166,6 +167,18 @@ class IndustriChartCard extends StatelessWidget {
       tableTitle: tableTitle,
       note: 'Sesuai grafik dan filter aktif',
       kosong: kosong,
+      dataset: RankDataset.satuSeri(
+        title: title,
+        subtitle: 'Sesuai grafik dan filter aktif.',
+        itemLabel: bar ? 'tahun' : 'kategori',
+        itemHeader: labelHeader,
+        valueHeader: 'Jumlah Usaha',
+        labels: labels,
+        values: <double>[for (final int v in values) v.toDouble()],
+        // Tahun harus urut kronologis, bukan menurut nilai.
+        shapeAwal: bar ? RankChartShape.vertikal : RankChartShape.donat,
+        sortAwal: bar ? RankSort.az : RankSort.terbesar,
+      ),
       chart: (bool besar) => bar
           ? SizedBox(
               height: besar ? 340 : 260,
@@ -185,7 +198,8 @@ class IndustriChartCard extends StatelessWidget {
       ],
       // Angka disalin mentah (tanpa titik ribuan) supaya rapi di Excel.
       copyRows: <List<String>>[
-        for (int i = 0; i < labels.length; i++) <String>[labels[i], '${nilai(i)}'],
+        for (int i = 0; i < labels.length; i++)
+          <String>[labels[i], '${nilai(i)}'],
       ],
     );
   }

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 /// Info wilayah lengkap (nama, bukan cuma ID) untuk satu item riwayat.

@@ -1,6 +1,7 @@
 // dashboard_data_table.dart
 import 'package:flutter/material.dart';
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/charts/chart_series.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
 import 'package:ipardasbor/shared/widgets/list_parts.dart' show TintChip;
 
@@ -22,7 +23,12 @@ class DashboardDataTable extends StatefulWidget {
   final String title;
   final List<String> columns;
   final List<List<String>> rows;
+
   final int rowsPerPage;
+
+  /// Format tampilan sel angka per kolom, indeks sama dengan [columns].
+  /// Null atau elemen null = angka bulat dengan titik ribuan.
+  final List<ValueFormat?>? columnFormats;
 
   /// Kalau true, widget hanya menggambar badge jumlah baris + tabel, tanpa
   /// kartu dan judul. Dipakai di dalam [DashboardChartTableCard].
@@ -40,6 +46,7 @@ class DashboardDataTable extends StatefulWidget {
     this.rowsPerPage = 10,
     this.embedded = false,
     this.columnColors,
+    this.columnFormats,
   });
 
   @override
@@ -65,6 +72,12 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
     final int? column = _sortColumn;
     if (column == null || column >= widget.columns.length) return null;
     return column;
+  }
+
+  ValueFormat? _format(int column) {
+    final List<ValueFormat?>? f = widget.columnFormats;
+    if (f == null || column >= f.length) return null;
+    return f[column];
   }
 
   List<List<String>> get _sortedRows {
@@ -246,6 +259,7 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
                     c < row.length ? row[c] : '0',
                     maxima[c],
                     _barColor(c),
+                    _format(c),
                   ),
               ],
             ),
@@ -368,10 +382,13 @@ class _DashboardDataTableState extends State<DashboardDataTable> {
     String text,
     double columnMax,
     Color? barColor,
+    ValueFormat? format,
   ) {
     final int? asInt = int.tryParse(text);
     final double? asNumber = num.tryParse(text)?.toDouble();
-    final String display = asInt != null ? formatNumber(asInt) : text;
+    final String display = format != null && asNumber != null
+        ? format(asNumber)
+        : (asInt != null ? formatNumber(asInt) : text);
 
     final double ratio = (barColor != null && asNumber != null && columnMax > 0)
         ? (asNumber / columnMax).clamp(0.0, 1.0)

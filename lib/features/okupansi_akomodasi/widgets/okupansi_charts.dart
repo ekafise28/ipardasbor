@@ -10,10 +10,10 @@ import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/shared/charts/chart_table_card.dart';
 import 'package:ipardasbor/shared/charts/monthly_series.dart';
 import 'package:ipardasbor/shared/charts/rank_bars.dart';
+import 'package:ipardasbor/shared/charts/rank_dataset.dart';
 import 'package:ipardasbor/shared/charts/series_line_chart.dart';
 import 'package:ipardasbor/shared/utils/formatters.dart';
-import 'package:ipardasbor/shared/widgets/skeleton.dart'
-    show ChartCardSkeleton;
+import 'package:ipardasbor/shared/widgets/skeleton.dart' show ChartCardSkeleton;
 
 import '../models/okupansi_dashboard_data.dart';
 
@@ -126,7 +126,9 @@ class OkupansiChartSection extends StatelessWidget {
               LineSeriesData(
                 label: 'Okupansi',
                 color: AppTheme.chartBar,
-                values: <double?>[for (final OkupansiPoint p in annual) p.value],
+                values: <double?>[
+                  for (final OkupansiPoint p in annual) p.value,
+                ],
               ),
             ],
           ),
@@ -139,19 +141,46 @@ class OkupansiChartSection extends StatelessWidget {
 
         // 3. Tertinggi
         const SizedBox(height: 14),
-        _rankCard('10 Provinsi Okupansi Tertinggi', ranking, AppTheme.chartBar),
+        _rankCard(
+          '10 Provinsi Okupansi Tertinggi',
+          ranking,
+          AppTheme.chartBar,
+          'Provinsi dengan tingkat penghunian kamar tertinggi.',
+        ),
 
         // 4. Terendah
         const SizedBox(height: 14),
-        _rankCard('10 Provinsi Okupansi Terendah', bottom, AppTheme.amber),
+        _rankCard(
+          '10 Provinsi Okupansi Terendah',
+          bottom,
+          AppTheme.amber,
+          'Provinsi dengan tingkat penghunian kamar terendah.',
+        ),
       ],
     );
   }
 
-  Widget _rankCard(String title, List<OkupansiPoint> rows, Color color) {
+  Widget _rankCard(
+    String title,
+    List<OkupansiPoint> rows,
+    Color color,
+    String subtitle,
+  ) {
     return ChartTableCard(
       title: title,
       kosong: rows.isEmpty,
+      dataset: RankDataset.satuSeri(
+        title: title,
+        subtitle: subtitle,
+        itemLabel: 'provinsi',
+        itemHeader: 'Provinsi',
+        valueHeader: 'Okupansi',
+        labels: <String>[for (final OkupansiPoint p in rows) p.label],
+        values: <double>[for (final OkupansiPoint p in rows) p.value],
+        color: color,
+        format: _persen,
+        komposisi: false,
+      ),
       chart: (bool besar) => RankBars(
         color: color,
         format: _persen,

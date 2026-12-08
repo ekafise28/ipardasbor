@@ -2,7 +2,6 @@
 // DashboardOperasionalWismanController@data (isi kunci "data").
 
 import 'package:ipardasbor/shared/charts/monthly_series.dart';
-import 'package:ipardasbor/shared/utils/formatters.dart' show duaBelasInt;
 import 'package:ipardasbor/shared/utils/json_parse.dart';
 
 class WismanSummary {
