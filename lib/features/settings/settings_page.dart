@@ -18,6 +18,7 @@ import 'package:ipardasbor/features/profile/profile_page.dart' show ProfilePage;
 import 'package:ipardasbor/features/profile/services/profile_service.dart';
 import 'package:ipardasbor/features/settings/pages/data_offline_page.dart';
 import 'package:ipardasbor/features/settings/widgets/profile_preview_card.dart';
+import 'package:ipardasbor/features/update/app_update_dialog.dart';
 import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/features/notifications/pages/notification_settings_page.dart';
 import 'package:ipardasbor/shared/screenshot/screenshot.dart';
@@ -299,6 +300,16 @@ class _SettingsPageState extends State<SettingsPage> {
                     InsetGroup(
                       indent: InsetGroup.indentIkon,
                       children: <Widget>[
+                        MenuListTile(
+                          menu: const MenuData(
+                            title: 'Cek Pembaruan',
+                            description: 'Periksa versi aplikasi terbaru',
+                            icon: Icons.system_update_rounded,
+                            color: AppTheme.menuSinkronisasi,
+                            backgroundColor: AppTheme.menuSinkronisasiBg,
+                          ),
+                          onTap: () => cekPembaruanManual(context),
+                        ),
                         MenuListTile(
                           menu: _aboutMenu,
                           onTap: () => _openMenu(_aboutMenu),

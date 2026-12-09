@@ -18,6 +18,7 @@ import 'package:ipardasbor/features/pengawasan/non_oss/offline/non_oss_queue_sto
 import 'package:ipardasbor/features/kumpulan_data/hotel/okupansi_hotel/okupansi_hotel_page.dart'
     show OkupansiHotelPage;
 import 'package:ipardasbor/features/pengawasan/pilih_bidang_page.dart';
+import 'package:ipardasbor/features/update/app_update_dialog.dart';
 import 'package:ipardasbor/shared/region/region_data.dart';
 import 'package:ipardasbor/features/pengawasan/ota/baseline_ota_page.dart';
 import 'package:ipardasbor/features/notifications/notification_page.dart';
@@ -83,6 +84,10 @@ class _HomePageState extends State<HomePage>
     )..forward();
 
     _refreshSyncStatus();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) cekPembaruanOtomatis(context);
+    });
   }
 
   @override

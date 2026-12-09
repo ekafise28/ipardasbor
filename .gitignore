@@ -63,3 +63,5 @@ linux/flutter/generated_plugin_registrant.cc
 pubspec.lock
 android/gradle.properties
 .metadata
+android/key.properties
+*.jks

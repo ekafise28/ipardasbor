@@ -6,6 +6,7 @@ class ApiEndpoints {
   // static const String baseUrl = 'https://dasbor.kemenpar.tech/api';
   // static const String baseUrl = 'http://localhost:3000';
   // static const String baseUrl = 'http://localhost:8000/api';
+  static const String updateUrl = 'https://dasbor.kemenpar.tech/app/latest.json';
 
   // Health check tanpa prefix mobile.
   // Hasil: https://dasbor.kemenpar.online/api/health
