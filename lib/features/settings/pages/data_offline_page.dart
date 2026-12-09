@@ -28,9 +28,9 @@ class _DataOfflinePageState extends State<DataOfflinePage> {
   static const MenuData _menuSimpan = MenuData(
     title: 'Simpan data otomatis',
     description:
-        'Dashboard, riwayat, profil, daftar OTA, daftar OSS, dan '
-        'Data Proyek yang pernah dibuka tetap bisa dilihat tanpa '
-        'internet (hanya baca). Disimpan terenkripsi per akun.',
+        'Dashboard, peta, data hotel, BPS, riwayat, profil, daftar OTA, '
+        'daftar OSS, dan Data Proyek yang pernah dibuka tetap bisa dilihat '
+        'tanpa internet (hanya baca). Disimpan terenkripsi per akun.',
     icon: Icons.cloud_download_outlined,
     color: AppTheme.menuSinkronisasi,
     backgroundColor: AppTheme.menuSinkronisasiBg,

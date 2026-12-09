@@ -159,22 +159,51 @@ class ApiClient {
     bool useToken = true,
   }) async {
     final Uri uri = _buildUri(endpoint, queryParameters);
-    final String? kunciCache = useToken
-        ? ApiCache.instance.keyFor(endpoint, uri)
-        : null;
+
+    return _denganCache(
+      useToken ? ApiCache.instance.keyFor(endpoint, uri) : null,
+      () async => _client.get(uri, headers: await _headers(useToken: useToken)),
+      handleSessionExpired: useToken,
+    );
+  }
+
+  Future<dynamic> post(
+    String endpoint, {
+    Map<String, dynamic>? body,
+    bool useToken = true,
+  }) async {
+    return _denganCache(
+      useToken ? ApiCache.instance.keyForPost(endpoint, body) : null,
+      () async => _client.post(
+        _buildUri(endpoint),
+        headers: await _headers(useToken: useToken),
+        body: jsonEncode(body ?? <String, dynamic>{}),
+      ),
+      handleSessionExpired: useToken,
+    );
+  }
+
+  /// Menjalankan [kirim] dengan cadangan cache. [kunciCache] null = tanpa
+  /// cache. Cadangan hanya dipakai saat jaringan gagal, bukan saat server
+  /// membalas error.
+  Future<dynamic> _denganCache(
+    String? kunciCache,
+    Future<http.Response> Function() kirim, {
+    required bool handleSessionExpired,
+  }) async {
     final bool adaCadangan =
         kunciCache != null && await ApiCache.instance.has(kunciCache);
 
-    ApiException? gagalJaringan;
+    ApiException gagalJaringan;
 
     try {
-      final http.Response response = await _client
-          .get(uri, headers: await _headers(useToken: useToken))
-          .timeout(adaCadangan ? _timeoutDenganCache : _timeout);
+      final http.Response response = await kirim().timeout(
+        adaCadangan ? _timeoutDenganCache : _timeout,
+      );
 
       final dynamic data = await _processResponse(
         response,
-        handleSessionExpired: useToken,
+        handleSessionExpired: handleSessionExpired,
       );
 
       if (kunciCache != null) {
@@ -188,8 +217,6 @@ class ApiClient {
       gagalJaringan = const ApiException(message: _pesanTerputus);
     }
 
-    // Sampai sini berarti gagal jaringan (tanpa status code). Error server
-    // (401/403/422/5xx) sudah dilempar di atas dan tidak pernah memakai cache.
     if (kunciCache != null) {
       final CachedEntry? cadangan = await ApiCache.instance.read(kunciCache);
       if (cadangan != null) {
@@ -199,24 +226,6 @@ class ApiClient {
     }
 
     throw gagalJaringan;
-  }
-
-  Future<dynamic> post(
-    String endpoint, {
-    Map<String, dynamic>? body,
-    bool useToken = true,
-  }) {
-    return _guard(() async {
-      final http.Response response = await _client
-          .post(
-            _buildUri(endpoint),
-            headers: await _headers(useToken: useToken),
-            body: jsonEncode(body ?? <String, dynamic>{}),
-          )
-          .timeout(_timeout);
-
-      return _processResponse(response, handleSessionExpired: useToken);
-    });
   }
 
   Future<dynamic> put(

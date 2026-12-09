@@ -51,13 +51,23 @@ class ApiCache {
     '/mobile/bps/okupansi-bintang/filters',
     '/mobile/bps/okupansi-non-bintang',
     '/mobile/bps/okupansi-non-bintang/filters',
+    '/mobile/bps/wisman',
+    '/mobile/bps/wisman/filters',
+    '/mobile/bps/wisnus',
+    '/mobile/bps/wisnus/filters',
   };
   static const List<String> _prefix = <String>[
     '/mobile/oss/riwayat/',
     '/mobile/oss/proyek/',
     '/mobile/peta-industri/',
     '/mobile/data-hotel/', // detail per hotel
+    '/mobile/wilayah/kabupaten/', // kab/kota di Industri Pariwisata
   ];
+
+  /// POST yang hanya MEMBACA data. Jangan masukkan POST yang menyimpan.
+  static const Set<String> _postBaca = <String>{
+    '/mobile/dashboard-pariwisata/filter',
+  };
 
   static final AesGcm _aes = AesGcm.with256bits();
 
@@ -81,6 +91,29 @@ class ApiCache {
         uri.queryParameters.entries.toList()
           ..sort((a, b) => a.key.compareTo(b.key));
     return '$endpoint?${params.map((e) => '${e.key}=${e.value}').join('&')}';
+  }
+
+  /// Seperti [keyFor], untuk POST: isi body ikut menjadi kunci.
+  String? keyForPost(String endpoint, Map<String, dynamic>? body) {
+    if (!CachePreferences.instance.enabled) return null;
+    if (!_postBaca.contains(endpoint)) return null;
+    return 'POST $endpoint ${jsonEncode(_urutkan(body))}';
+  }
+
+  /// Mengurutkan key dan isi list supaya urutan memilih filter tidak
+  /// menghasilkan kunci yang berbeda.
+  static dynamic _urutkan(dynamic nilai) {
+    if (nilai is Map) {
+      final List<String> keys = nilai.keys.cast<String>().toList()..sort();
+      return <String, dynamic>{
+        for (final String k in keys) k: _urutkan(nilai[k]),
+      };
+    }
+    if (nilai is Iterable) {
+      return nilai.map(_urutkan).toList()
+        ..sort((a, b) => jsonEncode(a).compareTo(jsonEncode(b)));
+    }
+    return nilai;
   }
 
   String _batasKedaluwarsa() => DateTime.now()

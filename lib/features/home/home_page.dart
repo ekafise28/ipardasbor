@@ -128,7 +128,7 @@ class _HomePageState extends State<HomePage>
   // ---- Definisi menu ----
   static const MenuData _mDashboard = MenuData(
     title: 'Dashboard',
-    description: 'Ringkasan statistik pengawasan',
+    description: 'Kumpulan menu dashboard',
     icon: Icons.bar_chart_rounded,
     color: AppTheme.menuDashboard,
     backgroundColor: AppTheme.menuDashboardBg,
