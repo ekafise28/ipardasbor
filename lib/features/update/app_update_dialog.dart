@@ -1,23 +1,30 @@
+import 'dart:async' show unawaited;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:ipardasbor/features/notifications/services/notification_local_service.dart';
 import 'package:ipardasbor/features/update/app_update_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+/// Dipanggil dari Home. Sekali per pembukaan aplikasi, diam kalau gagal.
+const bool _ujiDiDebug = false; // ubah ke false setelah selesai uji
+
 bool _sudahDicek = false;
 
-/// Dipanggil dari Home. Sekali per pembukaan aplikasi, diam kalau gagal.
 Future<void> cekPembaruanOtomatis(BuildContext context) async {
-  if (kDebugMode || _sudahDicek) return;
+  if ((kDebugMode && !_ujiDiDebug) || _sudahDicek) return;
   _sudahDicek = true;
   try {
     final AppUpdateInfo? info = await AppUpdateService.cek();
     if (info == null || !context.mounted) return;
-    // Jangan menimpa halaman lain yang sudah dibuka pengguna.
-    if (ModalRoute.of(context)?.isCurrent != true) return;
+    if (ModalRoute.of(context)?.isCurrent != true) {
+      _sudahDicek = false; // coba lagi saat Home dibuka berikutnya
+      return;
+    }
     await _tampilkan(context, info);
-  } on AppUpdateException {
+  } on AppUpdateException catch (e) {
+    debugPrint('Cek update otomatis gagal: ${e.message}');
     _sudahDicek = false;
   }
 }
@@ -66,33 +73,69 @@ class _UpdateDialog extends StatefulWidget {
 class _UpdateDialogState extends State<_UpdateDialog> {
   bool _mengunduh = false;
   bool _batal = false;
-  double? _progress;
+  UnduhProgress? _kemajuan;
   String? _galat;
   File? _apk;
+
+  @override
+  void initState() {
+    super.initState();
+    // Ketuk notifikasi "Unduhan selesai" langsung membuka pemasang.
+    NotificationLocalService.instance.onUpdateTap = () {
+      if (mounted && _apk != null) _perbarui();
+    };
+  }
+
+  @override
+  void dispose() {
+    NotificationLocalService.instance
+      ..onUpdateTap = null
+      ..batalkanUpdate();
+    super.dispose();
+  }
+
+  String _ringkasan(UnduhProgress p) {
+    final String sudah = formatUkuran(p.diterima);
+    final String kecepatan = p.kecepatan > 0
+        ? ' • ${formatKecepatan(p.kecepatan)}'
+        : '';
+    if (p.total <= 0) return '$sudah$kecepatan';
+    return '${(p.fraksi! * 100).floor()}% • '
+        '$sudah dari ${formatUkuran(p.total)}$kecepatan';
+  }
 
   Future<void> _perbarui() async {
     setState(() {
       _galat = null;
       _batal = false;
     });
+    final NotificationLocalService notif = NotificationLocalService.instance;
     try {
       File? apk = _apk;
       if (apk == null || !await apk.exists()) {
+        await notif.requestPermission();
+        await notif.mulaiLayananUnduh(
+          judul: 'Mengunduh pembaruan ${widget.info.versionName}',
+        );
+        if (!mounted) return;
+
         setState(() {
           _mengunduh = true;
-          _progress = null;
+          _kemajuan = null;
         });
         apk = await AppUpdateService.unduh(
           widget.info,
           dibatalkan: () => _batal || !mounted,
-          onProgress: (double? p) {
+          onProgress: (UnduhProgress p) {
             if (!mounted) return;
-            // Perbarui layar hanya saat angka persen berubah.
-            final int? baru = p == null ? null : (p * 100).floor();
-            final int? lama = _progress == null
-                ? null
-                : (_progress! * 100).floor();
-            if (baru != lama) setState(() => _progress = p);
+            setState(() => _kemajuan = p);
+            unawaited(
+              notif.tampilkanProgresUpdate(
+                judul: 'Mengunduh pembaruan ${widget.info.versionName}',
+                isi: _ringkasan(p),
+                persen: p.fraksi == null ? null : (p.fraksi! * 100).floor(),
+              ),
+            );
           },
         );
         if (!mounted) return;
@@ -100,9 +143,12 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           _apk = apk;
           _mengunduh = false;
         });
+        await notif.hentikanLayananUnduh();
+        await notif.tampilkanUpdateSelesai(versi: widget.info.versionName);
       }
       await AppUpdateService.pasang(apk);
     } on AppUpdateException catch (e) {
+      await notif.batalkanUpdate();
       if (!mounted) return;
       setState(() {
         _mengunduh = false;
@@ -111,10 +157,17 @@ class _UpdateDialogState extends State<_UpdateDialog> {
     }
   }
 
+  String _teksProgres(UnduhProgress? p) {
+    if (p == null) return 'Mengunduh...';
+    final String sudah = formatUkuran(p.diterima);
+    if (p.total <= 0) return 'Mengunduh $sudah';
+    return 'Mengunduh ${(p.fraksi! * 100).floor()}% • '
+        '$sudah dari ${formatUkuran(p.total)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppUpdateInfo info = widget.info;
-    final double? p = _progress;
 
     return PopScope(
       canPop: !_mengunduh,
@@ -125,16 +178,17 @@ class _UpdateDialogState extends State<_UpdateDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                info.notes.isEmpty ? 'Versi baru tersedia.' : info.notes,
-              ),
+              Text(info.notes.isEmpty ? 'Versi baru tersedia.' : info.notes),
               if (_mengunduh) ...<Widget>[
                 const SizedBox(height: 16),
-                LinearProgressIndicator(value: p),
+                LinearProgressIndicator(value: _kemajuan?.fraksi),
                 const SizedBox(height: 6),
-                Text(
-                  p == null ? 'Mengunduh...' : 'Mengunduh ${(p * 100).floor()}%',
-                ),
+                Text(_teksProgres(_kemajuan)),
+                if (_kemajuan != null && _kemajuan!.kecepatan > 0)
+                  Text(
+                    formatKecepatan(_kemajuan!.kecepatan),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
               ],
               if (_apk != null) ...<Widget>[
                 const SizedBox(height: 12),

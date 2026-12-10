@@ -24,9 +24,19 @@ class NotificationLocalService {
   static const int _idWaitingTooLong = 9001;
   static const int _idDraftLingering = 9002;
 
+  static const String _channelUpdateProgres = 'ipar_update_progres';
+  static const String _channelUpdateSelesai = 'ipar_update_selesai';
+  static const int _idUpdate = 9100;
+  static const String _payloadPasang = 'update_pasang';
+
+  /// Diisi oleh dialog pembaruan; dipanggil saat notifikasi
+  /// "Unduhan selesai" diketuk.
+  VoidCallback? onUpdateTap;
+
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
   bool _initialized = false;
+  bool _layananUnduhAktif = false;
 
   /// Zona Indonesia dipilih dari offset perangkat (WIB/WITA/WIT), tanpa
   /// paket tambahan. Tanpa ini tz.local = UTC dan pengingat "jam 9"
@@ -54,7 +64,12 @@ class NotificationLocalService {
       android: androidInit,
     );
 
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: (NotificationResponse r) {
+        if (r.payload == _payloadPasang) onUpdateTap?.call();
+      },
+    );
 
     final AndroidFlutterLocalNotificationsPlugin? android = _plugin
         .resolvePlatformSpecificImplementation<
@@ -69,8 +84,74 @@ class NotificationLocalService {
         importance: Importance.defaultImportance,
       ),
     );
+    await android?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelUpdateProgres,
+        'Progres pembaruan',
+        description: 'Progres pengunduhan pembaruan aplikasi',
+        importance: Importance.low,
+        playSound: false,
+        enableVibration: false,
+      ),
+    );
+    await android?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelUpdateSelesai,
+        'Pembaruan siap dipasang',
+        description: 'Pemberitahuan unduhan pembaruan selesai',
+        importance: Importance.defaultImportance,
+      ),
+    );
 
     _initialized = true;
+  }
+
+  /// Memulai foreground service supaya proses aplikasi tidak dimatikan
+  /// sistem selama unduhan berjalan. Harus dipanggil saat aplikasi masih
+  /// tampil di layar (mis. dari tombol Perbarui).
+  Future<void> mulaiLayananUnduh({required String judul}) async {
+    await init();
+    final AndroidFlutterLocalNotificationsPlugin? android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    try {
+      await android?.startForegroundService(
+        id: _idUpdate,
+        title: judul,
+        body: 'Menyiapkan unduhan...',
+        notificationDetails: const AndroidNotificationDetails(
+          _channelUpdateProgres,
+          'Progres pembaruan',
+          importance: Importance.low,
+          priority: Priority.low,
+          ongoing: true,
+          onlyAlertOnce: true,
+          showProgress: true,
+          maxProgress: 100,
+          indeterminate: true,
+        ),
+        foregroundServiceTypes: <AndroidServiceForegroundType>{
+          AndroidServiceForegroundType.foregroundServiceTypeDataSync,
+        },
+      );
+      _layananUnduhAktif = true;
+    } catch (e) {
+      // Unduhan tetap boleh jalan tanpa service; hanya kurang tahan di latar.
+      debugPrint('Gagal memulai foreground service: $e');
+    }
+  }
+
+  Future<void> hentikanLayananUnduh() async {
+    if (!_layananUnduhAktif) return;
+    _layananUnduhAktif = false;
+    try {
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.stopForegroundService();
+    } catch (_) {}
   }
 
   /// Minta izin runtime (Android 13+). Return true kalau diizinkan.
@@ -112,6 +193,70 @@ class NotificationLocalService {
       // tidak boleh mengganggu alur utama aplikasi.
       debugPrint('Gagal menampilkan notifikasi status bar: $e');
     }
+  }
+
+  /// [persen] null berarti ukuran tidak diketahui (bar tak tentu).
+  Future<void> tampilkanProgresUpdate({
+    required String judul,
+    required String isi,
+    int? persen,
+  }) async {
+    await init();
+    try {
+      await _plugin.show(
+        id: _idUpdate,
+        title: judul,
+        body: isi,
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelUpdateProgres,
+            'Progres pembaruan',
+            importance: Importance.low,
+            priority: Priority.low,
+            ongoing: true,
+            autoCancel: false,
+            onlyAlertOnce: true,
+            showProgress: true,
+            maxProgress: 100,
+            progress: persen ?? 0,
+            indeterminate: persen == null,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Gagal menampilkan progres pembaruan: $e');
+    }
+  }
+
+  Future<void> tampilkanUpdateSelesai({required String versi}) async {
+    await init();
+    try {
+      await _plugin.show(
+        id: _idUpdate,
+        title: 'Unduhan selesai',
+        body: 'Pembaruan $versi siap. Ketuk untuk memasang.',
+        payload: _payloadPasang,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelUpdateSelesai,
+            'Pembaruan siap dipasang',
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+            autoCancel: true,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Gagal menampilkan notifikasi selesai: $e');
+    }
+  }
+
+  Future<void> batalkanUpdate() async {
+    await hentikanLayananUnduh();
+    if (!_initialized) return;
+    try {
+      await _plugin.cancel(id: _idUpdate);
+    } catch (_) {}
   }
 
   Future<void> scheduleWaitingTooLongReminder({
