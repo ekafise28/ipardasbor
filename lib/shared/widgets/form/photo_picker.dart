@@ -5,6 +5,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:ipardasbor/app/app_theme.dart';
 import 'package:ipardasbor/core/api/foto_auth.dart';
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
+import 'package:path/path.dart' as p show extension;
+
+const Set<String> _extDiizinkan = <String>{'.jpg', '.jpeg', '.png', '.webp'};
+const int _maksBytes = 5 * 1024 * 1024;
 
 class PhotoPicker extends StatefulWidget {
   const PhotoPicker({
@@ -80,9 +84,20 @@ class _PhotoPickerState extends State<PhotoPicker> {
       maxWidth: 1600,
     );
 
-    if (file != null) {
-      widget.onChanged([...widget.photos, file]);
+    if (file == null) return;
+    if (!mounted) return;
+
+    if (!_extDiizinkan.contains(p.extension(file.path).toLowerCase())) {
+      tampilkanPesan(context, 'Format foto harus JPG, PNG, atau WEBP.');
+      return;
     }
+    if (await file.length() > _maksBytes) {
+      if (!mounted) return;
+      tampilkanPesan(context, 'Ukuran foto maksimal 5 MB.');
+      return;
+    }
+
+    widget.onChanged([...widget.photos, file]);
   }
 
   @override

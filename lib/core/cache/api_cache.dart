@@ -121,16 +121,22 @@ class ApiCache {
       .subtract(Duration(days: CachePreferences.instance.maxDays))
       .toIso8601String();
 
+  Future<String> _kunciDb(String key) async {
+    final Hash h = await Sha256().hash(utf8.encode(key));
+    return h.bytes.map((int b) => b.toRadixString(16).padLeft(2, '0')).join();
+  }
+
   Future<bool> has(String key) async {
     try {
       final String? uid = await AppDatabase.currentUserId();
       if (uid == null) return false;
       final Database db = await AppDatabase.instance.database;
+      final String kunciDb = await _kunciDb(key);
       final List<Map<String, Object?>> rows = await db.query(
         table,
         columns: <String>['cache_key'],
         where: 'user_id = ? AND cache_key = ? AND saved_at >= ?',
-        whereArgs: <Object?>[uid, key, _batasKedaluwarsa()],
+        whereArgs: <Object?>[uid, kunciDb, _batasKedaluwarsa()],
         limit: 1,
       );
       return rows.isNotEmpty;
@@ -142,13 +148,14 @@ class ApiCache {
   Future<CachedEntry?> read(String key) async {
     final String? uid = await AppDatabase.currentUserId();
     if (uid == null) return null;
+    final String kunciDb = await _kunciDb(key);
 
     try {
       final Database db = await AppDatabase.instance.database;
       final List<Map<String, Object?>> rows = await db.query(
         table,
         where: 'user_id = ? AND cache_key = ? AND saved_at >= ?',
-        whereArgs: <Object?>[uid, key, _batasKedaluwarsa()],
+        whereArgs: <Object?>[uid, kunciDb, _batasKedaluwarsa()],
         limit: 1,
       );
       if (rows.isEmpty) return null;
@@ -168,7 +175,7 @@ class ApiCache {
             'last_access': DateTime.now().toUtc().toIso8601String(),
           },
           where: 'user_id = ? AND cache_key = ?',
-          whereArgs: <Object?>[uid, key],
+          whereArgs: <Object?>[uid, kunciDb],
         ),
       );
 
@@ -183,7 +190,7 @@ class ApiCache {
         await db.delete(
           table,
           where: 'user_id = ? AND cache_key = ?',
-          whereArgs: <Object?>[uid, key],
+          whereArgs: <Object?>[uid, kunciDb],
         );
       } catch (_) {}
       return null;
@@ -195,7 +202,7 @@ class ApiCache {
     try {
       final String? uid = await AppDatabase.currentUserId();
       if (uid == null) return;
-
+      final String kunciDb = await _kunciDb(key);
       final List<int> compressed = gzip.encode(utf8.encode(jsonEncode(data)));
       final Uint8List blob = await _encrypt(uid, key, compressed);
       final String now = DateTime.now().toUtc().toIso8601String();
@@ -203,7 +210,7 @@ class ApiCache {
       final Database db = await AppDatabase.instance.database;
       await db.insert(table, <String, Object?>{
         'user_id': uid,
-        'cache_key': key,
+        'cache_key': kunciDb,
         'data': blob,
         'size_bytes': blob.length,
         'saved_at': now,

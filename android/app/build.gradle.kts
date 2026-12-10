@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.ipardasbor"
-        minSdk = 24
+        minSdk = 29
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

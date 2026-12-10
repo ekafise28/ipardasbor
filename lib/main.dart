@@ -9,11 +9,15 @@ import 'package:ipardasbor/shared/screenshot/screenshot.dart';
 import 'package:ipardasbor/core/cache/api_cache.dart';
 import 'package:ipardasbor/core/cache/cache_preferences.dart';
 import 'package:ipardasbor/core/network/network_status.dart';
+import 'package:flutter/foundation.dart';
 
 import 'app/app.dart';
 import 'app/app_theme.dart';
 
 void main() async {
+  if (kReleaseMode) {
+    debugPrint = (String? message, {int? wrapWidth}) {};
+  }
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait(<Future<void>>[
     ThemeController.instance.loadSavedTheme(),

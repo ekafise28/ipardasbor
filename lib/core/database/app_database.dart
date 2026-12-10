@@ -17,6 +17,7 @@ import '../storage/secure_storage.dart';
 /// 4: tabel api_cache
 /// 5: (dibatalkan) tabel Data Proyek offline
 /// 6: tabel proyek_offline_* dibuang
+/// 7:
 class AppDatabase {
   AppDatabase._();
 
@@ -24,7 +25,7 @@ class AppDatabase {
 
   /// Nama file jangan diubah supaya data pengguna yang sudah ada tidak hilang.
   static const String _fileName = 'ipar_offline.db';
-  static const int _schemaVersion = 6;
+  static const int _schemaVersion = 7;
 
   static const String nonOssQueueTable = 'non_oss_sync_queue';
   static const String notificationsTable = 'notifications';
@@ -83,6 +84,10 @@ class AppDatabase {
           // yang sempat memakai build v5).
           await db.execute('DROP TABLE IF EXISTS proyek_offline_chunk');
           await db.execute('DROP TABLE IF EXISTS proyek_offline_meta');
+        }
+        if (oldVersion < 7) {
+          // Kunci cache sekarang di-hash; baris lama tidak terpakai lagi.
+          await db.execute('DELETE FROM $apiCacheTable');
         }
       },
     );

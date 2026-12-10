@@ -9,6 +9,8 @@ import 'package:ipardasbor/core/api/api_endpoints.dart';
 import 'package:ipardasbor/core/api/api_exception.dart';
 import 'package:ipardasbor/shared/pagination/pagination_bar.dart';
 import 'package:ipardasbor/shared/pagination/paginated_list_controller.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart'
+    show klasifikasiNomor, mapsUrl;
 import 'package:ipardasbor/shared/utils/ui_actions.dart';
 import 'package:ipardasbor/shared/widgets/app_sheet.dart';
 import 'package:ipardasbor/shared/widgets/list_filters.dart'
@@ -511,7 +513,7 @@ class _PerusahaanCard extends StatelessWidget {
                     label: 'Telepon',
                     onPressed: () => bukaTautan(
                       context,
-                      'tel:${item.telepon}',
+                      klasifikasiNomor(item.telepon).telUrl,
                       pesanGagal: 'Aplikasi telepon tidak dapat dibuka.',
                     ),
                   ),
@@ -521,8 +523,7 @@ class _PerusahaanCard extends StatelessWidget {
                     label: 'Peta',
                     onPressed: () => bukaTautan(
                       context,
-                      'https://www.google.com/maps/search/?api=1'
-                      '&query=${item.latitude},${item.longitude}',
+                      mapsUrl(item.latitude, item.longitude),
                     ),
                   ),
               ],

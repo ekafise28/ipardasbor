@@ -443,7 +443,11 @@ class _InfoItemState extends State<_InfoItem> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: _hasValue ? (widget.launchUri != null ? _launch : _copy) : null,
+      onTap: _hasValue
+          ? (widget.launchUri != null
+                ? _launch
+                : (widget.masked && !_revealed ? null : _copy))
+          : null,
       onLongPress: (_hasValue && widget.launchUri != null) ? _copy : null,
       borderRadius: BorderRadius.circular(10),
       child: Padding(

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:ipardasbor/app/app_theme.dart';
+import 'package:ipardasbor/shared/utils/formatters.dart' show normalisasiUrl;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -56,8 +57,21 @@ Future<void> salinKeClipboard(
   );
 }
 
+/// Skema yang boleh dibuka. Skema lain (intent:, file:, content:,
+/// javascript:, dll) ditolak, karena tautan bisa berasal dari data server.
+const Set<String> _skemaDiizinkan = <String>{
+  'http',
+  'https',
+  'tel',
+  'mailto',
+  'geo',
+};
+
 /// Membuka [url] di browser/aplikasi eksternal. Bila gagal, menampilkan
 /// snackbar. Mengembalikan true bila berhasil dibuka.
+///
+/// Tautan tanpa skema (mis. "www.contoh.com") dianggap https. Skema di luar
+/// [_skemaDiizinkan] ditolak.
 ///
 /// Sengaja TIDAK memakai canLaunchUrl: di Android 11+ ia bisa bernilai
 /// false (tanpa `<queries>` di manifest) padahal launchUrl berhasil.
@@ -67,8 +81,15 @@ Future<bool> bukaTautan(
   String pesanGagal = 'Tidak dapat membuka tautan.',
 }) async {
   final String bersih = (url ?? '').trim();
-  final Uri? uri = bersih.isEmpty ? null : Uri.tryParse(bersih);
-  if (uri == null) {
+  Uri? uri = bersih.isEmpty ? null : Uri.tryParse(bersih);
+
+  // Tanpa skema (mis. "www.contoh.com"): anggap https.
+  if (uri != null && uri.scheme.isEmpty) {
+    final String? lengkap = normalisasiUrl(bersih);
+    uri = lengkap == null ? null : Uri.tryParse(lengkap);
+  }
+
+  if (uri == null || !_skemaDiizinkan.contains(uri.scheme.toLowerCase())) {
     tampilkanPesan(context, 'Tautan tidak valid.');
     return false;
   }
@@ -87,10 +108,11 @@ Future<bool> bukaTautan(
 /// Satu baris CSV. Aturan kutipnya meniru fputcsv di web: field diberi kutip
 /// bila mengandung pemisah, koma, kutip, spasi, tab, atau baris baru.
 /// Nilai "-" (kosong di tampilan) diekspor kosong, dan nilai berawalan
-/// = + - @ diberi tanda ' agar tidak dibaca sebagai rumus Excel.
+/// = + - @ (juga tab dan carriage return) diberi tanda ' agar tidak dibaca
+/// sebagai rumus Excel.
 String barisCsv(List<String> kolom) {
   final RegExp perluKutip = RegExp(r'[;,"\s]');
-  final RegExp awalRumus = RegExp(r'^[=+\-@]');
+  final RegExp awalRumus = RegExp(r'^[=+\-@\t\r]');
 
   final String baris = kolom
       .map((String v) {

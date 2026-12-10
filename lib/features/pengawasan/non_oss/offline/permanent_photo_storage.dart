@@ -4,6 +4,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+const Set<String> _extOk = <String>{'.jpg', '.jpeg', '.png', '.webp'};
+
 class PermanentPhotoStorage {
   Future<List<String>> persistAll(String clientUuid, List<XFile> photos) async {
     final appDirectory = await getApplicationDocumentsDirectory();
@@ -20,7 +22,7 @@ class PermanentPhotoStorage {
       }
 
       final extension = p.extension(source.path).toLowerCase();
-      final safeExtension = extension.isEmpty ? '.jpg' : extension;
+      final safeExtension = _extOk.contains(extension) ? extension : '.jpg';
       final target = File(
         p.join(
           targetDirectory.path,
@@ -74,7 +76,7 @@ class PermanentPhotoStorage {
       }
 
       final extension = p.extension(source.path).toLowerCase();
-      final safeExtension = extension.isEmpty ? '.jpg' : extension;
+      final safeExtension = _extOk.contains(extension) ? extension : '.jpg';
       final target = File(
         p.join(
           stagingDirectory.path,

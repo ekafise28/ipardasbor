@@ -21,6 +21,7 @@ class FotoAuth {
 
     if (target == null ||
         api == null ||
+        target.scheme != 'https' ||
         target.host.isEmpty ||
         target.host != api.host) {
       return null;

@@ -159,26 +159,14 @@ class NotificationService {
       whereArgs: <Object?>[uid, cutoff],
     );
 
-    final List<Map<String, Object?>> sisa = await db.query(
+    // Sisakan hanya hardCap notifikasi terbaru per akun.
+    await db.delete(
       table,
-      columns: <String>['id'],
-      where: 'user_id = ?',
-      whereArgs: <Object?>[uid],
-      orderBy: 'created_at DESC',
+      where:
+          'user_id = ? AND id NOT IN '
+          '(SELECT id FROM $table WHERE user_id = ? '
+          'ORDER BY created_at DESC LIMIT ?)',
+      whereArgs: <Object?>[uid, uid, hardCap],
     );
-
-    if (sisa.length > hardCap) {
-      final List<int> idDibuang = sisa
-          .skip(hardCap)
-          .map((Map<String, Object?> r) => r['id'] as int)
-          .toList();
-
-      final String placeholders = List.filled(idDibuang.length, '?').join(',');
-      await db.delete(
-        table,
-        where: 'id IN ($placeholders)',
-        whereArgs: idDibuang,
-      );
-    }
   }
 }

@@ -320,7 +320,10 @@ class _RiwayatDetailPageState extends State<RiwayatDetailPage> {
                           detail.email,
                           url: (detail.email ?? '').trim().isEmpty
                               ? null
-                              : 'mailto:${detail.email!.trim()}',
+                              : Uri(
+                                  scheme: 'mailto',
+                                  path: detail.email!.trim(),
+                                ).toString(),
                         ),
                       ],
                     ),

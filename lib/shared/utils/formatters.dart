@@ -124,9 +124,10 @@ String? normalisasiUrl(String? url) {
 /// Tautan Google Maps dari lat/lng. Menerima String maupun angka.
 /// Null bila salah satunya kosong.
 String? mapsUrl(Object? lat, Object? lng) {
-  final String a = '${lat ?? ''}'.trim();
-  final String b = '${lng ?? ''}'.trim();
-  if (a.isEmpty || b.isEmpty) return null;
+  final double? a = double.tryParse('${lat ?? ''}'.trim());
+  final double? b = double.tryParse('${lng ?? ''}'.trim());
+  if (a == null || b == null || !a.isFinite || !b.isFinite) return null;
+  if (a.abs() > 90 || b.abs() > 180) return null;
   return 'https://www.google.com/maps?q=$a,$b';
 }
 
